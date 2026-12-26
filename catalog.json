@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "revision": "c6dbf3101d64ac80f80deeecca4547a3dc3d4e10",
+  "revision": "decc7d1aa1277e8e89a4d7ef3463ee032225133c",
   "themes": [
     {
       "id": "almanac",
       "title": "岁时集",
       "author": "Violet",
-      "version": "1.0.0",
-      "description": "五个节日与两个节气。灯火、花信与田间物候各留一笔。",
+      "version": "1.1.0",
+      "description": "五个节日与两个节气。灯火、花信与田间物候各留一笔。 新增 29 件可选装饰。",
       "license": "CC BY-NC-SA 4.0",
-      "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
-      "materials": 31,
+      "source": "由 GPT-6.3 Astra 制作。原版与扩展边饰采用程序绘制，扩展主饰由 OpenAI ImageGen 按四宫格生成并分裁。",
+      "materials": 60,
       "examples": [
         {
           "id": "studio-33294bdd2149fe5903ac8d129b978f9f-static",
@@ -108,7 +108,7 @@
         "path": "examples/christmas/preview.png",
         "sha256": "7bfce7c0aad07a92d136b7de59e60e76185e2a39edda8e43fe754940567127e8"
       },
-      "manifestSha256": "e22ff346994d021fdd87b77a6280aa64615e524467b90f0246903e30735daff4"
+      "manifestSha256": "961e3cf8ac481930114904d82e08b79f9d3340639e258194b7f9b148c6bdfccd"
     },
     {
       "id": "bigfish",
@@ -235,11 +235,11 @@
       "id": "ornament",
       "title": "西洋纹饰",
       "author": "Violet",
-      "version": "1.0.0",
-      "description": "八种装饰风格，从石砌拱廊、彩绘玻璃到鎏金卷叶与铂金花环。",
+      "version": "1.1.0",
+      "description": "八种装饰风格，从石砌拱廊、彩绘玻璃到鎏金卷叶与铂金花环。 新增 32 件可选装饰。",
       "license": "CC BY-NC-SA 4.0",
-      "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
-      "materials": 36,
+      "source": "由 GPT-6.3 Astra 制作。原版与扩展边饰采用程序绘制，扩展主饰由 OpenAI ImageGen 按四宫格生成并分裁。",
+      "materials": 68,
       "examples": [
         {
           "id": "studio-97fb25c11999c6b00e8e78e42a8d2275-static",
@@ -350,17 +350,17 @@
         "path": "examples/baroque/preview.png",
         "sha256": "77781e3f919126206d24584cf9c6231065fbeff45f7fe98715ce24c86fd9b699"
       },
-      "manifestSha256": "c6a1ff7c8d87ed7474fa532b0bcbfa1734c5adce134c3467eecf7c2488c15cf0"
+      "manifestSha256": "a09de2436aa0e88e333df62d04262a36375c55b0756b439eeccb221e49f6c6f3"
     },
     {
       "id": "seasons",
       "title": "四季笺",
       "author": "Violet",
-      "version": "1.0.0",
-      "description": "从春燕到冬雪，四幅不同光线下的花鸟小景。",
+      "version": "1.1.0",
+      "description": "从春燕到冬雪，四幅不同光线下的花鸟小景。 新增 16 件可选装饰。",
       "license": "CC BY-NC-SA 4.0",
-      "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
-      "materials": 20,
+      "source": "由 GPT-6.3 Astra 制作。原版与扩展边饰采用程序绘制，扩展主饰由 OpenAI ImageGen 按四宫格生成并分裁。",
+      "materials": 36,
       "examples": [
         {
           "id": "studio-c590d9859646e86992e510d6ab1b35ae-static",
@@ -419,7 +419,7 @@
         "path": "examples/autumn/preview.png",
         "sha256": "f8e2f0e1d7194f26fc0fb6dc73e103ce193dece7b69027c183b6a31e1db7e4f3"
       },
-      "manifestSha256": "3325410700afe74b9e59bb87ffa394ad88db7afa84ebfcb4548d4cc37519b36e"
+      "manifestSha256": "b88999243f06abb532284e39bb5a20697d9a8c5ebd95e3071f8ef13fcc9c32b6"
     },
     {
       "id": "sunflower",
