@@ -11,7 +11,9 @@ namespace NovaStudio;
 
 public partial class Editor : Window
 {
-    private static readonly string StudioTitle = "星语皮肤工坊 · 正式版 " +
+    private static readonly string StudioTitle = "星语皮肤工坊 · 实验版 " + NovaVersion;
+    internal static string NovaCore => NovaVersion.Split('-')[0];
+    internal static string NovaVersion =>
         typeof(Editor).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
     internal Library Works { get; }
     internal Session Work => Works.Selected;
@@ -20,7 +22,7 @@ public partial class Editor : Window
     private const int Project = -2, Frame = -1;
     private int selection, scene = 1;
     private bool switching;
-    private static readonly string[] scenarios = ["短输入", "长候选", "多行", "向上展开", "竖排候选", "设置竖排"];
+    private static readonly string[] scenarios = ["短输入", "长候选", "多行", "向上展开", "竖排候选", "设置竖排", "长句折行", "预测列", "状态提示"];
     private static readonly Brush Selected = new SolidColorBrush(Color.FromRgb(225, 245, 241));
     private Brush Accent => (Brush)Resources["Accent"];
     private Brush Muted => (Brush)Resources["Muted"];
@@ -60,29 +62,39 @@ public partial class Editor : Window
         CanvasView.Set(Doc, selection, scene, ClipTest.IsChecked == true);
         var f = CanvasView.Frame;
         string height = Doc.Frame is { Height: > 0 } frame && f.Height > frame.Height
-            ? $"目标高 {frame.Height}，已随内容撑高" : "96 DPI 逻辑尺寸";
+            ? $"最小高 {frame.Height}，已随内容撑高" : "96 DPI 逻辑尺寸";
         MeasureText.Text = $"{(Doc.Frame == null ? "底色" : "框体")}   {f.Width:0} × {f.Height:0}    ·    {height}";
+        if (Doc.Layers.Any(l => l.Avoid != "none") && Doc.Frame != null)
+            MeasureText.Text = CanvasView.Insets.Any(n => n > 256)
+                ? "避让超过 256，请外移或缩小装饰"
+                : $"框体   {f.Width:0} × {f.Height:0}   ·   左上右下 " + string.Join("/", CanvasView.Insets);
         ScenarioLabel.Text = scene switch
         {
             1 => "向下展开 · 拼音在上",
             3 => Doc.Style.Rows.Fixed ? "向上展开 · 拼音固定在上" : "向上展开 · 拼音在下",
             Preview.ListScene => "翻页 · 五项候选",
             Preview.SettingsScene => "设置 · 拼音与三项候选",
-            _ => "模拟候选"
+            6 => "长句折行 · 多排主词块", 7 => "预测列 · 长备选", 8 => "状态提示 · 文字卡片",
+            2 => "多行备选",
+            _ => "短输入"
         };
+        ScenarioLabel.Text += CanvasView.Official == null ? "  ·  模拟排版" : "  ·  Nova 排版";
+        if (CanvasView.PredictionCrossesFrame)
+            MeasureText.Text = "备选跨过框线，可将包围范围改为「全部内容」";
     }
 
     private void ClipChanged(object sender, RoutedEventArgs e) => RenderPreview();
     private void ShowHint() => Hint.Text = selection switch
     {
         TextStyle => "切换候选场景，检查中英文、拼音与边框的距离。",
-        Project => "正式版导出基础主题。图片和自定义拼音排版仅保留在草稿中。",
+        Project => "点击图层选择素材，或导入一张静态 PNG。",
         Frame => "拖动上下手柄调整高度，双击恢复自动。",
-        _ => "拖动圆箭头旋转，拖动斜箭头缩放。按 Esc 取消。"
+        _ => "上沿居中点击镜像，拖动右上旋转、右下缩放。Esc 取消拖动。"
     };
 
     internal void SelectItem(int index)
     {
+        if (index == TextStyle && selection != TextStyle) bodyExpanded = styleExpanded = false;
         selection = index;
         PropertiesScroll.ScrollToTop();
         Refresh();
@@ -91,11 +103,13 @@ public partial class Editor : Window
     private void Refresh(bool rebuild = true)
     {
         if (selection >= Doc.Layers.Length || (selection == Frame && Doc.Frame == null)) selection = Project;
-        string state = Work.Dirty ? "有未保存的修改" : Work.FileName == null ? "新皮肤" : $"已保存    ·    修订 {Doc.Revision}";
+        string state = Work.Dirty ? "有未保存的修改" : Work.FileName == null ? "新皮肤" :
+            Doc.Local.Pending is { } reason ? "草稿已保存 · " + reason : PublicDesign.IsDesign(Work.FileName) || Gallery.Original(Doc) != null ? "社区原作 · 修改后自动另存为二创" :
+            $"修订 {Doc.Revision} · " + (Doc.Frame == null ? "基础主题" : "静态皮肤 · 显示图片需静态皮肤组件");
         WorkName.Text = Doc.Title;
         Title = $"{(Work.Dirty ? "* " : "")}{Doc.Title}  ·  {StudioTitle}";
         Status.Text = (Work.FileName == null ? Doc.Title : Path.GetFileName(Work.FileName)) + "    ·    " + state;
-        Status.ToolTip = Work.FileName;
+        Status.ToolTip = PublicDesign.IsDesign(Work.FileName) ? Work.FileName : Work.FileName is { } file ? file + "\n编辑记录  " + ThemeProject.DraftPath(file) : Work.Home;
         UndoButton.IsEnabled = Work.CanUndo;
         RedoButton.IsEnabled = Work.CanRedo;
         RefreshLibrary();
@@ -114,7 +128,7 @@ public partial class Editor : Window
             var button = new Button { Content = row, Margin = new Thickness(0, 0, 0, 6), Padding = new Thickness(9, 7, 6, 7),
                                       HorizontalContentAlignment = HorizontalAlignment.Left };
             Highlight(button, selection == index, Accent, Edge);
-            button.Click += (_, _) => SelectItem(index);
+            button.Click += (_, _) => { SelectItem(index); CanvasView.Focus(); };
             LayerItems.Children.Add(button);
         }
         void Plane(string plane, string label)
@@ -161,7 +175,7 @@ public partial class Editor : Window
     private bool TryFile(Action action)
     {
         try { action(); return true; }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or OverflowException or ArgumentException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or OverflowException or ArgumentException or System.ComponentModel.Win32Exception)
         {
             MessageBox.Show(this, ex.Message, "操作未完成", MessageBoxButton.OK, MessageBoxImage.Warning);
             return false;
@@ -169,20 +183,51 @@ public partial class Editor : Window
     }
 
     private const string Filter = "星语皮肤插件 (*.novaplugin)|*.novaplugin";
-    private bool Save(bool choose)
+    private bool Save()
     {
-        string? path = Work.FileName;
-        if (choose || path == null)
-        {
-            var dialog = new SaveFileDialog { Filter = Filter, DefaultExt = ".novaplugin", Title = "保存工坊草稿",
-                FileName = path == null ? "" : Path.GetFileName(path) };
-            if (dialog.ShowDialog(this) != true) return false;
-            path = dialog.FileName;
-        }
+        CanvasView.Focus();
         return TryFile(() =>
         {
-            if (choose) Works.SaveAs(path); else Works.Save(path);
+            var path = Work.FileName;
+            if (path == null)
+            {
+                var folder = Work.Home ?? Works.Folder ?? ThemeProject.Local;
+                Directory.CreateDirectory(folder);
+                path = ThemeProject.Unique(folder, Doc.Title);
+            }
+            var original = Work;
+            Works.Save(path);
             Refresh();
+            if (original != Work) Status.Text = "已保存二创副本，原作保持不变  ·  " + Work.FileName;
+        });
+    }
+
+    private void SaveMenu(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        button.ContextMenu.PlacementTarget = button;
+        button.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        button.ContextMenu.IsOpen = true;
+    }
+
+    private void ShowLocation(object sender, RoutedEventArgs e) => TryFile(() =>
+    {
+        string folder = Work.FileName != null ? Path.GetDirectoryName(Work.FileName)! : Work.Home ?? Works.Folder ?? ThemeProject.Local;
+        if (Directory.Exists(folder)) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe")
+            { ArgumentList = { folder }, UseShellExecute = false });
+        else Status.Text = "首次保存后可打开所在位置。";
+    });
+
+    private void SaveAs(object sender, RoutedEventArgs e)
+    {
+        CanvasView.Focus();
+        TryFile(() =>
+        {
+            var folder = PublicDesign.IsDesign(Work.FileName) ? ThemeProject.Local :
+                Path.GetDirectoryName(Work.FileName) ?? Work.Home ?? Works.Folder ?? ThemeProject.Local;
+            var dialog = new SaveFileDialog { Title = "另存为独立皮肤", Filter = Filter, DefaultExt = ".novaplugin",
+                FileName = Path.GetFileName(ThemeProject.Unique(folder, Doc.Title)), InitialDirectory = folder };
+            if (dialog.ShowDialog(this) == true) SwitchWork(() => Works.SaveAs(dialog.FileName));
         });
     }
 
@@ -192,7 +237,7 @@ public partial class Editor : Window
         return MessageBox.Show(this, $"要保存《{Doc.Title}》的修改吗？\n{Work.FileName ?? "新皮肤"}", "未保存的皮肤",
             MessageBoxButton.YesNoCancel, MessageBoxImage.Question) switch
         {
-            MessageBoxResult.Yes => Save(false), MessageBoxResult.No => true, _ => false
+            MessageBoxResult.Yes => Save(), MessageBoxResult.No => true, _ => false
         };
     }
 
@@ -216,37 +261,59 @@ public partial class Editor : Window
         select();
         SelectItem(Doc.Frame == null ? Project : Frame);
     }
-    private void NewFile(object sender, RoutedEventArgs e) => SwitchWork(() => Works.New(Artwork.Blank()));
+    private void NewFile(object sender, RoutedEventArgs e)
+    {
+        var dialog = new NewThemeDialog { Owner = this };
+        if (dialog.ShowDialog() == true)
+            TryFile(() => OpenTheme(ThemeProject.Create(dialog.ParentFolder, dialog.ThemeName)));
+    }
+
+    internal void OpenTheme(string folder)
+    {
+        if (!ThemeProject.IsRoot(folder)) throw new InvalidDataException("请选择有效的主题目录。");
+        Works.Scan(folder);
+        if (Works.Files.Count == 0 && File.Exists(Path.Combine(folder, "theme.json")))
+        {
+            Status.Text = "纯素材主题。可从 materials 中选取框体或装饰。";
+            return;
+        }
+        if (Works.Files.Count == 0)
+            SwitchWork(() => Works.New(Artwork.Blank() with { Title = Path.GetFileName(folder) }, Works.Folder));
+        else SwitchWork(() => Works.Open(Works.Files[0]));
+        if (Works.Files.Count > 1 && LibraryPanel.Visibility != Visibility.Visible) ToggleLibrary(this, new RoutedEventArgs());
+    }
     private void SampleFile(object sender, RoutedEventArgs e) => SwitchWork(() => Works.New(Artwork.Sample()));
     private void OpenFile(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFileDialog { Filter = Filter, Title = "打开皮肤插件" };
-        if (dialog.ShowDialog(this) == true) TryFile(() => SwitchWork(() => Works.Open(dialog.FileName)));
-    }
-    private void SaveFile(object sender, RoutedEventArgs e) => Save(false);
-    private void SaveAs(object sender, RoutedEventArgs e) => Save(true);
-
-    private void ExportPlugin(object sender, RoutedEventArgs e)
-    {
-        // Keep the plugin identity even when undo restores an older snapshot.
-        var snapshot = Doc with
+        var dialog = new OpenFileDialog { Filter = "皮肤或创作案例|*.novaplugin;design.json;theme.json;project.json|" + Filter + "|本地编辑草稿 (*.novaplugin.zip)|*.novaplugin.zip|主题工程 (project.json)|project.json",
+            Title = "打开皮肤或草稿 · 也可从作品库选择主题目录" };
+        if (dialog.ShowDialog(this) != true) return;
+        TryFile(() =>
         {
-            Revision = Work.Saved is { } saved && Work.Dirty ? checked(saved.Revision + 1) : Work.Saved?.Revision ?? Doc.Revision,
-            Origin = Work.Saved?.Origin ?? Doc.Origin
-        };
-        var dialog = new ExportDialog(snapshot) { Owner = this };
-        if (dialog.ShowDialog() != true) return;
-        var target = new SaveFileDialog { Filter = "Nova 主题插件|*.novaplugin", DefaultExt = ".novaplugin",
-            Title = "导出到新文件", OverwritePrompt = false };
-        if (target.ShowDialog(this) != true) return;
-        if (File.Exists(target.FileName))
-        {
-            MessageBox.Show(this, "同名文件已存在，请使用新文件名。", "未导出");
-            return;
-        }
-        if (TryFile(() => ThemePackage.ExportStable(snapshot, target.FileName, dialog.CreditSource)))
-            Status.Text = $"已导出 {Path.GetFileName(target.FileName)}    ·    当前文件未变";
+            var path = dialog.FileName;
+            if (Path.GetFileName(path).Equals("theme.json", StringComparison.OrdinalIgnoreCase))
+            {
+                OpenTheme(Path.GetDirectoryName(path)!);
+                return;
+            }
+            if (!PublicDesign.IsDesign(path) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            {
+                var root = Directory.GetParent(path)?.Parent?.FullName;
+                if (root == null || !ThemeProject.IsRoot(root)) throw new InvalidDataException("请选择主题工程下的 .nova/project.json。");
+                OpenTheme(root);
+                return;
+            }
+            if (path.EndsWith(".novaplugin.zip", StringComparison.OrdinalIgnoreCase))
+            {
+                var folder = Directory.GetParent(path)?.Parent?.Parent?.FullName ?? throw new InvalidDataException("草稿路径无效。");
+                string file = Path.Combine(ThemeProject.IsRoot(folder) ? Path.Combine(folder, "examples") : folder, Path.GetFileNameWithoutExtension(path));
+                if (!StringComparer.OrdinalIgnoreCase.Equals(path, ThemeProject.DraftPath(file))) throw new InvalidDataException("请从 .nova/drafts 打开本地草稿。");
+                path = file;
+            }
+            SwitchWork(() => Works.Open(path));
+        });
     }
+    private void SaveFile(object sender, RoutedEventArgs e) => Save();
 
     private void Import(bool frame)
     {
@@ -279,6 +346,21 @@ public partial class Editor : Window
         PropertiesScroll.ScrollToTop();
     }
 
+    internal void DeleteSelection()
+    {
+        if (selection == Frame && Doc.Frame != null)
+        {
+            Commit((Doc with { Frame = null }).Pruned());
+            if (Doc.Layers.Any(l => l.Opacity > 0)) Status.Text = "已保留装饰。保存将写入草稿，取样建框后再更新成品。";
+        }
+        else if (selection >= 0 && selection < Doc.Layers.Length)
+        {
+            int index = selection;
+            selection = Doc.Frame == null ? Project : Frame;
+            Commit((Doc with { Layers = [..Doc.Layers.Where((_, k) => k != index)] }).Pruned());
+        }
+    }
+
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
@@ -286,6 +368,13 @@ public partial class Editor : Window
         {
             if (e.Key == Key.Escape) CanvasView.Finish(true);
             e.Handled = true;
+            return;
+        }
+        if (Keyboard.Modifiers == ModifierKeys.None && e.Key is Key.Back or Key.Delete &&
+            (CanvasView.IsKeyboardFocusWithin || LayerItems.IsKeyboardFocusWithin) && selection >= Frame)
+        {
+            e.Handled = true;
+            if (!e.IsRepeat) DeleteSelection();
             return;
         }
         if (!Keyboard.Modifiers.HasFlag(ModifierKeys.Control)) return;
@@ -297,7 +386,8 @@ public partial class Editor : Window
         {
             case Key.N: NewFile(this, e); break;
             case Key.O: OpenFile(this, e); break;
-            case Key.S: Save(Keyboard.Modifiers.HasFlag(ModifierKeys.Shift)); break;
+            case Key.S when Keyboard.Modifiers.HasFlag(ModifierKeys.Shift): SaveAs(this, e); break;
+            case Key.S: Save(); break;
             case Key.Z: History(false); break;
             case Key.Y: History(true); break;
         }

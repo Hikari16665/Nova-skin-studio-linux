@@ -8,9 +8,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-internal static class Program
+internal static partial class Program
 {
     static int checks;
+    const string Minimum = "1.0.6.3";
     static void Check(bool ok, string name)
     {
         if (!ok) throw new InvalidOperationException(name);
@@ -183,6 +184,7 @@ internal static class Program
             Check(bitmap.PixelWidth <= 768 && bitmap.PixelHeight <= 512, "plugin preview");
             using var reader = new StreamReader(zip.GetEntry("manifest.yaml")!.Open());
             var manifest = reader.ReadToEnd();
+            Check(manifest.Contains($"min_nova: \"{Minimum}\"\n"), "export target");
             Check(!manifest.Contains("private") && !manifest.Contains("source:") && !manifest.Contains("capabilities:"), "private fields");
             foreach (var entry in zip.Entries.Where(e => e.Name != "manifest.yaml"))
             {
@@ -192,9 +194,64 @@ internal static class Program
             }
             Check((zip.GetEntry("skin.yaml") != null) == images && zip.GetEntry("project.json") == null, "plugin type");
         }
+        var savedPath = Path.Combine(dir, "saved-static.novaplugin");
+        Native.Save(doc with { Source = "" }, savedPath);
+        var opened = Native.Open(savedPath);
+        var plainPath = Path.Combine(dir, "reopened-base.novaplugin");
+        var imagePath = Path.Combine(dir, "reopened-image.novaplugin");
+        Native.Export(opened, plainPath, false);
+        Native.Export(opened, imagePath, true);
+        Check(Native.Open(plainPath).Origin!.Id != opened.Origin!.Id &&
+              Native.Open(imagePath).Origin!.Id == opened.Origin.Id, "separate variants after reopen");
         Reject(() => Native.Export(doc, Path.Combine(dir, "private.novaplugin"), true, true));
         Reject(() => Native.Export(Artwork.Blank(), Path.Combine(dir, "no-frame.novaplugin"), true));
+        var newer = doc with { Origin = new("", "", "1.0.1", ["min_nova: \"1.0.7\""]) };
+        string keep = Path.Combine(dir, "newer.novaplugin");
+        Native.Export(newer, keep, true);
+        Check(Native.Open(keep).Origin!.ManifestLines.Contains("min_nova: \"1.0.7\""), "preserve higher version");
     }
+    static void TestReadme(Document sample, string dir)
+    {
+        string FileFor(string stem) => Path.Combine(dir, stem + ".novaplugin");
+        var doc = sample with { Title = "星_灯", Source = "画师 *星*" };
+        Native.Save(doc, FileFor("auto"));
+        var opened = Native.Open(FileFor("auto"));
+        Check(opened.Readme == null, "recognize native automatic README with escaped credit");
+        const string custom = "# 龙娘 🐉\r\n\r\n- **画师**\r\n![效果](preview.png)\r\n[首页](https://example.org/)";
+        var session = new Session(opened, FileFor("auto"));
+        session.Commit(opened with { Readme = custom });
+        session.Undo();
+        Check(!session.Dirty && session.Current.Readme == null, "undo README");
+        session.Redo();
+        session.Save(FileFor("auto"));
+        var edited = Native.Open(FileFor("auto"));
+        Check(edited.Readme == custom && edited.Revision == opened.Revision + 1, "save Markdown and CRLF unchanged");
+        var library = new Library(session);
+        library.SaveAs(FileFor("second"));
+        Check(Native.Open(FileFor("second")).Readme == custom, "save as retains README");
+        Native.Export(edited, FileFor("shared"), false, true);
+        Check(Native.Open(FileFor("shared")).Readme == custom, "share custom Markdown with base variant");
+        Native.Export(edited, FileFor("hidden"), true);
+        var hidden = Native.Open(FileFor("hidden"));
+        Check(hidden.Source == "" && hidden.Readme == null, "default to automatic text without source");
+        Native.Export(edited, FileFor("explicit"), true, false, true);
+        Check(Native.Open(FileFor("explicit")).Readme == custom, "explicitly share Markdown only");
+        Check(PluginReadme.ClientText(custom) == "# 龙娘 🐉\r\n\r\n- **画师**\r\n[首页](https://example.org/)",
+              "preview only removes standalone packaged picture");
+        string limit = new string('龙', PluginReadme.Limit / 3) + "a";
+        Native.Save(sample with { Readme = limit }, FileFor("max"));
+        Check(Native.Open(FileFor("max")).Readme == limit, "UTF8 byte limit on new project");
+        foreach (string bad in new[] { " \n", "A\0B", "\ud800", limit + "x" })
+            Reject(() => Native.Save(sample with { Readme = bad }, FileFor("bad-readme")));
+        using (var zip = ZipFile.Open(FileFor("second"), ZipArchiveMode.Update))
+        {
+            zip.GetEntry("README.md")!.Delete();
+            using var stream = zip.CreateEntry("README.md").Open();
+            stream.Write("modified"u8);
+        }
+        Reject(() => Native.Open(FileFor("second")));
+    }
+
     static void TestCanvas(Document sample)
     {
         var view = new Preview();
@@ -207,9 +264,11 @@ internal static class Program
             Render(view, 640, 430);
         }
         Draw();
-        Check(view.Frame == new Rect(-8, -8, 120, 62) && view.Layers[0] == new Rect(108, 17, 16, 12), "sample layout");
+        int initialHeight = view.Official == null ? 62 : 64;
+        Check(view.Frame == new Rect(-8, -8, 120, initialHeight) &&
+              view.Layers[0] == new Rect(108, initialHeight / 2 - 14, 16, 12), "sample layout");
         int decodes = view.Decodes;
-        var center = view.Screen(new Point(116, 23));
+        var center = view.Screen(new Point(116, initialHeight / 2 - 8));
         Check(view.Begin(center), "select lamp");
         for (int i = 1; i <= 40; ++i) view.Update(center + new Vector(i, -i));
         Check(!work.Dirty, "motion only changes preview");
@@ -248,7 +307,7 @@ internal static class Program
         view.Begin(bottom);
         view.Update(bottom + new Vector(0, 8 * view.Zoom));
         view.Finish(false);
-        Check(view.Frame.Height == 78 && work.Current.Frame!.Corner == sample.Frame!.Corner, "resize keeps source");
+        Check(view.Frame.Height == initialHeight + 16 && work.Current.Frame!.Corner == sample.Frame!.Corner, "resize keeps source");
         view.Begin(view.Handle(Preview.Tool.Top), true);
         Check(work.Current.Frame!.Height == 0 && view.Decodes == decodes, "reset without decoding");
         var tilted = sample.Layers[0] with { Angle = 45, X = 56, Scale = 4 };
@@ -263,7 +322,8 @@ internal static class Program
         for (int scene = 0; scene < 4; scene++)
         {
             view.Set(sample with { Frame = sample.Frame! with { Layout = "layered" } }, -2, scene, true);
-            Check(view.Frame.Width == new[] { 120, 244, 204, 244 }[scene] && view.Frame.Y == -8, "direction");
+            Check(view.Frame.Width == (view.Official == null ? new[] { 120, 244, 204, 244 }[scene]
+                : Math.Max(120, view.MainRegion.Width + 16)) && view.Frame.Y == view.MainRegion.Top - 8, "direction");
             var bitmap = Render(view, 732, 420);
             var pixels = new byte[4];
             var clip = view.Screen(new Point(view.Frame.Right + 7, view.Frame.Y + 24));
@@ -405,7 +465,7 @@ internal static class Program
         var editor = new Editor(imported, input);
         Render(editor.Surface, 1194, 717);
         Check(editor.LayerItems.Children.Count == imported.Layers.Length + 1, "loaded frame and layers");
-        foreach (int scenario in new[] { 1, 3, Preview.SettingsScene, Preview.ListScene })
+        foreach (int scenario in new[] { 1, 3, Preview.SettingsScene, Preview.ListScene, 6, 7, 8 })
         {
             var b = (Button)editor.Scenes.Children[scenario];
             b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -426,9 +486,9 @@ internal static class Program
         editor.Close();
 
         var pinned = new Editor(imported, input);
-        var rowStyle = new InputRows(14, 5, true, 65, 12, 0);
+        var rowStyle = new InputRows(14, 5, true);
         pinned.Commit(imported with { Title = imported.Title.Split('·')[0] + "·拼音定位",
-            Style = imported.Style with { Rows = rowStyle } });
+            Frame = imported.Frame with { Padding = [57, 4, 29, 0] }, Style = imported.Style with { Rows = rowStyle } });
         var folder = Path.GetDirectoryName(output)!;
         var fixedFile = Path.Combine(folder, "pinned.novaplugin");
         pinned.Works.SaveAs(fixedFile);
@@ -455,7 +515,7 @@ internal static class Program
         var doc = sample with { Frame = frame, Style = style };
         var view = new Preview();
         view.Set(doc, 0, 1, false);
-        Check(view.Frame.Height == 86, "preedit, gap and chip, including the two content edges");
+        Check(view.Frame.Height == (view.Official == null ? 138 : 142), "preedit, gap and chip, including the two content edges");
         int decodes = view.Decodes;
         var original = view.Layers[0];
         var pinned = view.Reanchor(0, "right", "start");
@@ -465,10 +525,10 @@ internal static class Program
         double top = original.Top - view.Frame.Top;
         view.Set(changed, 0, Preview.SettingsScene, false);
         Render(view, 640, 430);
-        Check(view.Frame.Height == 150 && view.Layers[0].Top - view.Frame.Top == top, "three entries plus preedit");
+        Check(view.Frame.Height == (view.Official == null ? 202 : 206) && view.Layers[0].Top - view.Frame.Top == top, "three entries plus preedit");
         view.Set(changed, 0, Preview.ListScene, true);
         Render(view, 640, 430);
-        Check(view.Frame.Height == 176 && view.Frame.Left == -57 && view.Layers[0].Top - view.Frame.Top == top,
+        Check(view.Frame.Height == 232 && view.Frame.Left == -57 && view.Layers[0].Top - view.Frame.Top == top,
               "plain list includes all rows and preserves insets and upper anchor");
         Check(view.Decodes == decodes, "switching list samples reuses source bitmaps");
         var last = view.Reanchor(0, "left", "end");
@@ -478,15 +538,16 @@ internal static class Program
         view.Set(doc with { Frame = frame with { Layout = "classic", Height = 0 } }, -1, Preview.ListScene, false);
         Check(view.Frame.Height == 232, "automatic list height includes upper and lower insets");
         view.Set(doc with { Style = style with { RowHeight = 2 } }, -1, Preview.ListScene, false);
-        Check(view.Frame.Height == 231, "custom row spacing affects every candidate");
+        Check(view.Frame.Height == 287, "custom row spacing affects every candidate");
         view.Set(Artwork.Blank(), -2, Preview.SettingsScene, false);
         Render(view, 420, 336);
-        Check(view.Frame.Height == 142, "base theme can preview the settings sample");
+        Check(view.Frame.Height == (view.Official == null ? 140 : 142), "base theme can preview the settings sample");
 
         var floating = doc.Layers[0] with { Side = "right", Align = "center", X = 0, Y = -16 };
         var editor = new Editor(Artwork.Replace(doc, 0, floating));
         editor.SelectItem(0);
         var before = editor.CanvasView.Layers[0];
+        var beforeHeight = editor.CanvasView.Frame.Height;
         var pin = editor.Properties.Children.OfType<Panel>().SelectMany(p => p.Children.OfType<Button>())
             .Single(button => Equals(button.Content, "就近贴角"));
         pin.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -495,17 +556,30 @@ internal static class Program
         ((Button)editor.Scenes.Children[Preview.ListScene]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Check(editor.CanvasView.Layers[0].Top == before.Top, "pin stays near the top after changing scenes");
         editor.UndoButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        Check(editor.Work.Current.Layers[0] == floating && editor.CanvasView.Layers[0].Top == before.Top + 45,
+        Check(editor.Work.Current.Layers[0] == floating && editor.CanvasView.Layers[0].Top == before.Top + (editor.CanvasView.Frame.Height - beforeHeight) / 2,
               "one undo restores the centered anchor and offsets in the taller scene");
         editor.Close();
     }
 
     static void TestTextPanel(Document sample, string dir, string? shots)
     {
+        static IEnumerable<Control> Inputs(DependencyObject parent)
+        {
+            foreach (var child in LogicalTreeHelper.GetChildren(parent).OfType<DependencyObject>())
+            {
+                if (child is ComboBox or TextBox) yield return (Control)child;
+                else foreach (var input in Inputs(child)) yield return input;
+            }
+        }
         var editor = new Editor(sample);
         editor.TextButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        var controls = editor.Properties.Children.OfType<DockPanel>().Select(r => (Control)r.Children[1])
-            .ToDictionary(System.Windows.Automation.AutomationProperties.GetName);
+        Expander Section(string name) => editor.Properties.Children.OfType<Expander>().Single(e => name.Equals(e.Header));
+        Check(!Section("正文").IsExpanded && !Section("样式").IsExpanded, "text settings start collapsed");
+        if (shots != null) Render(editor.Surface, 1194, 717, Path.Combine(shots, "collapsed.png"));
+        Section("正文").IsExpanded = true;
+        if (shots != null) Render(editor.Surface, 924, 532, Path.Combine(shots, "body.png"));
+        Section("样式").IsExpanded = true;
+        var controls = Inputs(editor.Properties).ToDictionary(System.Windows.Automation.AutomationProperties.GetName);
         void Type(string label, string text)
         {
             var input = (TextBox)controls[label];
@@ -527,7 +601,7 @@ internal static class Program
         Type("垂直偏移", "-3");
         var edited = editor.Work.Current;
         Check(edited.Style.Font == new ThemeFont(SystemFontsList.Find("Microsoft YaHei UI")!.Name,
-              SystemFontsList.Find("Consolas")!.Name, 18), "independent installed fonts");
+              Size: 18, Latin: SystemFontsList.Find("Consolas")!.Name), "independent installed fonts");
         Check(edited.Frame!.Padding.SequenceEqual(new[] {13, 5, 3, 11}) &&
               editor.CanvasView.Frame.TopLeft == new Point(-13, -5), "move body while keeping outer size");
         Render(editor.Surface, 1194, 717, shots == null ? null : Path.Combine(shots, "fonts.png"));
@@ -538,31 +612,30 @@ internal static class Program
         Check(editor.Work.Current.Frame!.Offset(1) == 0, "position undo");
         editor.Work.Redo();
         ((ComboBox)controls["排列方式"]).SelectedIndex = 1;
-        controls = editor.Properties.Children.OfType<DockPanel>().Select(r => (Control)r.Children[1])
-            .ToDictionary(System.Windows.Automation.AutomationProperties.GetName);
+        Check(Section("正文").IsExpanded && Section("样式").IsExpanded, "keep both groups open after changing layout");
+        controls = Inputs(editor.Properties).ToDictionary(System.Windows.Automation.AutomationProperties.GetName);
         Type("拼音字号", "12");
         Type("两行间距", "9");
-        Type("拼音距左", "27");
-        Type("拼音距顶", "11");
-        Type("候选横移", "-4");
-        Type("候选横移", "-28");
+        Type("两行间距", "-1");
         Type("拼音字号", "41");
-        var rows = new InputRows(12, 9, true, 27, 11, -4);
-        Check(editor.Work.Current.Style.Rows == rows, "position controls reject invalid offset and size");
+        var rows = new InputRows(12, 9, true);
+        Check(editor.Work.Current.Style.Rows == rows, "reject invalid gap and size");
         editor.SelectItem(Editor.TextStyle);
+        Section("正文").IsExpanded = false;
+        Check(Section("样式").IsExpanded, "collapse the text settings independently");
         Render(editor.Surface, 1194, 770, shots == null ? null : Path.Combine(shots, "rows.png"));
         var plugin = Path.Combine(dir, "typography.novaplugin");
         editor.Work.Save(plugin);
         var roundTrip = Native.Open(plugin);
         Check(roundTrip.Style.Font == edited.Style.Font && roundTrip.Frame!.Padding.SequenceEqual(edited.Frame.Padding),
               "save and reload typography");
-        Check(roundTrip.Style.Rows == rows, "open with the same pinyin coordinates");
+        Check(roundTrip.Style.Rows == rows, "open with the same preedit order");
         var preview = new Preview();
         foreach (var scene in new[] { 1, 3, Preview.SettingsScene })
         {
             preview.Set(roundTrip with { Frame = roundTrip.Frame! with { Height = 140 } }, -1, scene, false);
-            Check(preview.Frame.TopLeft == new Point(0, 0) && preview.InputOrigin == new Point(27, 11)
-                && preview.CandidateOrigin == new Point(23, 44), "two anchored rows across directions and list");
+            Check(preview.Frame.Left == -13 && preview.Frame.Top <= -5 && preview.InputOrigin == new Point(8, 8)
+                && preview.CandidateOrigin == new Point(8, 41), "left aligned rows across directions and list");
         }
         preview.Set(edited, -1, 3, false);
         Check(preview.InputOrigin.Y > preview.CandidateOrigin.Y, "automatic upward order");
@@ -570,26 +643,233 @@ internal static class Program
         Native.Export(roundTrip, plain, false);
         var reopenedBase = Native.Open(plain);
         Check(reopenedBase.Style.Rows == rows && reopenedBase.Style.Font == edited.Style.Font, "export imported fonts without a frame");
-        var stable = Path.Combine(dir, "stable-output.novaplugin");
-        ThemePackage.ExportStable(roundTrip, stable, false);
-        var compatible = Native.Open(stable);
-        Check(compatible.Frame == null && compatible.Layers.Length == 0 && compatible.Style.Rows == new InputRows()
-              && compatible.Style.Font == edited.Style.Font && compatible.Origin!.Id != roundTrip.Origin!.Id,
-              "stable export keeps fonts, separates static identity and leaves draft features out");
-        using (var archive = ZipFile.OpenRead(stable))
-        {
-            using var manifest = new StreamReader(archive.GetEntry("manifest.yaml")!.Open());
-            Check(archive.GetEntry("skin.yaml") == null && archive.GetEntry("typography.yaml") == null &&
-                  manifest.ReadToEnd().Contains("min_nova: \"1.0.6.2\""), "target stable Nova only");
-        }
+        preview.Set(reopenedBase, -1, 3, false);
+        Check(preview.Frame.TopLeft == new Point(0, 0) && preview.InputOrigin == new Point(8, 8), "base fallback without image padding");
         var unknown = new ThemeFont("Missing Example Font", "", 16.5);
         var missing = new Editor(roundTrip with { Style = roundTrip.Style with { Font = unknown } });
         missing.SelectItem(Editor.TextStyle);
-        var choice = missing.Properties.Children.OfType<DockPanel>().First().Children[1] as ComboBox;
+        var choice = Inputs(missing.Properties).OfType<ComboBox>().Single(box =>
+            System.Windows.Automation.AutomationProperties.GetName(box) == "中文字体");
         Check(choice!.Text.Contains("本机缺失") && missing.Work.Current.Style.Font == unknown,
               "keep unavailable family without substituting");
         missing.Close();
         editor.Close();
+    }
+
+    static void Appearance(Document sample, string dir)
+    {
+        var layer = sample.Layers[0] with { Avoid = "left", Side = "left", X = 30 };
+        var style = sample.Style with { Rows = new(13.5, 4.5, true),
+            Elements = new("main_row", "dot", "square", "line", "apostrophe"),
+            Font = new("Example", "Mono", 17, "Latin"), ColumnGap = 14, ChipRadius = 4.5,
+            Colors = new(sample.Style.Colors) { ["connector"] = "#99AABB80" } };
+        var doc = Artwork.Replace(sample, 0, layer) with { Style = style,
+            Frame = sample.Frame! with { Layout = "layered" } };
+        var path = Path.Combine(dir, "v1.novaplugin");
+        Native.Save(doc, path);
+        var saved = Native.Open(path);
+        Check(saved.Style.Elements == style.Elements &&
+            saved.Style.Rows == style.Rows && saved.Style.Font == style.Font && saved.Style.ChipRadius == 4.5 &&
+            saved.Style.Colors["connector"] == "#99AABB80", "appearance round trip");
+        using (var zip = ZipFile.OpenRead(path))
+        {
+            string Read(string name) { using var r = new StreamReader(zip.GetEntry(name)!.Open()); return r.ReadToEnd(); }
+            Check(zip.GetEntry("typography.yaml") == null && !Read("theme.yaml").Contains("shape:") &&
+                Read("manifest.yaml").Contains($"min_nova: \"{Minimum}\"") &&
+                Read("skin.yaml").Contains("wrap: main_row") && Read("skin.yaml").Contains("avoid: left") &&
+                Read("skin.yaml").Contains("frame_padding: [40, 8, 8, 8]"), "canonical v1 names and padding");
+        }
+        var view = new Preview();
+        view.Set(saved, -1, 1, false);
+        Check(view.Frame.Left == -40, "restored avoidance");
+        var editor = new Editor(saved);
+        editor.SelectItem(0);
+        var avoid = editor.Properties.Children.OfType<DockPanel>().Select(r => (Control)r.Children[1]).OfType<ComboBox>()
+            .Single(c => System.Windows.Automation.AutomationProperties.GetName(c) == "自动避让");
+        avoid.SelectedIndex = 0;
+        Check(editor.Work.Current.Layers[0].Avoid == "none" && editor.CanvasView.Frame.Left == 0, "disable avoidance");
+        editor.UndoButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check(editor.CanvasView.Frame.Left == -40 && editor.Work.Current.Layers[0].Avoid == "left", "undo avoidance");
+        editor.Close();
+        var moved = Artwork.Replace(saved, 0, saved.Layers[0] with { X = 24 });
+        view.Set(moved, -1, 1, false);
+        Check(view.Frame.Left == -34, "allow shrink after reopen");
+        view.Set(Artwork.Replace(saved, 0, saved.Layers[0] with { X = 36 }), -1, 1, false);
+        Check(view.Frame.Left == -46, "grow after reopen");
+        view.Set(saved, -1, 6, false);
+        Render(view, 620, 320);
+        Check(view.MainRegion == view.PanelRegion && view.Frame.Height >= view.CandidateOrigin.Y + 2 * 36,
+            "all main rows wrapped");
+        view.Set(saved, -1, 7, false);
+        Render(view, 620, 320);
+        Check(view.Frame.Right < view.PanelRegion.Right && view.Frame.Bottom < view.PanelRegion.Bottom,
+            "predictions stay outside the main row");
+        view.Set(saved with { Frame = saved.Frame! with { Padding = [8,28,8,28] } }, -1, 7, false);
+        if (view.Official == null)
+            Check(view.AlternativeRegion.Top > view.Frame.Bottom, "fallback prediction clearance");
+        else
+        {
+            Check(!view.AlternativeRegion.IsEmpty && view.AlternativeRegion.Bottom > view.MainRegion.Bottom &&
+                  view.PredictionCrossesFrame, "report crossing without shifting the prediction");
+            view.Set(saved with { Frame = saved.Frame! with { Layout = "classic" } }, -1, 7, false);
+            Check(!view.PredictionCrossesFrame && view.Frame.Contains(view.AlternativeRegion),
+                "panel wrap encloses the prediction");
+        }
+        view.Set(saved, -1, 8, false);
+        Render(view, 620, 320);
+        Check(view.MainRegion == view.PanelRegion && view.Frame.Contains(view.PanelRegion), "text card");
+        Reject(() => Native.Save(Artwork.Replace(doc, 0, layer with { X = 450 }), Path.Combine(dir, "oversize.novaplugin")));
+        Reject(() => Native.Validate(Artwork.Replace(doc, 0, layer with { Avoid = "up" })));
+        Reject(() => Native.Validate(doc with { Style = style with { Elements = style.Elements with { Divider = "bar" } } }));
+        string ThemeFile(string name, string skinExtra = "", bool typography = false)
+        {
+            var target = Path.Combine(dir, name + ".novaplugin");
+            using var zip = ZipFile.OpenRead(path);
+            using var output = ZipFile.Open(target, ZipArchiveMode.Create);
+            var manifest = new System.Text.StringBuilder("id: example\ntype: theme\napi_version: 1\nname: Example\nversion: 1.0.2\nfiles:\n");
+            void Add(string file, byte[] bytes)
+            {
+                using var s = output.CreateEntry(file).Open();
+                s.Write(bytes);
+                manifest.Append($"  {file}: {Native.Digest(bytes)}\n");
+            }
+            if (skinExtra.Length != 0) Add("theme.yaml", "version: 1\n"u8.ToArray());
+            else Add("theme.yaml", "version: 1\nshape:\n  edge: 8\ncolors:\n  preedit: \"#145ABC\"\n  divider: \"#FFFFFF80\"\nstyle:\n  divider: line\n"u8.ToArray());
+            if (typography) Add("typography.yaml", "version: 1\nfixed: 1\nx: 65\ny: 12\n"u8.ToArray());
+            Add("skin.yaml", System.Text.Encoding.UTF8.GetBytes("version: 1\nlayout: layered\nframe: frame.png\nslice: [8,8,8,8]\npadding: [8,28,8,8]\n" + skinExtra));
+            using var buffer = new MemoryStream();
+            using (var input = zip.GetEntry("frame.png")!.Open()) input.CopyTo(buffer);
+            Add("frame.png", buffer.ToArray());
+            using var writer = new StreamWriter(output.CreateEntry("manifest.yaml").Open());
+            writer.Write(manifest.ToString());
+            return target;
+        }
+        var compatible = Native.Open(ThemeFile("beta8-aliases"));
+        Check(compatible.Frame!.Layout == "layered" && compatible.Frame.Padding.SequenceEqual(new[] {8,28,8,8}) &&
+              compatible.Style.Edge == 8 && compatible.Style.Colors["preedit"] == "#145ABC" &&
+              compatible.Style.Elements.Divider == "line", "Beta.8 alias input");
+        var roundTrip = Path.Combine(dir, "canonical-copy.novaplugin");
+        Native.Save(compatible, roundTrip);
+        Check(Native.Open(roundTrip).Origin!.Id == compatible.Origin!.Id, "keep compatible plugin identity");
+        foreach (var invalid in new[] {ThemeFile("old-rows", typography: true),
+            ThemeFile("old-pinyin", "pinyin: \"#145ABC\"\n"), ThemeFile("old-divider", "divider: \"#FFFFFF80\"\n")})
+        {
+            var before = File.ReadAllBytes(invalid);
+            Reject(() => Native.Open(invalid));
+            Check(before.SequenceEqual(File.ReadAllBytes(invalid)), "unsupported theme left intact");
+        }
+    }
+
+    static void TestPreview(Document sample, string dir)
+    {
+        var view = new Preview();
+        bool required = Environment.GetEnvironmentVariable("STUDIO_REQUIRE_NOVA_UI") == "1";
+        var styled = sample with { Style = sample.Style with {
+            Elements = new(Backdrop: "main_row", Divider: "line", Separator: "dot") } };
+        for (int scene = 0; scene < 9; ++scene)
+        {
+            view.Set(styled, -2, scene, false);
+            Render(view, 640, 420);
+            if (view.Official is not { } display)
+            {
+                Check(!required, $"missing official layout for scene {scene}");
+                continue;
+            }
+            Check(display.Runs.Length != 0 && display.Backdrop != null &&
+                  Display.Bounds(display.Backdrop) == view.MainRegion, $"engine regions {scene}");
+            Check((scene == 8) == (display.Hits.Length == 0), $"engine input regions {scene}");
+            if (scene == 7)
+            {
+                Check(display.Path.Length != 0 && display.Divider != null && display.Hits.Any(h => h.Action == 1),
+                    "prediction branches, divider and alternative hits");
+                var prediction = view.AlternativeRegion;
+                view.Set(styled with { Frame = styled.Frame! with { Layout = "layered", Height = 220 } }, -2, 7, false);
+                Check(view.AlternativeRegion == prediction, "artwork never moves official candidate positions");
+            }
+        }
+
+        var layer = sample.Layers[0] with { Side = "top", X = 0, Y = -6, Align = "repeat", Spacing = 23, Count = 5 };
+        var doc = Artwork.Replace(sample, 0, layer);
+        view.Set(doc, -2, 0, false);
+        Render(view, 660, 400);
+        Check(view.Copies(0) == 5 && view.Instance(0, 4).X == view.Frame.X + 92, "repeat start positions");
+        var center = view.Screen(view.Instance(0, 3).TopLeft + new Vector(8, 6));
+        Document? edited = null;
+        view.Edited += next => edited = next;
+        Check(view.Begin(center), "select the fourth copy");
+        view.Update(center + new Vector(3, 2) * view.Zoom);
+        view.Finish(false);
+        Check(edited != null && Math.Abs(edited.Layers[0].X - 3) < 1e-8 &&
+            Math.Abs(edited.Layers[0].Y + 4) < 1e-8 && Math.Abs(view.Instance(0, 1).X - view.Frame.X - 26) < 1e-8,
+            "drag any copy to move the whole layer");
+        Check(view.Reanchor(0, "left", "repeat").Align == "start" && !Clearance.Supports(layer, "right")
+            && Clearance.Supports(layer, "top"), "vertical edge and clearance");
+        foreach (string mode in new[] { "repeat", "space-between", "stretch" })
+        {
+            var changed = Artwork.Replace(doc, 0, layer with { Align = mode, Side = "bottom" });
+            var path = Path.Combine(dir, "placement-" + mode + ".novaplugin");
+            Native.Save(changed, path);
+            var loaded = Native.Open(path);
+            var saved = loaded.Layers[0];
+            Check(saved.Align == mode && saved.Spacing == 23 && saved.Count == 5,
+                "spacing and count survive " + mode);
+            view.Set(loaded, 0, 0, false);
+            Render(view, 660, 400);
+            if (mode == "space-between")
+                Check(view.Copies(0) == 5 && view.Instance(0, 4).Right == view.Frame.Right, "flush outer copies");
+            if (mode == "stretch")
+                Check(view.Copies(0) == 1 && view.Layers[0].Width == view.Frame.Width &&
+                      view.Layers[0].Height == 12, "stretch preserves height");
+        }
+        view.Set(Artwork.Replace(doc, 0, layer with { Scale = 20 }), -2, 0, false);
+        Check(view.Copies(0) == 0, "oversized repeat is hidden");
+        view.Set(Artwork.Replace(doc, 0, layer with { Scale = 20, Align = "space-between" }), -2, 0, false);
+        Check(view.Copies(0) == 1 && view.Layers[0].Left == view.Frame.Left - 20, "oversized singleton centered");
+        Reject(() => Native.Validate(Artwork.Replace(doc, 0, layer with { Side = "right" })));
+        Reject(() => Native.Validate(Artwork.Replace(doc, 0, layer with { Spacing = 3 })));
+        Reject(() => Native.Validate(Artwork.Replace(doc, 0, layer with { Count = 65 })));
+    }
+
+    static void TestSubmission(Document sample, string dir)
+    {
+        string FileFor(string name) => Path.Combine(dir, name + ".novaplugin");
+        var doc = sample with { Author = "工坊测试", License = "CC0-1.0", Source = "合成素材" };
+        var meta = new ExportMetadata("1.0.0-beta.1", "绿色 #1：方格灯 & 光晕");
+        Native.Export(doc, FileFor("submission"), true, true, true, meta);
+        var opened = ThemePackage.Open(FileFor("submission"), forMarket: true);
+        Check(opened.Origin!.Version == meta.Version && opened.Origin.Description == meta.Description,
+            "pre-release metadata round trip");
+        Native.Export(opened, FileFor("updated"), true, true, true, new("1.0.0", "新版"));
+        var updated = ThemePackage.Open(FileFor("updated"), forMarket: true);
+        Check(updated.Origin!.Version == "1.0.0" && updated.Origin.Id == opened.Origin.Id &&
+            updated.Origin.Description == "新版", "release upgrade keeps ID and replaces description");
+        var session = new Session(updated, FileFor("updated"));
+        session.Commit(updated with { Title = "方格灯 2" });
+        Check(session.Snapshot().Origin!.Version == "1.0.1" && session.Dirty, "predict next without saving draft");
+        Native.Export(updated, FileFor("market-base"), false, true, true, new("2.0", "基础配色"));
+        var plain = ThemePackage.Open(FileFor("market-base"), forMarket: true);
+        Check(plain.Frame == null && plain.Origin!.Id != updated.Origin.Id &&
+            plain.Origin.Version == "2.0", "base variant with chosen version");
+        Native.Export(doc, FileFor("offline"), true);
+        Reject(() => ThemePackage.Open(FileFor("offline"), forMarket: true));
+        Reject(() => Native.Export(doc, FileFor("invalid-version"), false, metadata: new("2\nid: bad", "test")));
+        Check(!File.Exists(FileFor("invalid-version")), "invalid version never published");
+        const string registry = "{\"plugins\":[{\"id\":\"a\",\"version\":\"1.0\"}]}";
+        Check(MarketSubmission.Published(registry, "new") == null &&
+            MarketSubmission.VersionError("1.0.0", MarketSubmission.Published(registry, "a")) != null &&
+            MarketSubmission.VersionError("1.0.0", "1.0.0-rc.2") == null &&
+            PluginVersion.Compare("1.0-beta.10", "1.0-beta.2") > 0 &&
+            PluginVersion.Compare("1.0-alpha.9", "1.0-beta.1") < 0 &&
+            PluginVersion.Compare("1.0-beta.5", "1.0-rc.1") < 0, "market version ordering");
+        const string link = "https://example.org/灯.novaplugin?a=1&b=2";
+        var form = new Uri(MarketSubmission.FormUrl("灯 & 月", link, "预览\n#1 &terms=true"));
+        var query = System.Web.HttpUtility.ParseQueryString(form.Query);
+        Check(form.Host == "github.com" && query["template"] == "submit-plugin.yml" &&
+            query["title"] == "[插件投稿] 灯 & 月" && query["url"] == link &&
+            query["notes"] == "预览\n#1 &terms=true" && query["terms"] == null, "encoded form leaves authorization to author");
+        foreach (var invalid in new[] { "http://example.org/a.novaplugin", "https://github.com/a/b/blob/main/a.novaplugin",
+                  "https://example.com/download", "https://user:password@example.org/p.novaplugin" })
+            Reject(() => MarketSubmission.FormUrl("test", invalid, ""));
     }
 
     [STAThread]
@@ -599,19 +879,44 @@ internal static class Program
         var temp = Directory.CreateTempSubdirectory("studio-tests-");
         try
         {
+            if (args is ["--convert-gallery", var input, var output])
+            {
+                ConvertGallery(input, output);
+                return;
+            }
             var sample = Artwork.Sample();
             Native.Validate(sample);
-            var fixture = Path.Combine(AppContext.BaseDirectory, "dragon-maiden.novaplugin");
-            // This appearance-v1 sample requires the beta client.
-            Reject(() => Native.Open(fixture));
+
+            var fixture = Path.Combine(temp.FullName, "many-layers.novaplugin");
+            var layered = sample with
+            {
+                Author = "测试作者", License = "CC0-1.0", Source = "方格灯测试样例", Readme = "# 七层装饰",
+                Layers = Enumerable.Range(0, 7).Select(i => sample.Layers[i % 2] with { Id = $"lamp-{i}", X = i * 4 }).ToArray()
+            };
+            Native.Export(layered, fixture, true, true);
+            var seven = Native.Open(fixture);
+            Check(seven.Frame != null && seven.Layers.Length == 7 && !string.IsNullOrWhiteSpace(seven.Readme),
+                  "fixture opens with a frame, seven decorations and README");
+            var copyPath = Path.Combine(temp.FullName, "many-layers-copy.novaplugin");
+            Native.Export(seven, copyPath, true, true);
+            var sevenCopy = Native.Open(copyPath);
+            Check(sevenCopy.Origin!.Id == seven.Origin!.Id && sevenCopy.Readme == seven.Readme &&
+                  sevenCopy.Author == seven.Author && sevenCopy.Source == seven.Source &&
+                  sevenCopy.License == seven.License, "multi-layer fixture keeps identity, credits and README");
+            TestPreview(sample, temp.FullName);
+            Appearance(sample, temp.FullName);
             TestFiles(sample, temp.FullName);
+            TestSubmission(sample, temp.FullName);
             TestPluginRoundTrip(temp.FullName, args.ElementAtOrDefault(3), args.ElementAtOrDefault(4));
             TestSampling(sample, temp.FullName, args.Length >= 1 ? Path.Combine(Path.GetDirectoryName(args[0])!, "sampling.png") : null);
             TestDecorationQuality(sample, temp.FullName);
             TestExport(sample, args.Length >= 3 ? Directory.CreateDirectory(args[2]).FullName : temp.FullName);
             TestTextPanel(sample, args.ElementAtOrDefault(2) ?? temp.FullName,
                           args.Length > 0 ? Path.GetDirectoryName(args[0]) : null);
+            TestReadme(sample, temp.FullName);
             TestCanvas(sample);
+            TestCreativeTools(sample, temp.FullName);
+            TestProjects(sample, temp.FullName);
             TestLayoutModes(sample);
             TestTransparentLayer(sample);
             checks += LibraryTests.Run();
@@ -623,7 +928,7 @@ internal static class Program
             Render(editor.Surface, 924, 532, args.ElementAtOrDefault(1));
             Check(editor.CanvasView.ActualWidth > 380, "compact layout");
             editor.SelectItem(-2);
-            Render(editor.Surface, 1194, 717);
+            Render(editor.Surface, 1194, 717, args.Length > 0 ? Path.Combine(Path.GetDirectoryName(args[0])!, "palette.png") : null);
             editor.ShowInTaskbar = false;
             editor.ShowActivated = false;
             editor.Opacity = 0;

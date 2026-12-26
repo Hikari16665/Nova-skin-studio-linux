@@ -38,10 +38,9 @@ FrameCuts frame_plan(const FrameInput& input) {
 
     const auto [left, top, width, height, pl, pt, pr, pb, minimum, target,
                 sl, st, sr, sb] = input;
-    const double spare = target > 0 ? std::max(0.0, target - height) : pt + pb;
-    // Preserve the original padding bias, leaving an odd extra unit below.
-    const double above = target > 0
-        ? std::clamp(std::floor((spare + pt - pb) * 0.5), 0.0, spare) : pt;
+    const double extra = std::max(0.0, target - height - pt - pb);
+    const double spare = pt + pb + extra;
+    const double above = pt + std::floor(pt + pb > 0 ? extra * pt / (pt + pb) : extra * 0.5);
     const auto x = cuts(left - pl, std::max(minimum, width + pl + pr), sl, sr);
     const auto y = cuts(top - above, height + spare, st, sb);
     return {x[0], x[1], x[2], x[3], y[0], y[1], y[2], y[3]};
@@ -67,6 +66,33 @@ LayerBounds layer_plan(const LayerInput& input) {
     const double ax = side < 2 ? side : align * 0.5;
     const double ay = side < 2 ? align * 0.5 : side - 2;
     return {left + (fw - width) * ax + x, top + (fh - height) * ay + y, width, height};
+}
+
+DecorationPlan decoration_plan(const DecorationInput& input) {
+    check_input(input);
+    const double mode = input[11], spacing = input[12], count = input[13];
+    if (mode < 0 || mode > 5 || mode != std::floor(mode) || (mode >= 3 && input[10] < 2) ||
+        spacing < 4 || spacing > 2048 || spacing != std::floor(spacing) ||
+        count < 2 || count > 64 || count != std::floor(count))
+        throw Error(Code::argument, "Invalid decoration mode, side, spacing or count");
+
+    LayerInput first;
+    std::copy_n(input.begin(), first.size(), first.begin());
+    if (mode >= 3) first[11] = 0;
+    auto [x, y, w, h] = layer_plan(first);
+    double step = 0, copies = 1;
+    const double frame = input[2];
+    if (mode == 3) {
+        step = spacing;
+        copies = std::clamp(1 + std::floor((frame - w) / step), 0., 128.);
+    } else if (mode == 4) {
+        copies = std::clamp(std::floor(frame / w), 1., count);
+        if (copies > 1) step = (frame - w) / (copies - 1);
+        else x += (frame - w) / 2;
+    } else if (mode == 5) {
+        w = frame;
+    }
+    return {x, y, w, h, step, copies};
 }
 
 } // namespace studio

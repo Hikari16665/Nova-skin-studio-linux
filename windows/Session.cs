@@ -1,4 +1,5 @@
 using System.IO;
+using System.Windows.Media.Imaging;
 
 namespace NovaStudio;
 
@@ -68,6 +69,39 @@ internal static class Artwork
         return next;
     }
 
+    public static Document Flip(Document doc, int index) =>
+        Replace(doc, index, doc.Layers[index] with { Mirrored = !doc.Layers[index].Mirrored });
+
+    // Only bake into the plugin copy. Originals can be shared by unrelated layers.
+    public static Document BakeMirrors(Document doc)
+    {
+        if (!doc.Layers.Any(l => l.Mirrored)) return doc;
+        var assets = new Dictionary<string, byte[]>(doc.Assets);
+        var flipped = new Dictionary<string, string>();
+        var layers = doc.Layers.Select(layer =>
+        {
+            if (!layer.Mirrored) return layer;
+            if (!flipped.TryGetValue(layer.Asset, out var hash))
+            {
+                var image = Native.Pixels(assets[layer.Asset]);
+                int w = image.PixelWidth, h = image.PixelHeight;
+                var pixels = new int[w * h];
+                image.CopyPixels(pixels, w * 4, 0);
+                for (int y = 0; y < h; y++) Array.Reverse(pixels, y * w, w);
+                var bitmap = BitmapSource.Create(w, h, 96, 96, image.Format, null, pixels, w * 4);
+                var png = new PngBitmapEncoder();
+                png.Frames.Add(BitmapFrame.Create(bitmap));
+                using var stream = new MemoryStream();
+                png.Save(stream);
+                var bytes = stream.ToArray();
+                flipped[layer.Asset] = hash = Native.Digest(bytes);
+                assets.TryAdd(hash, bytes);
+            }
+            return layer with { Asset = hash, Mirrored = false };
+        }).ToArray();
+        return (doc with { Layers = layers, Assets = assets }).Pruned();
+    }
+
     public static Document Replace(Document doc, int index, LayerData layer)
     {
         if (layer == doc.Layers[index]) return doc;
@@ -85,10 +119,14 @@ internal sealed class Session(Document initial, string? path = null)
     private Document saved = initial;
     public Document Current { get; private set; } = initial;
     public string? FileName { get; private set; } = path;
+    internal string? Home { get; set; }
+    internal bool Pending => saved.Local.Pending != null;
     public Document? Saved => FileName == null ? null : saved;
     public bool Dirty => !ReferenceEquals(saved, Current);
     public bool CanUndo => past.Count > 0;
     public bool CanRedo => future.Count > 0;
+
+    internal void MarkUnchanged() => Current = saved;
 
     public void Commit(Document next)
     {
@@ -126,14 +164,31 @@ internal sealed class Session(Document initial, string? path = null)
         Current = future.Pop();
     }
 
+    public Document Snapshot()
+    {
+        var origin = saved.Origin;
+        bool changed = FileName != null && Dirty;
+        if (changed && origin != null && ThemeProject.Root(FileName!) == null)
+            origin = origin with { Version = PluginVersion.Next(origin.Version) };
+        return Current with { Local = saved.Local, Revision = changed ? checked(saved.Revision + 1) : saved.Revision, Origin = origin };
+    }
+
     public void Save(string file)
     {
-        ulong revision = FileName != null && Dirty ? checked(saved.Revision + 1) : saved.Revision;
-        var next = Current with { Revision = revision };
+        var next = Snapshot();
         if (File.Exists(file) && !string.Equals(FileName, file, StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("请选择新的文件名。");
-        next = next with { Origin = saved.Origin };
-        next = next with { Origin = Native.Save(next, file) };
+        bool same = string.Equals(FileName, file, StringComparison.OrdinalIgnoreCase);
+        if (same && !Dirty && !Pending && File.Exists(file) && File.Exists(ThemeProject.DraftPath(file)) &&
+            File.Exists(Path.ChangeExtension(file, ".png")))
+        {
+            ThemeProject.VerifyCurrent(saved, file);
+            return;
+        }
+        if (!same) next = next with { Local = new() };
+        if (same && !string.IsNullOrEmpty(next.Origin?.Hash) && !File.Exists(file))
+            throw new InvalidDataException("原插件已移动，请另存为。");
+        next = ThemeProject.Save(next, file);
         saved = Current = next;
         FileName = file;
     }

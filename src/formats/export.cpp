@@ -12,11 +12,12 @@ namespace studio {
 namespace {
 
 // This is the Windows v1 target. The project format has its own, larger limits.
+constexpr auto minimum_nova = STUDIO_NOVA_MINIMUM;
 constexpr std::size_t image_budget = 8u << 20;
 constexpr std::size_t pixel_budget = 4u << 20;
 constexpr std::string_view colors[] = {
     "blue", "purple", "orange", "green", "chip_text", "focus", "focus_text",
-    "alt_fill", "alt_hover", "card", "text", "dim", "share", "branch"
+    "alt_fill", "alt_hover", "card", "text", "dim", "share", "branch", "preedit", "divider", "connector"
 };
 
 void limit(bool ok, const std::string& message) {
@@ -73,17 +74,33 @@ std::string theme(const Project& p, const std::string& title, const std::string&
     limit(p.edge >= 2 && p.edge <= 30, "Theme edge must be 2 to 30");
     limit(p.chip_padding >= 2 && p.chip_padding <= 24, "Theme chip padding must be 2 to 24");
     auto text = "version: 1\nname: " + title + "\nauthor: " + author + "\nappearance: " + p.appearance;
-    if (p.font) {
-        auto family = [](const std::string& name) {
-            return name.empty() ? std::string("\"\"") : scalar(name, "Font family");
-        };
-        char size[32];
-        auto end = std::to_chars(size, size + sizeof(size), p.font->size);
-        if (end.ec != std::errc{}) throw Error(Code::format, "Invalid font size");
-        text += "\nfont:\n  face: " + family(p.font->face) + "\n  mono: " + family(p.font->mono) +
-                "\n  size: " + std::string(size, end.ptr);
+    const auto& a = p.options;
+    auto number = [](double v) {
+        char buffer[64];
+        auto end = std::to_chars(buffer, buffer + sizeof(buffer), v, std::chars_format::general);
+        if (end.ec != std::errc{}) throw Error(Code::format, "Invalid appearance number");
+        return std::string(buffer, end.ptr);
+    };
+    if (p.font || a.preedit_size != 0) {
+        text += "\nfont:";
+        if (p.font) {
+            auto family = [](const std::string& name) {
+                return name.empty() ? std::string("\"\"") : scalar(name, "Font family");
+            };
+            text += "\n  face: " + family(p.font->face) + "\n  mono: " + family(p.font->mono) +
+                    "\n  size: " + number(p.font->size) + "\n  latin: " + family(p.font->latin);
+        }
+        text += "\n  preedit_size: " + number(a.preedit_size);
     }
-    text += "\nshape:\n  edge: " + std::to_string(p.edge) + "\n  chip_padding: " + std::to_string(p.chip_padding) + "\n";
+    text += "\nlayout:\n  edge: " + std::to_string(p.edge) + "\n  column_gap: " + number(a.column_gap) +
+            "\n  row_height: " + number(a.row_height) + "\n  chip_height: " + number(a.chip_height) +
+            "\n  backdrop: " + a.backdrop + "\n  preedit_position: " + a.preedit_position +
+            "\n  preedit_gap: " + number(a.preedit_gap) +
+            "\nstyle:\n  chip_padding: " + std::to_string(p.chip_padding) +
+            "\n  chip_radius: " + number(a.chip_radius) + "\n  card_radius: " + number(a.card_radius) +
+            "\n  connector: " + a.connector + "\n  branch: " + a.branch + "\n  divider: " + a.divider +
+            "\n  syllable_separator: " + a.separator + "\n  selected_char: " + a.selected_char +
+            "\n  preview_alt: " + a.preview_alt + "\n";
     if (!p.colors.empty()) text += "colors:\n";
     for (const auto& [key, color] : p.colors) {
         if (std::find(std::begin(colors), std::end(colors), key) == std::end(colors))
@@ -141,8 +158,8 @@ std::string skin(const Project& p, Files& files, PreviewArtwork& artwork, Qualit
     artwork.frame = f.slice ? decode_png(p.assets.at(f.asset)) : sample_frame(decode_png(p.assets.at(f.asset)), f.corner, f.sampling);
     posters.add("frame.png", artwork.frame, f.slice ? &p.assets.at(f.asset) : nullptr);
     const int dx = static_cast<int>(size.dx), dy = static_cast<int>(size.dy);
-    auto text = "version: 1\nlayout: " + f.layout + "\nframe: frame.png\nslice: " + insets(f.slice.value_or(Insets{dx, dy, dx, dy})) +
-                "padding: " + insets(f.padding);
+    auto text = std::string("version: 1\nwrap: ") + (f.layout == "layered" ? "main_row" : "panel") + "\nframe: frame.png\nslice: " + insets(f.slice.value_or(Insets{dx, dy, dx, dy})) +
+                "frame_padding: " + insets(f.padding);
     if (f.min_width) text += "min_width: " + std::to_string(f.min_width) + "\n";
     if (f.height) text += "frame_height: " + std::to_string(f.height) + "\n";
     struct Source { Image image; std::uint8_t alpha; };
@@ -195,18 +212,30 @@ std::string skin(const Project& p, Files& files, PreviewArtwork& artwork, Qualit
                                       output, reuse ? &p.assets.at(layer.asset) : nullptr);
         text += "  - {image: " + file + ", layer: " + layer.plane + ", side: " + layer.side +
                 ", mode: " + layer.align + ", width: " + std::to_string(width) +
-                ", x: " + std::to_string(std::lround(layer.x)) + ", y: " + std::to_string(std::lround(layer.y)) + "}\n";
+                ", x: " + std::to_string(std::lround(layer.x)) + ", y: " + std::to_string(std::lround(layer.y));
+        if (layer.align == "repeat" || layer.spacing != 64) text += ", spacing: " + std::to_string(layer.spacing);
+        if (layer.align == "space-between" || layer.count != 3) text += ", count: " + std::to_string(layer.count);
+        if (layer.avoid != "none") text += ", avoid: " + layer.avoid;
+        text += "}\n";
         artwork.layers.push_back({i, width, std::move(rendered)});
     }
     return text;
 }
 
-std::string readme(const Project& p, bool images) {
-    std::string text = "# ";
-    // A title is plain text, even if it contains a Markdown image or HTML.
-    for (char c : p.title) {
+void append_plain(std::string& text, const std::string& value) {
+    for (char c : value) {
         if (std::string_view("\\`*_{}[]<>#!~|").find(c) != std::string_view::npos) text += '\\';
         text += c;
+    }
+}
+
+std::string readme(const Project& p, bool images) {
+    std::string text = "# ";
+    append_plain(text, p.title);
+    // Only show shared text credits. Keep URLs in the manifest.
+    if (!p.source.empty() && p.source.find('/') == std::string::npos) {
+        text += u8"\n\n素材来源：";
+        append_plain(text, p.source);
     }
     text += p.appearance == "dark" ? u8"\n\nNova 深色主题。" : u8"\n\nNova 浅色主题。";
     text += images ? u8"显示图片框体和装饰需要静态图片组件。缺少组件时可使用基础配色。"
@@ -215,6 +244,10 @@ std::string readme(const Project& p, bool images) {
 }
 
 } // namespace
+
+std::string preview_theme(const Project& p) {
+    return theme(p, "Studio", "Studio");
+}
 
 Files export_files(const Project& p, bool images, bool publish) {
     // Also enforces valid UTF-8 for callers constructing a Project directly.
@@ -226,13 +259,13 @@ Files export_files(const Project& p, bool images, bool publish) {
                     (images ? "-static" : "-base");
     auto manifest = "id: " + id + "\ntype: theme\nname: " + title + "\nversion: 1.0." + std::to_string(p.revision) +
                     "\napi_version: 1\nauthor: " + author + "\nlicense: " + license + "\n" + source_field(p.source) +
-                    "appearance: " + p.appearance + "\nmin_nova: \"" STUDIO_NOVA_MINIMUM "\"\nfiles:\n";
+                    "appearance: " + p.appearance + "\nmin_nova: \"" + minimum_nova + "\"\nfiles:\n";
     Files files;
     const auto add = [&](const std::string& name, const std::string& text, std::size_t max_size) {
         limit(text.size() <= max_size, name + " exceeds the target size limit");
         files.emplace(name, Bytes(text.begin(), text.end()));
     };
-    add("theme.yaml", theme(p, title, author), 16384);
+    add("theme.yaml", theme(p, title, author), 65536);
     PreviewArtwork artwork;
     if (images) {
         // Retry only resource overflows. Rebuild from the original project on

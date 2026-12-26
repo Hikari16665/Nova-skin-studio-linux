@@ -1,12 +1,18 @@
 # 插件格式与限制
 
-[使用指南](../README.md#制作基础主题) · [开发与测试](development.md)
+[使用指南](../README.md#制作图片皮肤) · [开发与测试](development.md)
 
 工坊读写 `.novaplugin`。包内的 `manifest.yaml` 记录插件 ID、版本、署名、许可和每个文件的 SHA-256。基础主题写入 `theme.yaml`。编辑器的内存快照不随包分发。
 
-正式版按 [NOVA_VERSION](../NOVA_VERSION) 限制导入版本，只导出基础主题。下文的框体与装饰参数供工坊草稿和原生测试使用。正式版导出不包含 `skin.yaml`、装饰图片或 `typography.yaml`。
+实验版按外观 v1 导出。清单的 `min_nova` 使用 [NOVA_VERSION](../NOVA_VERSION) 的数字部分，例如 Beta.14 写入 `1.0.6.3`。原包声明的最低版本更高时保留原值。[旧皮肤转换](release-notes.md#旧皮肤转换)需单独进行。
+
+图片皮肤增加 `skin.yaml` 和 PNG。`classic` 对应 `wrap: panel`，`layered` 对应 `wrap: main_row`。`frame_padding` 记录最终留白。自动避让计算会预留 2 个逻辑像素的间隔，再与手动下限取较大值。仅重开成品无法还原被覆盖的较小下限，保留本地编辑记录可恢复。
 
 ## 导出成品
+
+Windows 实验版将本地工程修订号与投稿版本分开。工程内保存会递增修订，投稿页可以填写数字版本和 alpha、beta、rc 预发布版本。工程外沿用独立插件更新规则。另存为新文件时生成独立 ID。成品与本地编辑记录的关系见[创作与投稿规范](creation.md)。
+
+[本地投稿预检](../windows/SubmissionPlan.cs)按主题校验，官方目标仅保留插件条目。工坊的 12 MiB 包上限比官方普通投稿的 32 MiB 更严格。选择官方目标时会[核对已上架版本](../windows/MarketSubmission.cs)。社区 ZIP 不包含插件。候选插件另存于同名的 `.official` 目录，供[官方脚本校验及 PR 准备](development.md#离线准备官方-pr)。
 
 | 项目 | 限制 |
 | --- | --- |
@@ -46,6 +52,8 @@
 
 示例中的字段均必填。标题不能为空，文本每项最多 4096 字节。ID 和颜色名限 1 至 128 字节的英文字母、数字、下划线或连字符。修订号为正的 64 位无符号整数。`appearance` 取 `light` 或 `dark`，最多 64 个颜色值。`style.font` 可省略，提供时须包含 `face`、`mono` 和 `size`（10 至 40 磅）。字体文件不嵌入。
 
+实验版还支持 `latin` 字体和 `#RRGGBBAA` 颜色。`style.options` 的编码行、几何参数及元素样式见 [StyleData](../windows/Document.cs)。
+
 | 编辑资源 | 限制 |
 | --- | --- |
 | JSON | 1 MiB，深度 12，最多 16,384 个解析事件 |
@@ -72,7 +80,7 @@
 - `corner` 依次为原图像素坐标 x、y、宽和高，四边和四角都用此字段。取样必须非空且完全在原图内。生成的框图也受图片尺寸限制。上例默认取左上角，沿最后一列与最后一行镜像，得到 17×17 框图。
 - `frame` 内可选的 `sampling` 对象包含三个必填字段，例如 `{"side": 0, "radius": 6, "mirror": true}`。`side` 的整数 0 至 7 依次代表上边、下边、左边、右边、左上角、右上角、左下角、右下角。省略该对象等价于 `{"side": 4, "radius": 0, "mirror": true}`。序列化快照时省略默认取样参数。
 - 四角要求 `radius` 为 0、`mirror` 为 true。选区最小 1×1，内侧一行和一列分别共用一次，输出宽高为 2w−1 和 2h−1。四边最小 2×2，`radius` 是 0 至 256 的整数像素，圆角外透明。`mirror` 为 true 时沿边镜像重复，为 false 时沿边拉伸。沿边取长度，垂直于边取深度，四边固定切片均为 `max(深度−1, 半径)`，正方形框图边长为两倍固定切片加上 `min(长度, 256)`。成品只携带生成的框图和切片参数，客户端无需实现取样。
-- `padding` 按左、上、右、下排列。`minWidth` 和 `height` 为框体最小宽度和目标高度，零表示跟随内容。`layout` 可取 `classic` 或 `layered`。布局尺寸、留白、`edge`、`chipPadding` 均为 0 至 65536 的整数，使用 96 DPI 逻辑单位。
+- `padding` 按左、上、右、下排列。`minWidth` 和 `height` 为框体最小宽度和最小高度，零表示跟随内容。`layout` 可取 `classic` 或 `layered`。布局尺寸、留白、`edge`、`chipPadding` 均为 0 至 65536 的整数，使用 96 DPI 逻辑单位。
 - `layers` 按编辑顺序保存，最多 256 层。每层有唯一的 `id`、原图 `asset`、`plane`（`background` 或 `foreground`）、`side`（`left`、`right`、`top`、`bottom`）、`align`（`start`、`center`、`end`）和下列五个数值。各字段均必填。
 - `x` 和 `y` 向右、向下为正，绝对值不超过 65536。`angle` 为顺时针角度，`scale` 为大于零且不超过 8192 的倍率，`opacity` 取 0 至 1。内存快照保留小数。静态导出按图层中心旋转、缩放，透明度直接写进 PNG。
 

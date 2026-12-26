@@ -1,6 +1,6 @@
 # 开发与测试
 
-[使用指南](../README.md#制作基础主题) · [插件格式](project.md) · [原生接口](../src/include/nova_studio.h)
+[使用指南](../README.md#制作图片皮肤) · [插件格式](project.md) · [原生接口](../src/include/nova_studio.h)
 
 ## 本地构建
 
@@ -17,6 +17,7 @@ pwsh -NoProfile -File windows/update-local.ps1
 | 分支 | 目标 | 更新的程序 |
 | --- | --- | --- |
 | `main` | Nova 正式版 | `NovaSkinStudio.exe` |
+| `main` | 合入预发布源码，等待正式适配 | `NovaSkinStudio-main-preview.exe` |
 | `beta` | Nova 预发布版 | `NovaSkinStudio-beta.exe` |
 
 ## 样例验证
@@ -24,10 +25,47 @@ pwsh -NoProfile -File windows/update-local.ps1
 在仓库根目录使用 Python 3.10+ 运行以下检查。样例位于 [tests/fixtures](../tests/fixtures/)，测试不会切换系统输入法。
 
 - **方格灯** · `python tests/fixtures/grid-lamp/generate.py` 核对 5 张 PNG、清单摘要和 [6 个布局场景](../tests/fixtures/grid-lamp/cases.json)。`--write` 会重建图片。检查点击区域时，先从窗口坐标扣除裁剪后的左、上边距，装饰区不增加候选动作。
-- **龙娘** · 编辑器测试确认正式版拒绝需要更高版本的 [dragon-maiden](../tests/fixtures/dragon-maiden.novaplugin)，防止误存。另检查基础主题保留字体和配色，且不含图片和自定义排版。
+- **七层装饰** · 编辑器测试用方格灯素材在临时目录生成多层案例，核对 ID、署名、许可与自定义 README。正式社区作品由可选的主题库测试覆盖。
+- **青边** · `python tests/fixtures/appearance-v1/check.py` 校验基础、九宫格、六层装饰三个包及 [15 个场景](../tests/fixtures/appearance-v1/cases.json)。每个场景分别检查 `panel` 和 `main_row`。样例清单固定为 1.0.7，用于几何对照。
+
+### 主题库与本地编辑
+
+默认构建和 `dotnet run --project tests/windows -c Release` 使用合成样例，离线验证目录、校验值、署名、缓存和二创，不依赖社区文件。设置 `STUDIO_GALLERY_PATH` 为 gallery 工作树根目录可测试所有已收录作品。再设 `STUDIO_TEST_GALLERY_ONLINE=1` 会从公开索引下载全部作品，校验并进行离线重放，不会投稿。
+
+### 维护社区目录
+
+`gallery` 独立存放社区作品。维护者与社区作者遵循同一套目录和署名规则。程序 Release 只分发工坊。
+
+1. 本地预检后核对授权。将可公开的内容放入 `skins/<id>/`，保持主题 ID 稳定。`theme.json` 记录 `title`、`author`、`version`、`description`、`source`、`license` 和 `allowRemix`。每个案例有独立的 ID 和版本。可选的 `reviews` 记录已送审的官方 PR 编号，`legacyHashes` 仅供识别旧成品。
+2. 参考出处和授权写入 `references/README.md`。仓库内的图片可被公开访问，禁止提交私有原图、证明材料、`.nova`、`.official` 和插件包。
+3. 推送 `gallery` 的主题变更后，GitHub Actions 从 `beta` 加载 `tools/gallery.py`，自动更新清单、索引、作品库首页和两个程序分支引用的统计图。索引固定到内容提交，已发布提交需保留。统计按主题、案例和素材三个维度计算，不代表下载量。
+
+本地索引只需 Python 3.10+ 和 Git。运行 `python -B tests/test_gallery.py` 可测试索引规则。在 `beta` 工作树执行 `python tools/gallery.py prepare ../Nova-skin-studio-gallery`，提交审核后的主题目录，再执行 `index` 生成 `catalog.json`、`README.md` 和 `summary.svg`。`check` 检查三者与目录是否一致。
+
+索引版本 2 以 `examples/<案例>/design.json` 和 `preview.png` 配对。图像引用限定在本主题的 `materials/` 或本案例的 `assets/<sha256>.png`。检查 Git 对象与磁盘文件字节一致后再生成索引。迁移旧目录可用 `dotnet run --project tests/windows -c Release -- --convert-gallery <旧 skins> <新空目录>`，输出独立 ZIP 和解压的案例，原件保留。迁移时单独核对署名、说明、旧文件摘要和 PR 编号。
+
+### 离线准备官方 PR
+
+在「快速投稿」同时选择官方市场并保存。桌面端验证格式，有网络时也核对已上架版本。社区 ZIP 与同名的 `.official/` 分开保存。后者只有候选插件和关联两份输出的摘要清单。多案例可分别调整版本。
+
+维护端使用[官方仓库](https://github.com/nova-ime/nova-plugins)的本地克隆。工具固定到审核过的提交 `3b355f06283836aaa0b0e2696178487ee5fa2561`。官方更新后先复核新脚本并更新 `tools/prepare_official.py` 中的 `BASE`。仅使用受信仓库，逐份核对作者、许可和代投授权。
+
+```powershell
+python -I tools/prepare_official.py <官方仓库路径> <社区包.zip> <新输出目录>
+```
+
+每个插件在独立副本运行官方 `ingest_submission.py --file` 预检、收录和 `build_registry.py --check`。工具核对索引、成品及差异，只暂存目标 ID 的源码、打包产物和索引，没有远端和推送步骤。每份 PR 合并前需用最新官方基线重建索引并再跑 CI。校验通过不代表自动获得上架许可。
+
+设置 `STUDIO_PR_FIXTURE` 为新目录后运行 Windows 测试，可得到包含两个测试插件的 `test.zip` 和 `test.official/`。设置 `STUDIO_GALLERY_EXPORT` 可在本地主题库测试时保留各主题的公开 ZIP。测试产物仅供本地使用。
+
+### 对照官方排版
+
+在配置命令后加 `-DNOVA_UI_DIR=../nova-macos/nova-ui`，选择与 Nova 对应的源码。目录应包含 `include/nova_skin.h` 和 `src/skin_plan.cc`。运行更新脚本前执行 `set STUDIO_REQUIRE_NOVA_UI=1`，要求测试使用官方排版引擎。
+
+[对照测试](../tests/nova_ui_test.cpp)核对切片、绘制顺序、命中范围、上下边重复与拉伸。未指定引擎时使用模拟排版。实际输入、混合 DPI 和跨应用点击仍需桌面实测。
 
 ## 发布
 
-先在 `beta` 适配，Nova 正式发布后将验证过的改动合入 `main`。更新 [NOVA_VERSION](../NOVA_VERSION)，复测导入与显示。正式版修复同步回 `beta`，保留各自的版本目标。
+先在 `beta` 适配，验证通过后可将预发布源码合入 `main`，保留预发布标识。Nova 正式发布后再更新 [NOVA_VERSION](../NOVA_VERSION)，复测导入与显示。正式版修复同步回 `beta`，保留各自的版本目标。
 
 完成构建后，用 `pwsh -NoProfile -File windows/publish.ps1 -SingleFile -OutputRoot out/release` 生成独立版、轻量版和目录版。按 Nova 的 `v` 标签命名发布，`-beta.N` 标为预发布。发布附件放在 Releases，旧版本通过 Git 标签追溯。

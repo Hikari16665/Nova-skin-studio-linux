@@ -7,6 +7,11 @@ try {
     $version = (Get-Content -LiteralPath NOVA_VERSION -Raw).Trim()
     $name = switch ($branch) {
         'main' {
+            if ($version -match '^\d+\.\d+\.\d+\.\d+-beta\.\d+$') {
+                # A prerelease merge must never overwrite either installed build.
+                'NovaSkinStudio-main-preview.exe'
+                break
+            }
             if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw "Invalid release version $version" }
             'NovaSkinStudio.exe'
         }
