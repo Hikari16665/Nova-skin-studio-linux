@@ -1,9 +1,9 @@
 {
   "title": "四季笺",
   "author": "Violet",
-  "version": "1.0.0",
-  "description": "从春燕到冬雪，四幅不同光线下的花鸟小景。",
-  "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+  "version": "1.1.0",
+  "description": "从春燕到冬雪，四幅不同光线下的花鸟小景。 新增 16 件可选装饰。",
+  "source": "由 GPT-6.3 Astra 制作。原版与扩展边饰采用程序绘制，扩展主饰由 OpenAI ImageGen 按四宫格生成并分裁。",
   "license": "CC BY-NC-SA 4.0",
   "allowRemix": true,
   "id": "seasons",
@@ -59,6 +59,22 @@
       "sha256": "ef06a821cee48e7f28557b91bc0446f3433308a2a928d608f9537f1258e9d52f"
     },
     {
+      "path": "materials/autumn/扩展/双橡果.png",
+      "sha256": "19899a603b9810552b178135939c486a84252cf116bcdc664a43608238c0226c"
+    },
+    {
+      "path": "materials/autumn/扩展/抱果松鼠.png",
+      "sha256": "06bf1aecade151c74dfc5f5c729a9733843ba9def5a3982ba6de1fc4fbfc4de7"
+    },
+    {
+      "path": "materials/autumn/扩展/柿子串.png",
+      "sha256": "175c008eceb372622e29ee44e08f550d0b7e33f3b587e5d93977bbea9e7b621a"
+    },
+    {
+      "path": "materials/autumn/扩展/金穗望月.png",
+      "sha256": "d136726c9f6a20765fc8b05ae62ba4c2d01e04636d3d9b2ba8cbd8d6ad442efe"
+    },
+    {
       "path": "materials/autumn/秋江帆影.png",
       "sha256": "cee23622ee488299be2c3bad9ab1d19e2c4c07e2750e3472c775c57f1e71e902"
     },
@@ -69,6 +85,22 @@
     {
       "path": "materials/spring/剪尾燕.png",
       "sha256": "21191ccd24fd6d77fcda655e090cce2ea654346762edaaf88848c855eb070f30"
+    },
+    {
+      "path": "materials/spring/扩展/垂柳.png",
+      "sha256": "895f7f41d6419491957391398193d4a768925ffe61dc94bbb22832b8deabc2d3"
+    },
+    {
+      "path": "materials/spring/扩展/桃花横枝.png",
+      "sha256": "5884133cd1738518c31c9afa9a71fd2b1025014b0daf2c666f5ab39f763a4054"
+    },
+    {
+      "path": "materials/spring/扩展/桃花鱼鸢.png",
+      "sha256": "badfa0a4bb8c0f7faffc16cd6b064d4e20d3856a387a5771e5855601894d6674"
+    },
+    {
+      "path": "materials/spring/扩展/粉蝶.png",
+      "sha256": "69181c27fee10b3dd89b49491dbf7209b76f39be4fa02172d63911bc2650c822"
     },
     {
       "path": "materials/spring/桃枝花信.png",
@@ -85,6 +117,22 @@
     {
       "path": "materials/spring/随风桃瓣.png",
       "sha256": "00f58249a8578531fe28bf8916f8a99ebd2107cd1afc7c4c7200e17a58da5f78"
+    },
+    {
+      "path": "materials/summer/扩展/清波水滴.png",
+      "sha256": "b575b6c6e6cf89fd1d24d0d3e131fd29b7f39b3469e58541a226aebb6efd5973"
+    },
+    {
+      "path": "materials/summer/扩展/玻璃风铃.png",
+      "sha256": "19b2e9fc40752d50522f8852a844bb7225ffbf6da3a9fe3fce03eccd7a82e661"
+    },
+    {
+      "path": "materials/summer/扩展/莲上翠鸟.png",
+      "sha256": "7021b1948bfbc96c2968f8a58c054efeeaa8ccef7c81e2e0cca350f0a5bf2d3b"
+    },
+    {
+      "path": "materials/summer/扩展/青莲蓬.png",
+      "sha256": "6d157525240a8cc14d3f36e81f841b997ed832664105397663b9d79541c18b9e"
     },
     {
       "path": "materials/summer/水草与浮叶.png",
@@ -111,6 +159,22 @@
       "sha256": "99e6653bffcc8f64dc359b00ec9b0da8c2cc3f78fcb2ff6d8cc9753daa765fcd"
     },
     {
+      "path": "materials/winter/扩展/冰檐.png",
+      "sha256": "0876399f5dc8e56f33f31ac5f3bd19e00b7645a062dab1e9fb844bd88539eaeb"
+    },
+    {
+      "path": "materials/winter/扩展/围巾雪兔.png",
+      "sha256": "63da9c5a0d7770462914304af1632a77db77965534fc691041e955872955bc9f"
+    },
+    {
+      "path": "materials/winter/扩展/松果红莓.png",
+      "sha256": "6f2a4f2d2232dbe2d5e1f9abd6a5ff00c598254e4bfef12965a11ce56c459010"
+    },
+    {
+      "path": "materials/winter/扩展/雪绒手套.png",
+      "sha256": "e247bd5a19ed318368a7608347c19c47ce75883c5960a86782737319b590a9ec"
+    },
+    {
       "path": "materials/winter/月下松雪.png",
       "sha256": "416042300d0603dd1270f24d26e912bdf8db77d0082cd18e0067c19ddf7dbf84"
     },
@@ -128,11 +192,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "0853b56e6e4e6a434317f546a68ab7b28f680cee8d43a39a8729f75cfa6b7ee7"
+      "sha256": "81aa8518773369dc96d6acb8f51578d5e11df16c8bc440a129044be8bb3801c5"
     },
     {
       "path": "references/README.md",
-      "sha256": "f8a8790f854c90ee548aae273355996a01fdbc1fa0f2cd5e80233b3972648967"
+      "sha256": "81467c8ad9c84df852a161f4e45c4f5abbd320d6c10634672795e3aff8b71e14"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "title": "岁时集",
   "author": "Violet",
-  "version": "1.0.0",
-  "description": "五个节日与两个节气。灯火、花信与田间物候各留一笔。",
-  "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+  "version": "1.1.0",
+  "description": "五个节日与两个节气。灯火、花信与田间物候各留一笔。 新增 29 件可选装饰。",
+  "source": "由 GPT-6.3 Astra 制作。原版与扩展边饰采用程序绘制，扩展主饰由 OpenAI ImageGen 按四宫格生成并分裁。",
   "license": "CC BY-NC-SA 4.0",
   "allowRemix": true,
   "id": "almanac",
@@ -74,6 +74,22 @@
       "sha256": "9d4a7f53ec69794a7392c40a6e0b47685d6a1cd6e3818fb166d6fd01f58f19b9"
     },
     {
+      "path": "materials/christmas/扩展/星顶圣诞树.png",
+      "sha256": "1660c94b40a2752c2a13fa9b039864915ac831ac8faf3668b4f415873184c55a"
+    },
+    {
+      "path": "materials/christmas/扩展/松针红丝带.png",
+      "sha256": "44244dc38a8a799aeed710f9d65e3e0c1ab6c182bd6e7181e8d0e039c2f45382"
+    },
+    {
+      "path": "materials/christmas/扩展/缎带礼盒.png",
+      "sha256": "f3d9206fd43d5d436e008a99ec8886a5da59ff3ce3b6d084cb18df4002f6add4"
+    },
+    {
+      "path": "materials/christmas/扩展/薄荷拐杖糖.png",
+      "sha256": "8706087226bd695460c01647a40dcb975355d9541e59ff834651121e0e1ecd06"
+    },
+    {
       "path": "materials/christmas/松塔冬青.png",
       "sha256": "60b1bbbef42a198780da9a5673acaa7e1a3f88038a57034f7d814f08a4b0c541"
     },
@@ -88,6 +104,22 @@
     {
       "path": "materials/christmas/雪晶彩灯.png",
       "sha256": "3eb0f8090d8aba4c65806b1cd87e40fa4ca92fbb0d80fb2bf79bb99d88df4aca"
+    },
+    {
+      "path": "materials/grain-in-ear/扩展/束麦红结.png",
+      "sha256": "7b9d89f80c69bd18e7a48b15d64ff3fdf85fcfed506b0a39d31fb04ccd543f76"
+    },
+    {
+      "path": "materials/grain-in-ear/扩展/稻上螳螂.png",
+      "sha256": "79db3f2e97828f820f4cb19bd932e65c110f5c0b5c50746f0d0e8553b01854f4"
+    },
+    {
+      "path": "materials/grain-in-ear/扩展/竹编斗笠.png",
+      "sha256": "544ab65dfc37602cf654cd691ed92f12406ba7e8922f6db695a8f0ebb9da8be0"
+    },
+    {
+      "path": "materials/grain-in-ear/扩展/金黄梯田.png",
+      "sha256": "7adae8be89ed201965fb851c2851598292beb7271b08e95376e436b86ca10e47"
     },
     {
       "path": "materials/grain-in-ear/日出田畴.png",
@@ -108,6 +140,22 @@
     {
       "path": "materials/grain-in-ear/风吹麦粒.png",
       "sha256": "f4166192b3d74bf0f9070b4bdc8935fc71807e6fefcfba5be33d0466991fe202"
+    },
+    {
+      "path": "materials/grain-rain/扩展/檐前雨.png",
+      "sha256": "031669c13cb0c36dd6ebe08817c595fd381b9f4803e76c3b0312f3f1c034e414"
+    },
+    {
+      "path": "materials/grain-rain/扩展/牡丹纸伞.png",
+      "sha256": "ca844fb242665870fa078dd588331f61628f38fd8bf46a8fa89559692808a3ac"
+    },
+    {
+      "path": "materials/grain-rain/扩展/苔色蜗牛.png",
+      "sha256": "05f34eecf0e859fc8103cb17af4825f109362a5941bc4a847d30688ec86106d5"
+    },
+    {
+      "path": "materials/grain-rain/扩展/雨篷船.png",
+      "sha256": "2cd9a7408ac158324ba4cb4adcb511a6c62b40077092929b4428c8b35767f13d"
     },
     {
       "path": "materials/grain-rain/新芽疏雨.png",
@@ -134,6 +182,22 @@
       "sha256": "031f1048a833d00698c753dfe17130d798faa562e7e8f7998f54f5b511f5c6ea"
     },
     {
+      "path": "materials/halloween/扩展/垂丝蜘蛛.png",
+      "sha256": "38b6dbd4a31fbe51e276fa0569d6e893b52c6840aa59b60898c2482987013905"
+    },
+    {
+      "path": "materials/halloween/扩展/小幽灵.png",
+      "sha256": "5852fe3a9a1718e0d065a9ceed7aea907d3bfd11154a1a3bddf6ceb6018f5dc1"
+    },
+    {
+      "path": "materials/halloween/扩展/巫帽黑猫.png",
+      "sha256": "ce2fd7d02516a48dd0999c6028a94fe65ebb12df4383811a9dfa4e83c425d4d1"
+    },
+    {
+      "path": "materials/halloween/扩展/糖果排排坐.png",
+      "sha256": "a11ef48e5710da11fe748343ed8defd0c88c08fda3636f5790383f130afe8591"
+    },
+    {
       "path": "materials/halloween/歪塔与满月.png",
       "sha256": "20741f19ba27aa87edb19fd73f9912959db97de865c7cf0da8502d160bb23945"
     },
@@ -150,6 +214,22 @@
       "sha256": "76763c1a0df60d936045ed45ac851d3e0100c15df56b2fa03bd4028a2807fd74"
     },
     {
+      "path": "materials/new-years-eve/扩展/午夜碰杯.png",
+      "sha256": "16355f65f53001d670c3c323b5522d192ef32462278638e994cf0058699bcf0d"
+    },
+    {
+      "path": "materials/new-years-eve/扩展/礼花筒.png",
+      "sha256": "bd7926bd1ead3b13fef7462b5aaf356b274a56d3ea72bc94fd7975db1bb2fadb"
+    },
+    {
+      "path": "materials/new-years-eve/扩展/金星彩旗.png",
+      "sha256": "95cc72322351c58d1a64d9278821a4831700bb09f5f01daea1e620629ff684ec"
+    },
+    {
+      "path": "materials/new-years-eve/扩展/镜面舞球.png",
+      "sha256": "bfd1f35963812b36f31dc8c5848d788e1962fc7009646ec4d5381e3b380583eb"
+    },
+    {
       "path": "materials/new-years-eve/星冠.png",
       "sha256": "6ea367bbd6fc488419879be505000c45931ae8f0af94a47b59c1894826b53f10"
     },
@@ -160,6 +240,26 @@
     {
       "path": "materials/new-years-eve/鎏金怀表.png",
       "sha256": "a5c599de3f89109bd82c42e5f8d06ca6f2dd982c4c3f76c6b57c1378369a545c"
+    },
+    {
+      "path": "materials/spring-festival/扩展/五帝钱串.png",
+      "sha256": "8dccdf3187b52b0232594f32285cf24468b861d88f146d53e4210f0474e08113"
+    },
+    {
+      "path": "materials/spring-festival/扩展/小爆竹.png",
+      "sha256": "521dc377ba4e4f922d433554138b8e3e37667623301aae1603c296284320b00a"
+    },
+    {
+      "path": "materials/spring-festival/扩展/醒狮.png",
+      "sha256": "289c85de65d0316a8c27c3854604b9f9e4ffbc4e11904a26ebf4cd433e23de1f"
+    },
+    {
+      "path": "materials/spring-festival/扩展/金元宝.png",
+      "sha256": "3a3efad01f13eccb13f8b560d3332864c792f08279f5725241dec9d278abcead"
+    },
+    {
+      "path": "materials/spring-festival/扩展/金锭福袋.png",
+      "sha256": "83dbd5e0afce68857c3b3965548adab857f1d3f2492558de4316c7694a9ed466"
     },
     {
       "path": "materials/spring-festival/报春梅.png",
@@ -186,6 +286,22 @@
       "sha256": "8d59215b8e958bad2c34363c200f99462406dfb27f7467ae8119731663e4d11f"
     },
     {
+      "path": "materials/valentine/扩展/同心钥匙.png",
+      "sha256": "ac335514d7792920560f6f53590716f37867e47110efaaf2dcca2a7864c43100"
+    },
+    {
+      "path": "materials/valentine/扩展/心形锁.png",
+      "sha256": "2db24feaf6047d39618c11b56bbab89eb61449ad59557ad23ad5f378701c375f"
+    },
+    {
+      "path": "materials/valentine/扩展/玫瑰双鸽.png",
+      "sha256": "fa8ad31de6f82d393749d8cbb0b7dc84b1b2a8c56486a638ac3d51cc128ebb21"
+    },
+    {
+      "path": "materials/valentine/扩展/穿心箭.png",
+      "sha256": "921e2341f47fdd61f8b20a0b514c28e9b5120138d0cd20ec1f2759e36e4eb744"
+    },
+    {
       "path": "materials/valentine/玫瑰花束.png",
       "sha256": "e01b0d236ce1be30bd1f398b1bef76d4ebc7ac4fc5f8cb8350fec919fe1d85a3"
     },
@@ -199,11 +315,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "9dcf50a6d982694f69ac3ea135b7202563bd46010c1e8c560893f679bf3f9638"
+      "sha256": "7b87a021a59f30755a6b7c5e0b1e13f8db2d59b4e459829bb89d164c27ea54e2"
     },
     {
       "path": "references/README.md",
-      "sha256": "0fb839b48843359ff017ede40a009a0811a3d0511cf6b3355cf56a339712aa86"
+      "sha256": "c332c696076d8b587eccdde676f3d9d67faf8c816466570211c3df6b84077ad3"
     }
   ]
 }

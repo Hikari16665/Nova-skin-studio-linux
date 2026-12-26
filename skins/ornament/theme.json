@@ -1,9 +1,9 @@
 {
   "title": "西洋纹饰",
   "author": "Violet",
-  "version": "1.0.0",
-  "description": "八种装饰风格，从石砌拱廊、彩绘玻璃到鎏金卷叶与铂金花环。",
-  "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+  "version": "1.1.0",
+  "description": "八种装饰风格，从石砌拱廊、彩绘玻璃到鎏金卷叶与铂金花环。 新增 32 件可选装饰。",
+  "source": "由 GPT-6.3 Astra 制作。原版与扩展边饰采用程序绘制，扩展主饰由 OpenAI ImageGen 按四宫格生成并分裁。",
   "license": "CC BY-NC-SA 4.0",
   "allowRemix": true,
   "id": "ornament",
@@ -87,6 +87,22 @@
       "sha256": "d27dc9fbfe7638fa0d24c22fccbcc73161d7c7ff52a29a5d187c1e5eea242326"
     },
     {
+      "path": "materials/baroque/扩展/红绒王冠.png",
+      "sha256": "79534d5291152819404c5662a9eb9d21fd106cf84fc0da3d70e8435ecb972372"
+    },
+    {
+      "path": "materials/baroque/扩展/绯红宫穗.png",
+      "sha256": "ae793abf72e395221d1b78fc88bd7d2556a1b5ee1121b8e86e6df8055bcee8b2"
+    },
+    {
+      "path": "materials/baroque/扩展/金叶卷轴.png",
+      "sha256": "b1c092d6f69fbbc22d5fbadf0e1dcf21deb9cd6c9998416c3e0bf0bd4a6b008e"
+    },
+    {
+      "path": "materials/baroque/扩展/金鸢尾.png",
+      "sha256": "1c58939eca050faec523af04f898f75b83624c6e652c27cd12373e82ee4b7898"
+    },
+    {
       "path": "materials/baroque/石榴石珠链.png",
       "sha256": "64caa7e89b1d1875450f625f34b324e283fe003388412b223bd5f2d9b4eba251"
     },
@@ -107,6 +123,22 @@
       "sha256": "42f887d09a84c78f0aeeedf5fd4bdf823b4179c8ffd7032fa665dc1859a79596"
     },
     {
+      "path": "materials/celtic/扩展/三叶珐琅.png",
+      "sha256": "8ded40ca05c263615b98c624704e1dd4785155b70761dd4cf3aed548d48f9af4"
+    },
+    {
+      "path": "materials/celtic/扩展/环形高十字.png",
+      "sha256": "63b47f2702fdb23f3bd3bb3d8095fd325300ec3c2dce3c866476f01c92d07a6a"
+    },
+    {
+      "path": "materials/celtic/扩展/翡翠竖琴.png",
+      "sha256": "d5eb6e48e117925a4033103ddf1d775d6a4cace0d02e1d2e84cf9b11732fbf73"
+    },
+    {
+      "path": "materials/celtic/扩展/金索盘花.png",
+      "sha256": "8c2199f7866b98314ee138bb9c9b192272b2257754ecb4e1ec5992e084a6aa8d"
+    },
+    {
       "path": "materials/celtic/窗框.png",
       "sha256": "3f276fe04340282d3c2bc832b30401dcea873ca19c32bea02b7aa8dd3f6350ad"
     },
@@ -121,6 +153,22 @@
     {
       "path": "materials/edwardian/冰蓝绸结.png",
       "sha256": "2d7c5cc4373d0bdcaf34b7bbf40413076a022bf0c87ed276403f88ce28e10c86"
+    },
+    {
+      "path": "materials/edwardian/扩展/冰蓝蝶胸针.png",
+      "sha256": "ee2f5ec8ccf1b95771f19d1353145e5c9a6a1e5d709661672ea04c34ca2fd711"
+    },
+    {
+      "path": "materials/edwardian/扩展/蓝晶发冠.png",
+      "sha256": "dc46d000967c5b88006d5a3b6aef68d647a4863730ad79af7f656e8c27a0ab71"
+    },
+    {
+      "path": "materials/edwardian/扩展/铃兰.png",
+      "sha256": "9600c0ed10c3948256b90204c05c46e1d7cf1c33c3f0d7caccb0db8d302a7608"
+    },
+    {
+      "path": "materials/edwardian/扩展/银花珠弧.png",
+      "sha256": "839821f1dfc5b91ad44dbe14a03093ca6a84e73c8dcbe9d771a9cae6fa55faa7"
     },
     {
       "path": "materials/edwardian/水滴吊坠.png",
@@ -151,12 +199,44 @@
       "sha256": "b9d21474b60a2a60c1e6aa4b30b90a8cebb4ebd0a8a42bfb058400ead9c86976"
     },
     {
+      "path": "materials/gothic/扩展/暮鸦.png",
+      "sha256": "55515f3eab86cb3ba7deedd413e773bb8c1f808d3f9711b6a1bddac0b95afb66"
+    },
+    {
+      "path": "materials/gothic/扩展/紫晶尖坠.png",
+      "sha256": "0f4efb2fc431049832478a0121a190bc7fa4b87f432c7396347e8814c8c7d1cd"
+    },
+    {
+      "path": "materials/gothic/扩展/紫窗提灯.png",
+      "sha256": "184405b5726fe3053f34d2952f40be39c510b7ce5a065e9247bc265329e60378"
+    },
+    {
+      "path": "materials/gothic/扩展/菱花彩玻.png",
+      "sha256": "f5217e33082c12bc70a7c3303b07887b95bf3c778c557c274b3d81e9239ef9ea"
+    },
+    {
       "path": "materials/gothic/窗框.png",
       "sha256": "4254297cf0842249d0b38e0c41a98f61983efbc87055b625123abd21cb0254a7"
     },
     {
       "path": "materials/rococo/小扇贝.png",
       "sha256": "3a26b511cec538f29352612c03a416c5789d4d4452a79cd11c0bd9f4f354e464"
+    },
+    {
+      "path": "materials/rococo/扩展/花园蝴蝶结.png",
+      "sha256": "2a4950990314630c5e1f4ae0ec60255608ae445d7eff8b8a345a5ed19ffe96a2"
+    },
+    {
+      "path": "materials/rococo/扩展/蔷薇折扇.png",
+      "sha256": "be6e72269b62e299e12adedf593b47c52a610f8e5e67aca7f2f369c475c2d778"
+    },
+    {
+      "path": "materials/rococo/扩展/蔷薇花藤.png",
+      "sha256": "8e9a5d050691cd1cb389ef11c5bdcaad16e29c522a28be9731f7c683cccc5449"
+    },
+    {
+      "path": "materials/rococo/扩展/蔷薇茶杯.png",
+      "sha256": "aaf05dab154a1cd8325d61d66355d43be0c6a80ed316a6b6e97b4d1267b8a829"
     },
     {
       "path": "materials/rococo/玫瑰卷枝.png",
@@ -179,6 +259,22 @@
       "sha256": "e2dcfb825d89381c18c8b255925f3a10748b298d8447a8a64efc41b95c171f26"
     },
     {
+      "path": "materials/romanesque/扩展/石雕花盘.png",
+      "sha256": "e7a60394a8702d55229280ce42232c9950f0cfc2e9c04f2cf653d22f37b07b9f"
+    },
+    {
+      "path": "materials/romanesque/扩展/砂岩柱.png",
+      "sha256": "6c71059309e45c97fdb8830bcaa2fa5502d61f66ce69ff2086781452ae924a93"
+    },
+    {
+      "path": "materials/romanesque/扩展/赤瓦修院.png",
+      "sha256": "34700a77598b1b7e3e63f7eef884738f31a43fae87b4d26836c732fa346338e4"
+    },
+    {
+      "path": "materials/romanesque/扩展/陶彩嵌带.png",
+      "sha256": "5a155a3800ccee33aa3cefabd1e6f5518d70f966d5391a0d0a39d6f7e7256416"
+    },
+    {
       "path": "materials/romanesque/橄榄枝.png",
       "sha256": "e3978c0f32910b86d7fe68818a4e9e06f953eb1922d5275fe9a85a4de84e9b45"
     },
@@ -193,6 +289,22 @@
     {
       "path": "materials/tudor/冠饰双蔷薇.png",
       "sha256": "b7f1686047f5e63cbf7b6ae677b61f880eab180d5344cb50c4d384035a839947"
+    },
+    {
+      "path": "materials/tudor/扩展/持盾金狮.png",
+      "sha256": "71c379bad09d82f3ce849bf7656d4faeff8fc4385df5a7b2f97e6b81bb9a6698"
+    },
+    {
+      "path": "materials/tudor/扩展/橡木嵌饰.png",
+      "sha256": "69bd62478a3b525d50bc4279036ad3512a7634fec0a19269e889f5195501bc01"
+    },
+    {
+      "path": "materials/tudor/扩展/王室燕尾旗.png",
+      "sha256": "a4cd10594630420ec89c118749862326e8b64646766b08cbac45affae26231a9"
+    },
+    {
+      "path": "materials/tudor/扩展/白蔷薇盾.png",
+      "sha256": "b6c9ca585ad3f76fa98f6baeb31bf04d19828a855263b46c359a607235be4ece"
     },
     {
       "path": "materials/tudor/橡木菱格.png",
@@ -215,6 +327,22 @@
       "sha256": "630640ade23af828edcbee1fd0e8c8c4a2eda95f5484432263fc5d536f8848f6"
     },
     {
+      "path": "materials/victorian/扩展/墨绿蕾丝.png",
+      "sha256": "91ca335f286f13427a59acaf5bd1422366c8583f1ba8c3f850ccbb36cd460e53"
+    },
+    {
+      "path": "materials/victorian/扩展/孔雀羽礼帽.png",
+      "sha256": "910dcd6f483de039e6d20d5749fde89bb443b154f655ceec19cfb6e50231e43e"
+    },
+    {
+      "path": "materials/victorian/扩展/孔雀翎.png",
+      "sha256": "4b139c104eb6755d0399211efcc582341ae540d1572c7a18c550005c00ec00eb"
+    },
+    {
+      "path": "materials/victorian/扩展/黄铜齿轮.png",
+      "sha256": "4887661f2d617a588e08c71424d94362ebb7ec75d9ef95eed2f021ef6cd44e38"
+    },
+    {
       "path": "materials/victorian/浮雕胸针.png",
       "sha256": "ce8d272e06d3d33d0f4d4deb5457b8bddf24d212895db65c173330828e151a20"
     },
@@ -228,11 +356,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "8bb57242ad7d8a34aea592d93b2c5ad093dd0052b832afe573ffc80e3650ead2"
+      "sha256": "1e979816ebf983e842ebaed384d0bfb529a6e9d1dee479df4f5d4e25a9f91dc7"
     },
     {
       "path": "references/README.md",
-      "sha256": "d62173ab9efc44e1ca7df2d11562c291232c59fcfef0ffa974f5776d6c62ae38"
+      "sha256": "8afd5820744aa0773ba17737e24c2cd56ba4fd8bccdd9d9e3fd7da602daddcc9"
     }
   ]
 }
