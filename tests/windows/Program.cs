@@ -879,6 +879,23 @@ internal static partial class Program
         var temp = Directory.CreateTempSubdirectory("studio-tests-");
         try
         {
+            if (args is ["--test-relay", var endpoint, var plugin])
+            {
+                var service = SubmissionService.From(endpoint) ?? throw new InvalidDataException();
+                if (!new Uri(endpoint).IsLoopback) throw new InvalidDataException("Loopback testing only");
+                string ticket = Environment.GetEnvironmentVariable("STUDIO_TEST_CODE")!;
+                var doc = ThemeProject.Open(plugin);
+                var plan = SubmissionPlan.Scan(plugin);
+                var info = new SubmissionInfo(doc.Title, doc.Author, doc.Origin!.Description, doc.Origin.Version,
+                    doc.Source, doc.License, true, true, true, doc.Readme);
+                var pack = plan.Build(Path.Combine(temp.FullName, "test.zip"), info);
+                string Send(SubmissionBundle? b) => service.SubmitAsync(b, ticket, default).GetAwaiter().GetResult();
+                string result = Send(pack);
+                var retry = plan.Build(Path.Combine(temp.FullName, "retry.zip"), info);
+                Check(result == Send(retry) && result == Send(null), "idempotent desktop upload and status");
+                Console.WriteLine(result);
+                return;
+            }
             if (args is ["--convert-gallery", var input, var output])
             {
                 ConvertGallery(input, output);

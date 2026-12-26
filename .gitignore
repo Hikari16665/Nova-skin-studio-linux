@@ -62,3 +62,8 @@ __pycache__/
 /skins/
 **/.nova/
 *.official/
+
+# Private submission queue and SQLite journals
+*.sqlite*
+*.db
+*.db-*

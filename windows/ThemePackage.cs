@@ -401,7 +401,10 @@ internal static class ThemePackage
         using var zip = new ZipArchive(stream, ZipArchiveMode.Create);
         foreach (var (name, bytes) in files)
         {
-            using var entry = zip.CreateEntry(name).Open();
+            var member = zip.CreateEntry(name);
+            // Reviewed exports must reproduce the creator's digest on the worker.
+            if (metadata != null) member.LastWriteTime = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
+            using var entry = member.Open();
             entry.Write(bytes);
         }
     }

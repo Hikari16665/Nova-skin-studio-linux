@@ -62,7 +62,7 @@ internal sealed record PublicDesign(int Schema, string Version, Document Doc, In
         return design;
     }
 
-    internal static Document Open(string file)
+    internal static Document Open(string file, bool forReview = false)
     {
         var folder = Directory.GetParent(Path.GetFullPath(file))!;
         if (!IsDesign(file) || folder.Parent?.Name != "examples" || folder.Parent.Parent is not { } root)
@@ -83,13 +83,17 @@ internal sealed record PublicDesign(int Schema, string Version, Document Doc, In
             stream.ReadExactly(bytes);
             return bytes;
         }
-        var design = Parse(Read(name, 4 << 20), name);
-        var d = design.Doc;
+        return Parse(Read(name, 4 << 20), name).Restore(Read, forReview);
+    }
+
+    internal Document Restore(Func<string, int, byte[]> read, bool forReview)
+    {
+        var d = Doc;
         var assets = new Dictionary<string, byte[]>();
         int remaining = 192 << 20;
-        foreach (var (hash, path) in design.Images)
+        foreach (var (hash, path) in Images)
         {
-            var png = Read(path, Math.Min(remaining, 16 << 20));
+            var png = read(path, Math.Min(remaining, 16 << 20));
             if (Native.Digest(png) != hash) throw new InvalidDataException("案例图片校验失败。" + path);
             assets.Add(hash, png);
             remaining -= png.Length;
@@ -97,10 +101,10 @@ internal sealed record PublicDesign(int Schema, string Version, Document Doc, In
         var opened = d with
         {
             Assets = assets,
-            Source = $"改编自《{d.Title}》 · {d.Author} · {d.Id}" + (string.IsNullOrWhiteSpace(d.Source) ? "" : " · " + d.Source),
-            Layers = d.Layers.Select((layer, i) => layer with { Mirrored = design.Mirrors[i] }).ToArray(),
-            Style = d.Style with { Rows = design.Rows, Elements = design.Elements, ColumnGap = design.ColumnGap,
-                CardRadius = design.CardRadius, RowHeight = design.RowHeight, ChipHeight = design.ChipHeight, ChipRadius = design.ChipRadius }
+            Source = forReview ? d.Source : $"改编自《{d.Title}》 · {d.Author} · {d.Id}" + (string.IsNullOrWhiteSpace(d.Source) ? "" : " · " + d.Source),
+            Layers = d.Layers.Select((layer, i) => layer with { Mirrored = Mirrors[i] }).ToArray(),
+            Style = d.Style with { Rows = Rows, Elements = Elements, ColumnGap = ColumnGap,
+                CardRadius = CardRadius, RowHeight = RowHeight, ChipHeight = ChipHeight, ChipRadius = ChipRadius }
         };
         Native.Validate(opened);
         return opened;

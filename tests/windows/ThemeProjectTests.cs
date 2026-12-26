@@ -107,6 +107,28 @@ internal static partial class Program
         var extracted = Path.Combine(dir, "download");
         ZipFile.ExtractToDirectory(archive, extracted);
         var example = Path.Combine(extracted, "examples", "花朵", "design.json");
+        Check(SubmissionService.From("http://example.org/v1/submissions") == null &&
+            SubmissionService.From("https://author@example.org/v1/submissions") == null &&
+            SubmissionService.From("https://example.org/v1/submissions") != null, "submission endpoint policy");
+        Check(!System.Text.Encoding.UTF8.GetString(pack.Receipt()).Contains(".novaplugin") &&
+            !System.Text.Encoding.UTF8.GetString(pack.Receipt()).Contains(dir), "private receipt excludes local paths");
+        foreach (var job in pack.Official)
+        {
+            var name = plan.Versions.Single(x => x.Id == job.Id).Title;
+            var file = Directory.GetFiles(extracted, "design.json", SearchOption.AllDirectories)
+                .Single(path => PublicDesign.Open(path).Id == job.Id);
+            var recipe = Path.Combine(dir, "recipe.json");
+            var product = Path.Combine(dir, job.Id + ".novaplugin");
+            var build = new ReviewBuild.Recipe(job.Id, job.Version, job.Hash, job.Readme, job.Minimum);
+            void Write(ReviewBuild.Recipe data) => File.WriteAllBytes(recipe,
+                System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(data, PublicDesign.Metadata));
+            Write(build with { Sha256 = new string('0', 64) });
+            Reject(() => ReviewBuild.Run(file, recipe, product));
+            Check(!File.Exists(product), "discard mismatched rebuild");
+            Write(build);
+            ReviewBuild.Run(file, recipe, product);
+            Check(PublicFile.Digest(product) == job.Hash, "reproducible reviewed build " + name);
+        }
         var publicDoc = PublicDesign.Open(example);
         Check(publicDoc.Layers.Length == 1 && publicDoc.Style.Rows == edited.Style.Rows &&
             publicDoc.Frame!.Corner.SequenceEqual(edited.Frame!.Corner) && !publicDoc.Assets.ContainsKey(edited.Layers[1].Asset),

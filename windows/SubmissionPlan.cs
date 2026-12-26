@@ -25,12 +25,20 @@ internal sealed record SubmissionInfo(string Title, string Author, string Descri
     }
 }
 
-internal sealed record OfficialPlugin(string Id, string Version, string Entry, string Hash);
-internal sealed record SubmissionBundle(string Archive, string Sha256, IReadOnlyList<OfficialPlugin> Official);
+internal sealed record OfficialPlugin(string Id, string Version, string Entry, string Hash, string? Readme, string? Minimum);
+internal sealed record SubmissionBundle(string Archive, string Sha256, IReadOnlyList<OfficialPlugin> Official)
+{
+    internal byte[] Receipt() => JsonSerializer.SerializeToUtf8Bytes(new
+    {
+        schema = 2, communitySha256 = Sha256, authorized = true, official = Official.Count > 0,
+        plugins = Official.Select(j => new { j.Id, j.Version, sha256 = j.Hash, j.Readme, j.Minimum })
+    }, PublicDesign.Metadata);
+}
 internal interface ISubmissionService
 {
-    // Upload one reviewed community snapshot, then forward only the verified plugin entries on acceptance.
-    Task<string> SubmitAsync(SubmissionBundle bundle, CancellationToken cancellation);
+    // Transfer only the editable archive and private receipt. Never upload plugin binaries.
+    string Destination { get; }
+    Task<string> SubmitAsync(SubmissionBundle? bundle, string ticket, CancellationToken cancellation);
 }
 
 internal sealed record PublicFile(string Name, string Path, long Length, string Hash)
@@ -271,6 +279,7 @@ internal sealed class SubmissionPlan
         if (info?.Official == true && Plugins.Count == 0) throw new InvalidDataException("纯素材主题只能投稿至社区。");
         string temp = output + "." + Guid.NewGuid().ToString("N") + ".tmp";
         var jobs = new List<OfficialPlugin>();
+        var recipes = new List<(string Name, string? Readme, string? Minimum)>();
         if (info != null && Designs.Count > 0) throw new InvalidDataException("请先编辑并保存为自己的作品。");
         var details = info == null ? Credits : new ThemeCredits(info.Title, info.Author, info.Version,
             info.Description, info.Source, info.License, info.AllowRemix);
@@ -283,11 +292,17 @@ internal sealed class SubmissionPlan
             if (info?.Official == true) Directory.CreateDirectory(stage);
             using (var zip = ZipFile.Open(temp, ZipArchiveMode.Create))
             {
+                ZipArchiveEntry Member(string name)
+                {
+                    var entry = zip.CreateEntry(name);
+                    entry.LastWriteTime = new DateTimeOffset(2000, 1, 1, 0, 0, 0, TimeSpan.Zero);
+                    return entry;
+                }
                 foreach (var folder in new[] { "examples/", "materials/", "references/" })
-                    if (!Entries.Any(f => f.StartsWith(folder, StringComparison.Ordinal))) zip.CreateEntry(folder);
+                    if (!Entries.Any(f => f.StartsWith(folder, StringComparison.Ordinal))) Member(folder);
                 void Write(string name, byte[] bytes)
                 {
-                    using var stream = zip.CreateEntry(name).Open();
+                    using var stream = Member(name).Open();
                     stream.Write(bytes);
                 }
                 foreach (var file in Files.Except(Plugins)) Write(file.Name, file.Bytes());
@@ -311,17 +326,12 @@ internal sealed class SubmissionPlan
                     Write(name, JsonSerializer.SerializeToUtf8Bytes(design with { Doc = doc, Version = version }, PublicDesign.Json));
                     var data = plugin.Bytes();
                     if (info?.Official != true) continue;
-                    var product = Path.Combine(stage, doc.Id + ".novaplugin");
                     var original = Path.Combine(stage, Guid.NewGuid().ToString("N") + ".novaplugin");
                     File.WriteAllBytes(original, data);
                     var compiled = Native.Open(original);
                     File.Delete(original);
-                    var updated = compiled with { Title = doc.Title, Author = doc.Author, Source = doc.Source,
-                        License = doc.License, Readme = info.Readme ?? compiled.Readme };
-                    Native.Export(updated, product, updated.Frame != null, true, true, new(version, info.Description));
-                    var check = ThemePackage.Open(product, true);
-                    if (check.Origin?.Id != doc.Id) throw new InvalidDataException("成品 ID 改变，请重新预检。");
-                    jobs.Add(new(doc.Id, version, Path.Combine(official, Path.GetFileName(product)), check.Origin.Hash));
+                    var minimum = compiled.Origin?.ManifestLines.FirstOrDefault(l => l.StartsWith("min_nova: "))?[10..].Trim().Trim('"', '\'');
+                    recipes.Add((name, info.Readme ?? compiled.Readme, minimum));
                 }
                 if (details != null)
                 {
@@ -331,11 +341,28 @@ internal sealed class SubmissionPlan
                 }
             }
             var hash = PublicFile.Digest(temp);
-            if (jobs.Count > 0)
+            var bundle = new SubmissionBundle(output, hash, jobs);
+            if (info?.Official == true)
             {
-                var manifest = new { schema = 1, communitySha256 = hash,
-                    plugins = jobs.Select(j => new { j.Id, j.Version, sha256 = j.Hash }) };
-                File.WriteAllBytes(Path.Combine(stage, "submission.json"), JsonSerializer.SerializeToUtf8Bytes(manifest, PublicDesign.Metadata));
+                using var snapshot = ZipFile.OpenRead(temp);
+                byte[] Read(string name, int limit)
+                {
+                    var member = snapshot.GetEntry(name) ?? throw new InvalidDataException("缺少公开素材。");
+                    if (member.Length <= 0 || member.Length > limit) throw new InvalidDataException("案例文件超出限制。");
+                    using var stream = member.Open();
+                    var data = new byte[member.Length];
+                    stream.ReadExactly(data);
+                    return data;
+                }
+                foreach (var (name, readme, minimum) in recipes)
+                {
+                    var design = PublicDesign.Parse(Read(name, 4 << 20), name);
+                    var doc = design.Restore(Read, true);
+                    string file = doc.Id + ".novaplugin";
+                    string digest = ReviewBuild.Export(doc, design.Version, info.Description, readme, minimum, Path.Combine(stage, file));
+                    jobs.Add(new(doc.Id, design.Version, Path.Combine(official, file), digest, readme, minimum));
+                }
+                File.WriteAllBytes(Path.Combine(stage, "submission.json"), bundle.Receipt());
                 Directory.Move(stage, official);
             }
             try { File.Move(temp, output); }
@@ -344,7 +371,7 @@ internal sealed class SubmissionPlan
                 if (jobs.Count > 0) Directory.Move(official, stage);
                 throw;
             }
-            return new(output, hash, jobs);
+            return bundle;
         }
         finally
         {
