@@ -2,25 +2,13 @@
 
 > 在工坊创造，在社区分享，在星语相遇。
 
-Beta 用 GitHub 账号提交公开的社区 PR。工坊不要求注册独立账号，不需要自建收件服务器、投稿码或数据库。离线保存和导出随时可用。当前以模拟 GitHub 接口验证，实际账号授权和远端投稿仍待联调。
+Beta 用 GitHub 账号提交公开的社区 PR。工坊不要求注册独立账号，不需要自建收件服务器、投稿码或数据库。离线保存和导出随时可用。工坊应用已完成注册并验证设备码请求。用户授予访问权限、远端投稿和官方 PR 仍待联调。
 
 ## 配置一次，创作者无需自行注册应用
 
-维护者在 [GitHub 开发者设置](https://github.com/settings/developers) 创建工坊专用 OAuth App，启用 **Device Flow**。工坊使用[设备授权](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow)，只需要公开的 **Client ID**。不要在程序、工程、脚本或环境变量里配置 Client Secret、个人令牌或开发者 Git 凭证。
+当前 Beta 已内置 [Nova Skin Studio · 星语皮肤工坊](https://github.com/settings/applications/4150481) 的公开 Client ID，普通创作者无需配置。工坊使用 GitHub [设备授权](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow)。不要在程序、工程、脚本或环境变量里配置 Client Secret、个人令牌或开发者 Git 凭证。
 
-在 PowerShell 的当前窗口试用未内置 ID 的程序。关掉此窗口不会影响其他进程。
-
-```powershell
-$env:STUDIO_GITHUB_CLIENT_ID = '替换为工坊专用公开ClientID'
-.\NovaSkinStudio-beta.exe
-```
-
-正式构建时可以在开发者终端设置 MSBuild 属性。沿用[构建流程](development.md)，程序集中的配置优先于运行时环境变量。
-
-```powershell
-$env:StudioGitHubClientId = '替换为工坊专用公开ClientID'
-pwsh -NoProfile -File windows/update-local.ps1
-```
+维护者在开发者终端运行[常规构建](development.md)即可。独立发行的衍生项目请注册并使用自己的 OAuth App，在构建前设置 MSBuild 属性 `StudioGitHubClientId` 覆盖默认值，并为应用启用 Device Flow。需要不带内置 ID 的测试构建时，清除该属性并设置 `StudioOffline=true`。仅在没有内置 ID 时才读取运行时环境变量 `STUDIO_GITHUB_CLIENT_ID`。
 
 未配置时显示「GitHub 未配置」。授权范围为 [public_repo](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)，可读写该账号有权限操作的公开仓库，范围超出单个工坊仓库。客户端限定写入目标为工坊社区投稿分支和社区 PR。创作者端不会向官方市场仓库推送。
 

@@ -11,6 +11,8 @@
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <RootNamespace>NovaStudio</RootNamespace>
+    <!-- Public OAuth application identifier only. Never embed a client secret or user token. -->
+    <StudioGitHubClientId Condition="'$(StudioGitHubClientId)' == '' and '$(StudioOffline)' != 'true'">Ov23liMP3sNT3MlWgRH3</StudioGitHubClientId>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
