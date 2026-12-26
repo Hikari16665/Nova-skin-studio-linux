@@ -1,7 +1,115 @@
 {
   "schema": 2,
-  "revision": "ed72f50d3733d8c2e66376d1aa8f5461e1d4867b",
+  "revision": "c6dbf3101d64ac80f80deeecca4547a3dc3d4e10",
   "themes": [
+    {
+      "id": "almanac",
+      "title": "岁时集",
+      "author": "Violet",
+      "version": "1.0.0",
+      "description": "五个节日与两个节气。灯火、花信与田间物候各留一笔。",
+      "license": "CC BY-NC-SA 4.0",
+      "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+      "materials": 31,
+      "examples": [
+        {
+          "id": "studio-33294bdd2149fe5903ac8d129b978f9f-static",
+          "title": "圣诞节 · 冬青颂",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/christmas/design.json",
+            "sha256": "608ff66d5218652b2bff0f32bdb6f253f278a737c40375ad3a59a2d8b635e057"
+          },
+          "preview": {
+            "path": "examples/christmas/preview.png",
+            "sha256": "7bfce7c0aad07a92d136b7de59e60e76185e2a39edda8e43fe754940567127e8"
+          }
+        },
+        {
+          "id": "studio-5c559cc0a95af70fb21d074596477c29-static",
+          "title": "芒种 · 麦浪",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/grain-in-ear/design.json",
+            "sha256": "a3b6ac7e1f1e06d7a88c33a867be301c3241b069490638eacee66558f2f66932"
+          },
+          "preview": {
+            "path": "examples/grain-in-ear/preview.png",
+            "sha256": "cb6af53953132d2e5edb4c30c62dd56f99612dfb1cfbebe2d519ce50f5b89cab"
+          }
+        },
+        {
+          "id": "studio-352d1c61b63ff2ce3833658be6f19d38-static",
+          "title": "谷雨 · 新茶",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/grain-rain/design.json",
+            "sha256": "e02777df87fbea553271768e185b4d4ad6d8cfb0e02a4678ffd0b9cad75520dd"
+          },
+          "preview": {
+            "path": "examples/grain-rain/preview.png",
+            "sha256": "2146a335ca9f4849f5b67f0c2254ee75ce5ea61a6df9d2a13816aaa6e393b7e9"
+          }
+        },
+        {
+          "id": "studio-ece1804312cd43f49f0a969292774764-static",
+          "title": "万圣节 · 南瓜巷",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/halloween/design.json",
+            "sha256": "30c2d27dc40001f6e8da8b3bc950ed9dc38f3651315f8ba311b6db000a7be28b"
+          },
+          "preview": {
+            "path": "examples/halloween/preview.png",
+            "sha256": "85a9dc59928cff39848fc5028e711da4b0e6cf29dce606d98f8e0ceeee8e1c4b"
+          }
+        },
+        {
+          "id": "studio-a304fc62851bdf7f34b472ede40b5ad0-static",
+          "title": "跨年夜 · 零时",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/new-years-eve/design.json",
+            "sha256": "57c7d213153ef8bf84a92f709b83268886b6c6860fccf691ba90ee62404c8ec1"
+          },
+          "preview": {
+            "path": "examples/new-years-eve/preview.png",
+            "sha256": "81513941879851694165cb2454fae207a1337c9703ae2226eff196e99daf0e5f"
+          }
+        },
+        {
+          "id": "studio-e36e545fdb00fe5b9150bbd1bf018fcc-static",
+          "title": "春节 · 上灯",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/spring-festival/design.json",
+            "sha256": "e3fe9619db9a73b737ff9387dac53154da04539491ace39fff69b6c31368509c"
+          },
+          "preview": {
+            "path": "examples/spring-festival/preview.png",
+            "sha256": "02f62b1f30089454fceaee84c8a347ab8f548ccfecfd34f0eee253d119468340"
+          }
+        },
+        {
+          "id": "studio-e54e65c9430eafb76b91b69287b6ad84-static",
+          "title": "情人节 · 缄心",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/valentine/design.json",
+            "sha256": "cc426414e185e96868ed7fdf2620647ec7e3e0df38b6fe5edc26c165a39e4712"
+          },
+          "preview": {
+            "path": "examples/valentine/preview.png",
+            "sha256": "9d4a7f53ec69794a7392c40a6e0b47685d6a1cd6e3818fb166d6fd01f58f19b9"
+          }
+        }
+      ],
+      "cover": {
+        "path": "examples/christmas/preview.png",
+        "sha256": "7bfce7c0aad07a92d136b7de59e60e76185e2a39edda8e43fe754940567127e8"
+      },
+      "manifestSha256": "e22ff346994d021fdd87b77a6280aa64615e524467b90f0246903e30735daff4"
+    },
     {
       "id": "bigfish",
       "title": "大肥鱼",
@@ -122,6 +230,196 @@
         "sha256": "a9dfccd51696ec4fa400c9fc783add5425ea59ac1f4943cf50b8ad8cb39e7e46"
       },
       "manifestSha256": "908c4245a4ba850e7566665cdb1f17e8bbeb6e060fd22945bca4470fe1d2741c"
+    },
+    {
+      "id": "ornament",
+      "title": "西洋纹饰",
+      "author": "Violet",
+      "version": "1.0.0",
+      "description": "八种装饰风格，从石砌拱廊、彩绘玻璃到鎏金卷叶与铂金花环。",
+      "license": "CC BY-NC-SA 4.0",
+      "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+      "materials": 36,
+      "examples": [
+        {
+          "id": "studio-97fb25c11999c6b00e8e78e42a8d2275-static",
+          "title": "巴洛克 · 日冕",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/baroque/design.json",
+            "sha256": "874984112c9cd6fd3b901e68a24817ce21c3aefd606e57948743bb9c07d8c639"
+          },
+          "preview": {
+            "path": "examples/baroque/preview.png",
+            "sha256": "77781e3f919126206d24584cf9c6231065fbeff45f7fe98715ce24c86fd9b699"
+          }
+        },
+        {
+          "id": "studio-d84712958efd68853a7ca185746d21fb-static",
+          "title": "凯尔特 · 翠结",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/celtic/design.json",
+            "sha256": "035e35fa274e58004edfa41a345fc3d6a73dcd624cd3ecdf6adb8e6a4c4684b1"
+          },
+          "preview": {
+            "path": "examples/celtic/preview.png",
+            "sha256": "fe4169e391c940a04d9a5807a68cac7e21c37639973e2847650b46d9e1d776ea"
+          }
+        },
+        {
+          "id": "studio-4c3d803731153f1104ea26ece2b627e0-static",
+          "title": "爱德华时代 · 珠露",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/edwardian/design.json",
+            "sha256": "998cb5131a2ddadfb4f43f8d224db170813dc4e54c6f31f7489ccc74e87eaae6"
+          },
+          "preview": {
+            "path": "examples/edwardian/preview.png",
+            "sha256": "1ae8ec609e4d4b1635634654f68ca3e76b474e2facae8e5dffe39c3921752584"
+          }
+        },
+        {
+          "id": "studio-db7d20ac75b767df1696a6eb745bff50-static",
+          "title": "哥特 · 玫瑰窗",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/gothic/design.json",
+            "sha256": "e4bf890c99341a9c40664825c50ffeedd93e50f4e7ed5dd09154038d180c5dd6"
+          },
+          "preview": {
+            "path": "examples/gothic/preview.png",
+            "sha256": "90ab8db15b99ed5558341fc0f2e0ba3afc7dd393b7de0f52b998f6e12dd3cf1e"
+          }
+        },
+        {
+          "id": "studio-5f7781757a45bd953cfa50f9c142e1e8-static",
+          "title": "洛可可 · 贝庭",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/rococo/design.json",
+            "sha256": "bb663a6117f3dedab7aa184885e0230fc547f3124950af6aa1da45186d0729e1"
+          },
+          "preview": {
+            "path": "examples/rococo/preview.png",
+            "sha256": "cb6855d001ef5f375311ddf1610471ad5cd69f67c89ddd763e990b0e06510f06"
+          }
+        },
+        {
+          "id": "studio-1646d0ac3a1b3da8f7cfb788e244a35c-static",
+          "title": "罗曼式 · 回廊",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/romanesque/design.json",
+            "sha256": "9e5ca41407330bdb123f94182f18bd7ee4c17c629b6ac78c1fb2937fff1a21bd"
+          },
+          "preview": {
+            "path": "examples/romanesque/preview.png",
+            "sha256": "c96c496e8b9c9b1fff341d56323d89d37084c83bb651455714861b7edd0befb0"
+          }
+        },
+        {
+          "id": "studio-4f0c936b5a74f4b5ca8c51367081f663-static",
+          "title": "都铎风格 · 双蔷薇",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/tudor/design.json",
+            "sha256": "30bce49096d235ccad1b903e701bae486ed088754f8fd0daf07e6a8048ea4eb8"
+          },
+          "preview": {
+            "path": "examples/tudor/preview.png",
+            "sha256": "8be842aaa4d10a1e8de6a82039cb3f1f5c3a994924095984d535f11b963956e2"
+          }
+        },
+        {
+          "id": "studio-bbfd852147b6233c3343a18c51b2a6fc-static",
+          "title": "维多利亚 · 墨玉",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/victorian/design.json",
+            "sha256": "24d9cb35a81b3435cddb368f3458e04b64015c5007742bde04dab94a0645a1df"
+          },
+          "preview": {
+            "path": "examples/victorian/preview.png",
+            "sha256": "c83db6dc54915599170814e10a9e59cd0f30f428d17453a147b8092586cf6722"
+          }
+        }
+      ],
+      "cover": {
+        "path": "examples/baroque/preview.png",
+        "sha256": "77781e3f919126206d24584cf9c6231065fbeff45f7fe98715ce24c86fd9b699"
+      },
+      "manifestSha256": "c6a1ff7c8d87ed7474fa532b0bcbfa1734c5adce134c3467eecf7c2488c15cf0"
+    },
+    {
+      "id": "seasons",
+      "title": "四季笺",
+      "author": "Violet",
+      "version": "1.0.0",
+      "description": "从春燕到冬雪，四幅不同光线下的花鸟小景。",
+      "license": "CC BY-NC-SA 4.0",
+      "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+      "materials": 20,
+      "examples": [
+        {
+          "id": "studio-c590d9859646e86992e510d6ab1b35ae-static",
+          "title": "秋 · 枫渡",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/autumn/design.json",
+            "sha256": "2dd2dbfddf589da8bdcbeef62b4bf0a4090a8f3ddb219fa58c0bdddfbfc3debe"
+          },
+          "preview": {
+            "path": "examples/autumn/preview.png",
+            "sha256": "f8e2f0e1d7194f26fc0fb6dc73e103ce193dece7b69027c183b6a31e1db7e4f3"
+          }
+        },
+        {
+          "id": "studio-bc1de1efc24bbc338fc66091707380c4-static",
+          "title": "春 · 花信",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/spring/design.json",
+            "sha256": "5fef3119f670418103d781dbdbdd756fbfe3200004db3dab069601ebcbc92444"
+          },
+          "preview": {
+            "path": "examples/spring/preview.png",
+            "sha256": "69a3494ac3f0e674044ebc21c94b25bc82172236c9caa34065281da31591b11b"
+          }
+        },
+        {
+          "id": "studio-b6a9c537e370ca8eb8ff7afbb0573789-static",
+          "title": "夏 · 荷风",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/summer/design.json",
+            "sha256": "99b5d8cc44dc3526d4da71da70c62794ee86a2464123ac6e2fdbe07779c848a3"
+          },
+          "preview": {
+            "path": "examples/summer/preview.png",
+            "sha256": "52a17a12f7dd8187fe2eb393e90154500d2edf9dece112ede2057a387e35811a"
+          }
+        },
+        {
+          "id": "studio-2d25bc5ffbb79f721a4b6050d5f73f06-static",
+          "title": "冬 · 霁雪",
+          "version": "1.0.0",
+          "file": {
+            "path": "examples/winter/design.json",
+            "sha256": "ed836ca4db410a90e2a9f8c5a14a1b9c7f8ac5561c3223c1d8552d68a502920c"
+          },
+          "preview": {
+            "path": "examples/winter/preview.png",
+            "sha256": "a764dbd84cc1a668cf7a07c136b5a45778ede454ac567b318ec3f98dffaf3e5b"
+          }
+        }
+      ],
+      "cover": {
+        "path": "examples/autumn/preview.png",
+        "sha256": "f8e2f0e1d7194f26fc0fb6dc73e103ce193dece7b69027c183b6a31e1db7e4f3"
+      },
+      "manifestSha256": "3325410700afe74b9e59bb87ffa394ad88db7afa84ebfcb4548d4cc37519b36e"
     },
     {
       "id": "sunflower",
