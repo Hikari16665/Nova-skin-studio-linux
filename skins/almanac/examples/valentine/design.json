@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-e54e65c9430eafb76b91b69287b6ad84-static",
+    "revision": 1,
+    "title": "情人节 · 缄心",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#F6E0DE",
+        "alt_hover": "#EECFCF",
+        "blue": "#F4D4D6",
+        "branch": "#B76570",
+        "card": "#FFF1ED",
+        "chip_text": "#622439",
+        "connector": "#C86681",
+        "dim": "#73535B",
+        "divider": "#D7C0C1",
+        "focus": "#B02750",
+        "focus_text": "#FFF6E9",
+        "green": "#E1E9E0",
+        "orange": "#FDE2D2",
+        "preedit": "#A6274D",
+        "purple": "#F3E0EA",
+        "share": "#7A2F40",
+        "text": "#592436"
+      },
+      "edge": 9,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "a4809c8818d7ba7fa9981d7805eb00689146206ed801692cf3957d2109637c82",
+      "corner": [
+        0,
+        0,
+        73,
+        73
+      ],
+      "slice": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "padding": [
+        40,
+        14,
+        36,
+        14
+      ],
+      "minWidth": 154,
+      "height": 86,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "d3e4bb0223e08f06d4036d1cf18601d7",
+        "asset": "8d59215b8e958bad2c34363c200f99462406dfb27f7467ae8119731663e4d11f",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -4,
+        "y": 16,
+        "originalWidth": 111,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "b4b0a5cd80613dc97a48e20066a46767",
+        "asset": "875f27b66a1467ba1acd22a231e6340cc040dc8d1d09b37af0918b25ba304bec",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -3,
+        "y": -30,
+        "originalWidth": 66,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "3f1dd8fc525a70b01f00b10d344678d7",
+        "asset": "3c6247289ae595fe78981040d46a7a8f632ad5b831f29a7eabc219973d752335",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": 53,
+        "y": 18,
+        "originalWidth": 85,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "8d4cca867b4942a3518a1fa74edb2575",
+        "asset": "e01b0d236ce1be30bd1f398b1bef76d4ebc7ac4fc5f8cb8350fec919fe1d85a3",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": -51,
+        "y": -20,
+        "originalWidth": 87,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 15,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 9,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "a4809c8818d7ba7fa9981d7805eb00689146206ed801692cf3957d2109637c82": "materials/valentine/窗框.png",
+    "8d59215b8e958bad2c34363c200f99462406dfb27f7467ae8119731663e4d11f": "materials/valentine/心结飘带.png",
+    "875f27b66a1467ba1acd22a231e6340cc040dc8d1d09b37af0918b25ba304bec": "materials/valentine/飞心.png",
+    "3c6247289ae595fe78981040d46a7a8f632ad5b831f29a7eabc219973d752335": "materials/valentine/心形封蜡信.png",
+    "e01b0d236ce1be30bd1f398b1bef76d4ebc7ac4fc5f8cb8350fec919fe1d85a3": "materials/valentine/玫瑰花束.png"
+  }
+}

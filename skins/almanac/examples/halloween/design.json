@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-ece1804312cd43f49f0a969292774764-static",
+    "revision": 1,
+    "title": "万圣节 · 南瓜巷",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#372752",
+        "alt_hover": "#473364",
+        "blue": "#593D42",
+        "branch": "#A67CD5",
+        "card": "#281B40",
+        "chip_text": "#F8E6ED",
+        "connector": "#BC8047",
+        "dim": "#B9AEC5",
+        "divider": "#5A4D6E",
+        "focus": "#FFAD4A",
+        "focus_text": "#311531",
+        "green": "#2A4053",
+        "orange": "#56353C",
+        "preedit": "#FEB560",
+        "purple": "#463264",
+        "share": "#E3C7FF",
+        "text": "#F7ECFF"
+      },
+      "edge": 8,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "011c12db9988b48457a856d3dca528a555c0edcaa4ee8b11a15f2c6760ff67dd",
+      "corner": [
+        0,
+        0,
+        75,
+        75
+      ],
+      "slice": [
+        37,
+        37,
+        37,
+        37
+      ],
+      "padding": [
+        36,
+        13,
+        37,
+        13
+      ],
+      "minWidth": 150,
+      "height": 86,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "3bbd1bd7351ff48f9958772251dac2f9",
+        "asset": "20741f19ba27aa87edb19fd73f9912959db97de865c7cf0da8502d160bb23945",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": 49,
+        "y": -22,
+        "originalWidth": 82,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "206f8a6af94757075333870091991620",
+        "asset": "e3c25babfcfa3fe2fa5414d4081eb8bcea814965c169ba00091f10217575920c",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": 21,
+        "y": -34,
+        "originalWidth": 103,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "35f204ba8de5b5cd654530062ae12f8a",
+        "asset": "031f1048a833d00698c753dfe17130d798faa562e7e8f7998f54f5b511f5c6ea",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -54,
+        "y": 14,
+        "originalWidth": 86,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 15,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 9,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "011c12db9988b48457a856d3dca528a555c0edcaa4ee8b11a15f2c6760ff67dd": "materials/halloween/窗框.png",
+    "20741f19ba27aa87edb19fd73f9912959db97de865c7cf0da8502d160bb23945": "materials/halloween/歪塔与满月.png",
+    "e3c25babfcfa3fe2fa5414d4081eb8bcea814965c169ba00091f10217575920c": "materials/halloween/蝠群.png",
+    "031f1048a833d00698c753dfe17130d798faa562e7e8f7998f54f5b511f5c6ea": "materials/halloween/南瓜灯.png"
+  }
+}

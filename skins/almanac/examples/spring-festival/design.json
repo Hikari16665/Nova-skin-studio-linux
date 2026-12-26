@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-e36e545fdb00fe5b9150bbd1bf018fcc-static",
+    "revision": 1,
+    "title": "春节 · 上灯",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#A32B2E",
+        "alt_hover": "#AC3A33",
+        "blue": "#B0483F",
+        "branch": "#E9974E",
+        "card": "#991C2A",
+        "chip_text": "#FFF5D9",
+        "connector": "#DF9F6A",
+        "dim": "#F5E8E4",
+        "divider": "#B15054",
+        "focus": "#FFDA87",
+        "focus_text": "#65101F",
+        "green": "#814042",
+        "orange": "#AD352B",
+        "preedit": "#FFDD91",
+        "purple": "#9D3353",
+        "share": "#FFDCA1",
+        "text": "#FFF6DB"
+      },
+      "edge": 9,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "62743aaf56c49ad3bfd3f6fb992b8f4a181ce3d6f9b23f581591ef216ae15f5f",
+      "corner": [
+        0,
+        0,
+        67,
+        67
+      ],
+      "slice": [
+        33,
+        33,
+        33,
+        33
+      ],
+      "padding": [
+        33,
+        14,
+        34,
+        12
+      ],
+      "minWidth": 144,
+      "height": 90,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "a32c4d1719ea683208b3f60c38a21d54",
+        "asset": "ad02ac7eedd0225a7a2b9c2763c35d20bd447ab0c6c5097f26211a972094030a",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": -47,
+        "y": -15,
+        "originalWidth": 76,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "1c61371e25297114238ec470af128736",
+        "asset": "1cd4b06e2ea0a40996e5d5248013d84a2dc0807976ebc7446d142045202fc406",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": 14,
+        "y": -25,
+        "originalWidth": 94,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "ecf14a977974fd5f3c8fa93fcd5f4406",
+        "asset": "b79c9e926dcb84cb3bbd75c0675b9d43a1c5a41720ed9d31f7d29296f0aebcbc",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": 48,
+        "y": 6,
+        "originalWidth": 78,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 9,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 5,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "62743aaf56c49ad3bfd3f6fb992b8f4a181ce3d6f9b23f581591ef216ae15f5f": "materials/spring-festival/窗框.png",
+    "ad02ac7eedd0225a7a2b9c2763c35d20bd447ab0c6c5097f26211a972094030a": "materials/spring-festival/金穗宫灯.png",
+    "1cd4b06e2ea0a40996e5d5248013d84a2dc0807976ebc7446d142045202fc406": "materials/spring-festival/报春梅.png",
+    "b79c9e926dcb84cb3bbd75c0675b9d43a1c5a41720ed9d31f7d29296f0aebcbc": "materials/spring-festival/流金如意云.png"
+  }
+}

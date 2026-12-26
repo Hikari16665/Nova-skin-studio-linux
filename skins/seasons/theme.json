@@ -1,0 +1,138 @@
+{
+  "title": "四季笺",
+  "author": "Violet",
+  "version": "1.0.0",
+  "description": "从春燕到冬雪，四幅不同光线下的花鸟小景。",
+  "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+  "license": "CC BY-NC-SA 4.0",
+  "allowRemix": true,
+  "id": "seasons",
+  "examples": {
+    "examples/autumn/design.json": "studio-c590d9859646e86992e510d6ab1b35ae-static",
+    "examples/spring/design.json": "studio-bc1de1efc24bbc338fc66091707380c4-static",
+    "examples/summer/design.json": "studio-b6a9c537e370ca8eb8ff7afbb0573789-static",
+    "examples/winter/design.json": "studio-2d25bc5ffbb79f721a4b6050d5f73f06-static"
+  },
+  "files": [
+    {
+      "path": "examples/autumn/design.json",
+      "sha256": "2dd2dbfddf589da8bdcbeef62b4bf0a4090a8f3ddb219fa58c0bdddfbfc3debe"
+    },
+    {
+      "path": "examples/autumn/preview.png",
+      "sha256": "f8e2f0e1d7194f26fc0fb6dc73e103ce193dece7b69027c183b6a31e1db7e4f3"
+    },
+    {
+      "path": "examples/spring/design.json",
+      "sha256": "5fef3119f670418103d781dbdbdd756fbfe3200004db3dab069601ebcbc92444"
+    },
+    {
+      "path": "examples/spring/preview.png",
+      "sha256": "69a3494ac3f0e674044ebc21c94b25bc82172236c9caa34065281da31591b11b"
+    },
+    {
+      "path": "examples/summer/design.json",
+      "sha256": "99b5d8cc44dc3526d4da71da70c62794ee86a2464123ac6e2fdbe07779c848a3"
+    },
+    {
+      "path": "examples/summer/preview.png",
+      "sha256": "52a17a12f7dd8187fe2eb393e90154500d2edf9dece112ede2057a387e35811a"
+    },
+    {
+      "path": "examples/winter/design.json",
+      "sha256": "ed836ca4db410a90e2a9f8c5a14a1b9c7f8ac5561c3223c1d8552d68a502920c"
+    },
+    {
+      "path": "examples/winter/preview.png",
+      "sha256": "a764dbd84cc1a668cf7a07c136b5a45778ede454ac567b318ec3f98dffaf3e5b"
+    },
+    {
+      "path": "materials/autumn/一叶浮金.png",
+      "sha256": "52b760f4b365f4ddfc8867c62aceb6be79a884f600a0a1e1fe4b3a3fbda73459"
+    },
+    {
+      "path": "materials/autumn/丹枫.png",
+      "sha256": "4eca03d999c0cb16b6dc9d1f75f9e7517fb564ad2010e10062e7207937861717"
+    },
+    {
+      "path": "materials/autumn/归雁.png",
+      "sha256": "ef06a821cee48e7f28557b91bc0446f3433308a2a928d608f9537f1258e9d52f"
+    },
+    {
+      "path": "materials/autumn/秋江帆影.png",
+      "sha256": "cee23622ee488299be2c3bad9ab1d19e2c4c07e2750e3472c775c57f1e71e902"
+    },
+    {
+      "path": "materials/autumn/窗框.png",
+      "sha256": "1941a83a390530635233a1488cef1fbdb096e51f775422a888111705c19a1727"
+    },
+    {
+      "path": "materials/spring/剪尾燕.png",
+      "sha256": "21191ccd24fd6d77fcda655e090cce2ea654346762edaaf88848c855eb070f30"
+    },
+    {
+      "path": "materials/spring/桃枝花信.png",
+      "sha256": "7483ca7767d8566600a486e874e488a78aa905649b1d6989379933a8ffca9f60"
+    },
+    {
+      "path": "materials/spring/窗框.png",
+      "sha256": "608aa661985fffa2f3abe529dec83f2eb317a7895c630581933dfd8c10ec0bfd"
+    },
+    {
+      "path": "materials/spring/落花小枝.png",
+      "sha256": "74feeb084169b154291b23098087a7bfe4cb7802d7684ec1c8d3a8ff19be56df"
+    },
+    {
+      "path": "materials/spring/随风桃瓣.png",
+      "sha256": "00f58249a8578531fe28bf8916f8a99ebd2107cd1afc7c4c7200e17a58da5f78"
+    },
+    {
+      "path": "materials/summer/水草与浮叶.png",
+      "sha256": "f3ee996ddfad935fa28d6fd0472450dc147629285a3f72c39dc0f712d9a510b5"
+    },
+    {
+      "path": "materials/summer/浮波.png",
+      "sha256": "f787cea19555dd4d13a0b4c6607976b93149eb59fb5cb9463b37a53bebf2af24"
+    },
+    {
+      "path": "materials/summer/窗框.png",
+      "sha256": "a7477aabab8a32b5c6da73ae38581ad4a2c380b0a257c065aa1d7d6243862298"
+    },
+    {
+      "path": "materials/summer/红蜻蜓.png",
+      "sha256": "9e41d445541b321839ef5513d16808970ccbe497e8d8a7870150b1279a008d27"
+    },
+    {
+      "path": "materials/summer/露荷.png",
+      "sha256": "39bfb72bc6ff434330608fef94f238891da08950fad518a7d984abb0b2600305"
+    },
+    {
+      "path": "materials/winter/冰晶.png",
+      "sha256": "99e6653bffcc8f64dc359b00ec9b0da8c2cc3f78fcb2ff6d8cc9753daa765fcd"
+    },
+    {
+      "path": "materials/winter/月下松雪.png",
+      "sha256": "416042300d0603dd1270f24d26e912bdf8db77d0082cd18e0067c19ddf7dbf84"
+    },
+    {
+      "path": "materials/winter/流星.png",
+      "sha256": "0110197335dc39db268022a9aad6a68dfacba4c893bfdaec5068f31397e8e6b6"
+    },
+    {
+      "path": "materials/winter/积雪.png",
+      "sha256": "21be56b2826a48887f02677dc3567f9e9fe44f0023bee7bc967f339bc224e9e8"
+    },
+    {
+      "path": "materials/winter/窗框.png",
+      "sha256": "6209884267e118564dcf0960ebd84ffc9906d7799d2c8a78eabf4b686fb11387"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0853b56e6e4e6a434317f546a68ab7b28f680cee8d43a39a8729f75cfa6b7ee7"
+    },
+    {
+      "path": "references/README.md",
+      "sha256": "f8a8790f854c90ee548aae273355996a01fdbc1fa0f2cd5e80233b3972648967"
+    }
+  ]
+}

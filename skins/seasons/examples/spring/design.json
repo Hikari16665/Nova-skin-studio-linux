@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-bc1de1efc24bbc338fc66091707380c4-static",
+    "revision": 1,
+    "title": "春 · 花信",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#F0ECE1",
+        "alt_hover": "#E2E0D0",
+        "blue": "#F2DADB",
+        "branch": "#889968",
+        "card": "#FFF7F2",
+        "chip_text": "#532935",
+        "connector": "#C06E86",
+        "dim": "#735D61",
+        "divider": "#D4C5C4",
+        "focus": "#A33055",
+        "focus_text": "#FFFCF3",
+        "green": "#E1EEE4",
+        "orange": "#FDE7D6",
+        "preedit": "#982F51",
+        "purple": "#F3E5EF",
+        "share": "#564E38",
+        "text": "#4A2831"
+      },
+      "edge": 8,
+      "chipPadding": 7
+    },
+    "frame": {
+      "asset": "608aa661985fffa2f3abe529dec83f2eb317a7895c630581933dfd8c10ec0bfd",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        30,
+        12,
+        32,
+        12
+      ],
+      "minWidth": 176,
+      "height": 83,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "c2c4d97cf3debee468c9e0e60a610237",
+        "asset": "7483ca7767d8566600a486e874e488a78aa905649b1d6989379933a8ffca9f60",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -52,
+        "y": -1,
+        "originalWidth": 79,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "701273195f7ab04dd6c661af9964c56d",
+        "asset": "21191ccd24fd6d77fcda655e090cce2ea654346762edaaf88848c855eb070f30",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": 55,
+        "y": -18,
+        "originalWidth": 85,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "4d2ef17d85fd7d53b13f388c23957b17",
+        "asset": "00f58249a8578531fe28bf8916f8a99ebd2107cd1afc7c4c7200e17a58da5f78",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -10,
+        "y": -9,
+        "originalWidth": 98,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "42483c19006cba11fb53fd8f6b8ee9ae",
+        "asset": "74feeb084169b154291b23098087a7bfe4cb7802d7684ec1c8d3a8ff19be56df",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -8,
+        "y": 12,
+        "originalWidth": 74,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 14,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 7,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "608aa661985fffa2f3abe529dec83f2eb317a7895c630581933dfd8c10ec0bfd": "materials/spring/窗框.png",
+    "7483ca7767d8566600a486e874e488a78aa905649b1d6989379933a8ffca9f60": "materials/spring/桃枝花信.png",
+    "21191ccd24fd6d77fcda655e090cce2ea654346762edaaf88848c855eb070f30": "materials/spring/剪尾燕.png",
+    "00f58249a8578531fe28bf8916f8a99ebd2107cd1afc7c4c7200e17a58da5f78": "materials/spring/随风桃瓣.png",
+    "74feeb084169b154291b23098087a7bfe4cb7802d7684ec1c8d3a8ff19be56df": "materials/spring/落花小枝.png"
+  }
+}

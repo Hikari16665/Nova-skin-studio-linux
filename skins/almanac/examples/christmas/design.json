@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-33294bdd2149fe5903ac8d129b978f9f-static",
+    "revision": 1,
+    "title": "圣诞节 · 冬青颂",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#1D4E3F",
+        "alt_hover": "#2A5C4A",
+        "blue": "#47654D",
+        "branch": "#7CB690",
+        "card": "#103F34",
+        "chip_text": "#FFF9DA",
+        "connector": "#B5B17F",
+        "dim": "#D4DBCF",
+        "divider": "#496C5E",
+        "focus": "#FFE4A0",
+        "focus_text": "#5D1B21",
+        "green": "#185B49",
+        "orange": "#445033",
+        "preedit": "#FFE7A8",
+        "purple": "#344D5A",
+        "share": "#D3ECC9",
+        "text": "#FFFBE1"
+      },
+      "edge": 9,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "9bb97370b3bf2e28153901b62aa780a623555176231eeb269ab48411e00e1fbf",
+      "corner": [
+        0,
+        0,
+        71,
+        71
+      ],
+      "slice": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "padding": [
+        36,
+        14,
+        39,
+        12
+      ],
+      "minWidth": 154,
+      "height": 84,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "a5b07a8bc7c9a1384e46489af04c9221",
+        "asset": "60b1bbbef42a198780da9a5673acaa7e1a3f88038a57034f7d814f08a4b0c541",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -49,
+        "y": 17,
+        "originalWidth": 82,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "00e7d62ec70244d2c342bf83fb6db19a",
+        "asset": "3eb0f8090d8aba4c65806b1cd87e40fa4ca92fbb0d80fb2bf79bb99d88df4aca",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -10,
+        "y": -25,
+        "originalWidth": 114,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "795fd87d56109f994051eb36af784890",
+        "asset": "7d0b38803eb55d3c9c377ae451ebf90ab764e3779f2fe08b64f07b4b2b630095",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": 55,
+        "y": -22,
+        "originalWidth": 91,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 12,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 8,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "9bb97370b3bf2e28153901b62aa780a623555176231eeb269ab48411e00e1fbf": "materials/christmas/窗框.png",
+    "60b1bbbef42a198780da9a5673acaa7e1a3f88038a57034f7d814f08a4b0c541": "materials/christmas/松塔冬青.png",
+    "3eb0f8090d8aba4c65806b1cd87e40fa4ca92fbb0d80fb2bf79bb99d88df4aca": "materials/christmas/雪晶彩灯.png",
+    "7d0b38803eb55d3c9c377ae451ebf90ab764e3779f2fe08b64f07b4b2b630095": "materials/christmas/缎带金铃.png"
+  }
+}

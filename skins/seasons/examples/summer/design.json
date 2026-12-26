@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-b6a9c537e370ca8eb8ff7afbb0573789-static",
+    "revision": 1,
+    "title": "夏 · 荷风",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#DAF2EC",
+        "alt_hover": "#C5E6DF",
+        "blue": "#CDEAE7",
+        "branch": "#3F9A8E",
+        "card": "#F0FEF9",
+        "chip_text": "#0E4C59",
+        "connector": "#4A9DA1",
+        "dim": "#46676C",
+        "divider": "#BAD2D2",
+        "focus": "#00717A",
+        "focus_text": "#F7FFED",
+        "green": "#D4F4EA",
+        "orange": "#F0EDDC",
+        "preedit": "#026C76",
+        "purple": "#E6EBF5",
+        "share": "#0F6061",
+        "text": "#104855"
+      },
+      "edge": 9,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "a7477aabab8a32b5c6da73ae38581ad4a2c380b0a257c065aa1d7d6243862298",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        25,
+        11,
+        36,
+        11
+      ],
+      "minWidth": 180,
+      "height": 84,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "fffb9e8e2659d2fc349ff806afc4de92",
+        "asset": "39bfb72bc6ff434330608fef94f238891da08950fad518a7d984abb0b2600305",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": 55,
+        "y": 10,
+        "originalWidth": 89,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "6657f6482ceb984ed876301dfa173390",
+        "asset": "9e41d445541b321839ef5513d16808970ccbe497e8d8a7870150b1279a008d27",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": -55,
+        "y": -26,
+        "originalWidth": 78,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "67aadfe903a4224c7c421031693a4077",
+        "asset": "f3ee996ddfad935fa28d6fd0472450dc147629285a3f72c39dc0f712d9a510b5",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -42,
+        "y": 10,
+        "originalWidth": 64,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "9ed135d014cab391c89e258700026811",
+        "asset": "f787cea19555dd4d13a0b4c6607976b93149eb59fb5cb9463b37a53bebf2af24",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -3,
+        "y": 12,
+        "originalWidth": 120,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 19,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 10,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "a7477aabab8a32b5c6da73ae38581ad4a2c380b0a257c065aa1d7d6243862298": "materials/summer/窗框.png",
+    "39bfb72bc6ff434330608fef94f238891da08950fad518a7d984abb0b2600305": "materials/summer/露荷.png",
+    "9e41d445541b321839ef5513d16808970ccbe497e8d8a7870150b1279a008d27": "materials/summer/红蜻蜓.png",
+    "f3ee996ddfad935fa28d6fd0472450dc147629285a3f72c39dc0f712d9a510b5": "materials/summer/水草与浮叶.png",
+    "f787cea19555dd4d13a0b4c6607976b93149eb59fb5cb9463b37a53bebf2af24": "materials/summer/浮波.png"
+  }
+}

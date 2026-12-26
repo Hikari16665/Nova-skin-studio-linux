@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-1646d0ac3a1b3da8f7cfb788e244a35c-static",
+    "revision": 1,
+    "title": "罗曼式 · 回廊",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 16,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#ECE4CA",
+        "alt_hover": "#D8D7BD",
+        "blue": "#F0D9BE",
+        "branch": "#618268",
+        "card": "#FFF2D8",
+        "chip_text": "#542B1E",
+        "connector": "#B7795B",
+        "dim": "#6D574A",
+        "divider": "#D4C2AB",
+        "focus": "#974323",
+        "focus_text": "#FFF7DA",
+        "green": "#E1EACE",
+        "orange": "#FDE3C0",
+        "preedit": "#8E4022",
+        "purple": "#F3E1D8",
+        "share": "#414230",
+        "text": "#4C281D"
+      },
+      "edge": 8,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "19b0564c4737c49f099510a16e0e15715d8546d90315c636cf4eb8777b690460",
+      "corner": [
+        0,
+        0,
+        73,
+        73
+      ],
+      "slice": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "padding": [
+        16,
+        16,
+        31,
+        15
+      ],
+      "minWidth": 190,
+      "height": 86,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "585726d01b625ff393ca409ff8db656a",
+        "asset": "e2dcfb825d89381c18c8b255925f3a10748b298d8447a8a64efc41b95c171f26",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": -4,
+        "y": -53,
+        "originalWidth": 168,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "ede987e76db39a7936c8951e7f6922a5",
+        "asset": "0cdba90e1291dd11b489e23454a232b196c73408db264c7e5c16dc2838218404",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": 23,
+        "y": 5,
+        "originalWidth": 52,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "20bea6432f8b83ea82397befc24bc1d1",
+        "asset": "e3978c0f32910b86d7fe68818a4e9e06f953eb1922d5275fe9a85a4de84e9b45",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": 4,
+        "y": 16,
+        "originalWidth": 93,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 18,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 10,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "19b0564c4737c49f099510a16e0e15715d8546d90315c636cf4eb8777b690460": "materials/romanesque/窗框.png",
+    "e2dcfb825d89381c18c8b255925f3a10748b298d8447a8a64efc41b95c171f26": "materials/romanesque/五拱回廊.png",
+    "0cdba90e1291dd11b489e23454a232b196c73408db264c7e5c16dc2838218404": "materials/romanesque/赤瓦钟楼.png",
+    "e3978c0f32910b86d7fe68818a4e9e06f953eb1922d5275fe9a85a4de84e9b45": "materials/romanesque/橄榄枝.png"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-bbfd852147b6233c3343a18c51b2a6fc-static",
+    "revision": 1,
+    "title": "维多利亚 · 墨玉",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#193537",
+        "alt_hover": "#244342",
+        "blue": "#414C45",
+        "branch": "#649587",
+        "card": "#0F282C",
+        "chip_text": "#F6E8CC",
+        "connector": "#A69477",
+        "dim": "#B9BAAD",
+        "divider": "#475754",
+        "focus": "#EAC599",
+        "focus_text": "#132D2E",
+        "green": "#174A43",
+        "orange": "#433F2D",
+        "preedit": "#ECCAA0",
+        "purple": "#333C54",
+        "share": "#C1D3BC",
+        "text": "#F7ECD2"
+      },
+      "edge": 8,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "79aae2d3d1979a4480a5d31c1b6db2c522c569cfd227add57d5f415916853d4d",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        30,
+        12,
+        16,
+        10
+      ],
+      "minWidth": 158,
+      "height": 85,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "b70542e9e5e20a94f239ebc56a845372",
+        "asset": "ce8d272e06d3d33d0f4d4deb5457b8bddf24d212895db65c173330828e151a20",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -46,
+        "y": 0,
+        "originalWidth": 76,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "28e2bee70502d9e8e6558da023641a67",
+        "asset": "630640ade23af828edcbee1fd0e8c8c4a2eda95f5484432263fc5d536f8848f6",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 24,
+        "y": 0,
+        "originalWidth": 40,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "d5a298405038896fb39d99d86842ef8d",
+        "asset": "2f51872a9e08108d75e8a5f000490a3a1f098c7fcc239507ed65d747daaa925d",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 6,
+        "y": -12,
+        "originalWidth": 128,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "f02c9c0c6e9b37539646acfdbfdc2baa",
+        "asset": "70dcfac56ee952d678067e2ab4b9908c5335e7d270053aded46c3cc258720bb5",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 5,
+        "y": 14,
+        "originalWidth": 104,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 4,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 3,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "79aae2d3d1979a4480a5d31c1b6db2c522c569cfd227add57d5f415916853d4d": "materials/victorian/窗框.png",
+    "ce8d272e06d3d33d0f4d4deb5457b8bddf24d212895db65c173330828e151a20": "materials/victorian/浮雕胸针.png",
+    "630640ade23af828edcbee1fd0e8c8c4a2eda95f5484432263fc5d536f8848f6": "materials/victorian/墨玉枝.png",
+    "2f51872a9e08108d75e8a5f000490a3a1f098c7fcc239507ed65d747daaa925d": "materials/victorian/黑玉蕾丝.png",
+    "70dcfac56ee952d678067e2ab4b9908c5335e7d270053aded46c3cc258720bb5": "materials/victorian/垂珠.png"
+  }
+}

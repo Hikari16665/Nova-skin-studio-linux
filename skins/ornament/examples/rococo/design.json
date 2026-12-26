@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-5f7781757a45bd953cfa50f9c142e1e8-static",
+    "revision": 1,
+    "title": "洛可可 · 贝庭",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#FAEBDF",
+        "alt_hover": "#F4DFD3",
+        "blue": "#F0DCD6",
+        "branch": "#D39388",
+        "card": "#FFF7EB",
+        "chip_text": "#51283A",
+        "connector": "#B97586",
+        "dim": "#745D63",
+        "divider": "#D3C5C0",
+        "focus": "#993B59",
+        "focus_text": "#FFF9EC",
+        "green": "#E1EEDE",
+        "orange": "#FDE7D0",
+        "preedit": "#8F3855",
+        "purple": "#F3E5E9",
+        "share": "#804A4E",
+        "text": "#492636"
+      },
+      "edge": 8,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "525e43950558e32d3985d130f5130e4d9e5e86e08f5850508d61975e8ab466fe",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        27,
+        12,
+        20,
+        13
+      ],
+      "minWidth": 170,
+      "height": 88,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "bfe173dd89fddb78f7f181b923a43dc3",
+        "asset": "3305f2a52d0fe24a618efc4e9f258750cc6ae4e3e6bcfb82314f897f28f7c34e",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -45,
+        "y": 0,
+        "originalWidth": 72,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "460fe5c39e090748ebdf0f1f70176333",
+        "asset": "e235f0ceae7f600e526111a33d80a284a09aaa6f68fd4409ba6a402a0c930388",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 40,
+        "y": 0,
+        "originalWidth": 60,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "97f2c27104a878e663b3c84c03e5ae18",
+        "asset": "94810122cb332935a2b7dd2088434303dbdbbd51ed954f011ffefe88f0d6fcab",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 4,
+        "y": -23,
+        "originalWidth": 106,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "a122aa7eb7302bdd07cf94b790a95a9e",
+        "asset": "3a26b511cec538f29352612c03a416c5789d4d4452a79cd11c0bd9f4f354e464",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -7,
+        "y": 10,
+        "originalWidth": 96,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 15,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 11,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "525e43950558e32d3985d130f5130e4d9e5e86e08f5850508d61975e8ab466fe": "materials/rococo/窗框.png",
+    "3305f2a52d0fe24a618efc4e9f258750cc6ae4e3e6bcfb82314f897f28f7c34e": "materials/rococo/贝壳花角.png",
+    "e235f0ceae7f600e526111a33d80a284a09aaa6f68fd4409ba6a402a0c930388": "materials/rococo/玫瑰卷枝.png",
+    "94810122cb332935a2b7dd2088434303dbdbbd51ed954f011ffefe88f0d6fcab": "materials/rococo/花冠.png",
+    "3a26b511cec538f29352612c03a416c5789d4d4452a79cd11c0bd9f4f354e464": "materials/rococo/小扇贝.png"
+  }
+}

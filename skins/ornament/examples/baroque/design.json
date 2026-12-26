@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-97fb25c11999c6b00e8e78e42a8d2275-static",
+    "revision": 1,
+    "title": "巴洛克 · 日冕",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#532129",
+        "alt_hover": "#632E2E",
+        "blue": "#6E413A",
+        "branch": "#C47A4D",
+        "card": "#431524",
+        "chip_text": "#FFEECF",
+        "connector": "#C59966",
+        "dim": "#CFBBB2",
+        "divider": "#704A4F",
+        "focus": "#FFD583",
+        "focus_text": "#491427",
+        "green": "#3F3B3D",
+        "orange": "#6B3027",
+        "preedit": "#FFD88D",
+        "purple": "#5B2D4E",
+        "share": "#F5C9A0",
+        "text": "#FFF1D7"
+      },
+      "edge": 8,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "fa6de3e6ba6b50e282ca3127b85f4a63d6c71843f87aad29a0492a32911228b4",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        24,
+        14,
+        24,
+        11
+      ],
+      "minWidth": 142,
+      "height": 88,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "485469d4d7cd52808009e02b140054ee",
+        "asset": "ea404bf5747ce9d95c29c850d0383e598d7bf14fb5468fae6606a40ec5cc4fa9",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -40,
+        "y": 0,
+        "originalWidth": 64,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "cb9c8fefc201fdf12e9a5dfe242f033a",
+        "asset": "7f1ba19fcad75823974b26a44e367c93d6c466c28d69d2c740a5b55d73bb0403",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 40,
+        "y": 0,
+        "originalWidth": 64,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "4412bd8135bc153c0c247c9e571b1cc3",
+        "asset": "d27dc9fbfe7638fa0d24c22fccbcc73161d7c7ff52a29a5d187c1e5eea242326",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 0,
+        "y": -34,
+        "originalWidth": 118,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "715ea466912ef334c95c57b1bc022cc9",
+        "asset": "64caa7e89b1d1875450f625f34b324e283fe003388412b223bd5f2d9b4eba251",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 0,
+        "y": 9,
+        "originalWidth": 102,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 10,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 4,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "fa6de3e6ba6b50e282ca3127b85f4a63d6c71843f87aad29a0492a32911228b4": "materials/baroque/窗框.png",
+    "ea404bf5747ce9d95c29c850d0383e598d7bf14fb5468fae6606a40ec5cc4fa9": "materials/baroque/莨苕左饰.png",
+    "7f1ba19fcad75823974b26a44e367c93d6c466c28d69d2c740a5b55d73bb0403": "materials/baroque/莨苕右饰.png",
+    "d27dc9fbfe7638fa0d24c22fccbcc73161d7c7ff52a29a5d187c1e5eea242326": "materials/baroque/太阳冠.png",
+    "64caa7e89b1d1875450f625f34b324e283fe003388412b223bd5f2d9b4eba251": "materials/baroque/石榴石珠链.png"
+  }
+}

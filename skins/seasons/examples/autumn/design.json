@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-c590d9859646e86992e510d6ab1b35ae-static",
+    "revision": 1,
+    "title": "秋 · 枫渡",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#F5E4CA",
+        "alt_hover": "#EBD5B8",
+        "blue": "#F2D8C0",
+        "branch": "#AF794A",
+        "card": "#FFF3DC",
+        "chip_text": "#5E2B21",
+        "connector": "#C07355",
+        "dim": "#73574D",
+        "divider": "#D6C3AF",
+        "focus": "#A43A19",
+        "focus_text": "#FFFCE3",
+        "green": "#E1EBD1",
+        "orange": "#FDE4C3",
+        "preedit": "#9B381A",
+        "purple": "#F3E2DC",
+        "share": "#733D22",
+        "text": "#562922"
+      },
+      "edge": 9,
+      "chipPadding": 7
+    },
+    "frame": {
+      "asset": "1941a83a390530635233a1488cef1fbdb096e51f775422a888111705c19a1727",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        29,
+        12,
+        36,
+        12
+      ],
+      "minWidth": 148,
+      "height": 86,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "bc2b041cd7def969bec4de6a59e6d0f2",
+        "asset": "cee23622ee488299be2c3bad9ab1d19e2c4c07e2750e3472c775c57f1e71e902",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -56,
+        "y": 11,
+        "originalWidth": 83,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "1903fb0377d33ee74337997cc617a124",
+        "asset": "4eca03d999c0cb16b6dc9d1f75f9e7517fb564ad2010e10062e7207937861717",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 56,
+        "y": -8,
+        "originalWidth": 90,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "b44cab7fda0e34a5b2ba580b3aa38e10",
+        "asset": "ef06a821cee48e7f28557b91bc0446f3433308a2a928d608f9537f1258e9d52f",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -12,
+        "y": -15,
+        "originalWidth": 106,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "d42fc1547f10dd2c420e9e026d55413e",
+        "asset": "52b760f4b365f4ddfc8867c62aceb6be79a884f600a0a1e1fe4b3a3fbda73459",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 18,
+        "y": 14,
+        "originalWidth": 82,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "none",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 9,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 4,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "1941a83a390530635233a1488cef1fbdb096e51f775422a888111705c19a1727": "materials/autumn/窗框.png",
+    "cee23622ee488299be2c3bad9ab1d19e2c4c07e2750e3472c775c57f1e71e902": "materials/autumn/秋江帆影.png",
+    "4eca03d999c0cb16b6dc9d1f75f9e7517fb564ad2010e10062e7207937861717": "materials/autumn/丹枫.png",
+    "ef06a821cee48e7f28557b91bc0446f3433308a2a928d608f9537f1258e9d52f": "materials/autumn/归雁.png",
+    "52b760f4b365f4ddfc8867c62aceb6be79a884f600a0a1e1fe4b3a3fbda73459": "materials/autumn/一叶浮金.png"
+  }
+}

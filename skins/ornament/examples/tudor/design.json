@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-4f0c936b5a74f4b5ca8c51367081f663-static",
+    "revision": 1,
+    "title": "都铎风格 · 双蔷薇",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 16,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#E5E4CE",
+        "alt_hover": "#D3D5BE",
+        "blue": "#E6D4C6",
+        "branch": "#687B5C",
+        "card": "#F6F2DE",
+        "chip_text": "#432122",
+        "connector": "#AA626D",
+        "dim": "#675750",
+        "divider": "#C9C0B0",
+        "focus": "#88223A",
+        "focus_text": "#FFF4D8",
+        "green": "#DAEAD3",
+        "orange": "#F5E3C5",
+        "preedit": "#7F2237",
+        "purple": "#EBE1DE",
+        "share": "#3D3A2A",
+        "text": "#3B211F"
+      },
+      "edge": 8,
+      "chipPadding": 7
+    },
+    "frame": {
+      "asset": "1f32567a2cc7f74749b1b3250b478590ccb7dfe1fcffc5a4cba3d9d403e42300",
+      "corner": [
+        0,
+        0,
+        101,
+        73
+      ],
+      "slice": [
+        50,
+        36,
+        50,
+        36
+      ],
+      "padding": [
+        45,
+        12,
+        26,
+        16
+      ],
+      "minWidth": 192,
+      "height": 88,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "8fd0110f45ee604bcefce46bd1e37007",
+        "asset": "b7f1686047f5e63cbf7b6ae677b61f880eab180d5344cb50c4d384035a839947",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -49,
+        "y": -8,
+        "originalWidth": 92,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "9f7206c5d6b614d8a514e17d6b9d4107",
+        "asset": "280c2cd54dc5637ae8315895a90947ee922c2c22cd8a0b38e83ef7a16b5fe683",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": 36,
+        "y": 9,
+        "originalWidth": 60,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "08a1575190980dfdd7146d97576c9df6",
+        "asset": "67f11488e8026ec043fc6f2b50109d60b6c18c247b0be6c746fffe58b6c6dc9c",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 7,
+        "y": 10,
+        "originalWidth": 130,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "none",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 3,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 4,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "1f32567a2cc7f74749b1b3250b478590ccb7dfe1fcffc5a4cba3d9d403e42300": "materials/tudor/窗框.png",
+    "b7f1686047f5e63cbf7b6ae677b61f880eab180d5344cb50c4d384035a839947": "materials/tudor/冠饰双蔷薇.png",
+    "280c2cd54dc5637ae8315895a90947ee922c2c22cd8a0b38e83ef7a16b5fe683": "materials/tudor/蔷薇花枝.png",
+    "67f11488e8026ec043fc6f2b50109d60b6c18c247b0be6c746fffe58b6c6dc9c": "materials/tudor/橡木菱格.png"
+  }
+}

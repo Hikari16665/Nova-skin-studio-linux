@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-352d1c61b63ff2ce3833658be6f19d38-static",
+    "revision": 1,
+    "title": "谷雨 · 新茶",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#E2ECDB",
+        "alt_hover": "#CFDFCF",
+        "blue": "#D6E4D3",
+        "branch": "#5D9280",
+        "card": "#F4F8E8",
+        "chip_text": "#1A4C41",
+        "connector": "#679785",
+        "dim": "#4B655B",
+        "divider": "#BFCEBF",
+        "focus": "#276C58",
+        "focus_text": "#FFFFF0",
+        "green": "#D8EFDB",
+        "orange": "#F4E8CD",
+        "preedit": "#256855",
+        "purple": "#E9E6E6",
+        "share": "#235C4E",
+        "text": "#18493E"
+      },
+      "edge": 8,
+      "chipPadding": 7
+    },
+    "frame": {
+      "asset": "99ad31d996a8b4473277ff5dab6893d05705d310ab3d7353dbc8da0ed9a533d8",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        36,
+        12,
+        30,
+        12
+      ],
+      "minWidth": 170,
+      "height": 84,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "aa331ca4a90ecd5ddd5e5b09618ca402",
+        "asset": "10c639de7fe27f984dc999d6f64377699b55bb84973f582ba6a81805e3c47574",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -55,
+        "y": 16,
+        "originalWidth": 89,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "cc88da880cfc3ad3ffa31c9aad198b56",
+        "asset": "29ae977968508a7f9ef89c68ea356c5c1bf959b5b7ac01c923b00fc1ccd76d59",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 55,
+        "y": -1,
+        "originalWidth": 83,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "cee07570dbd8de2f617e1bf5e18ed9d8",
+        "asset": "7a1ca69ca62e158c13069c7b55e31eeb7ebde722ef22abfb29909c828d5b9e5c",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 14,
+        "y": -11,
+        "originalWidth": 103,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "5c2f4007a2b690d9b9d8adb209b34868",
+        "asset": "97d376a79441227743aef72056552a4b03f07be4d87a5edda7e744822ba18763",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -6,
+        "y": 14,
+        "originalWidth": 102,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 11,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 7,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "99ad31d996a8b4473277ff5dab6893d05705d310ab3d7353dbc8da0ed9a533d8": "materials/grain-rain/窗框.png",
+    "10c639de7fe27f984dc999d6f64377699b55bb84973f582ba6a81805e3c47574": "materials/grain-rain/青瓷茶盏.png",
+    "29ae977968508a7f9ef89c68ea356c5c1bf959b5b7ac01c923b00fc1ccd76d59": "materials/grain-rain/雨中茶枝.png",
+    "7a1ca69ca62e158c13069c7b55e31eeb7ebde722ef22abfb29909c828d5b9e5c": "materials/grain-rain/新芽疏雨.png",
+    "97d376a79441227743aef72056552a4b03f07be4d87a5edda7e744822ba18763": "materials/grain-rain/点水涟漪.png"
+  }
+}

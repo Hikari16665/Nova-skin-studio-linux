@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-5c559cc0a95af70fb21d074596477c29-static",
+    "revision": 1,
+    "title": "芒种 · 麦浪",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#204F3F",
+        "alt_hover": "#305E47",
+        "blue": "#466042",
+        "branch": "#92C077",
+        "card": "#103F37",
+        "chip_text": "#F6F3CE",
+        "connector": "#B1A257",
+        "dim": "#C9D4C6",
+        "divider": "#476B5E",
+        "focus": "#F9CF66",
+        "focus_text": "#313819",
+        "green": "#185B4C",
+        "orange": "#445035",
+        "preedit": "#F9D474",
+        "purple": "#344D5D",
+        "share": "#DAEFB6",
+        "text": "#F6F7D9"
+      },
+      "edge": 9,
+      "chipPadding": 7
+    },
+    "frame": {
+      "asset": "2eca5b5177ebc48d5a9af5031a58c87a5e9b312d6c1a657f4e7ef751f9962a07",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        31,
+        12,
+        36,
+        14
+      ],
+      "minWidth": 158,
+      "height": 88,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "1af000e1fa4aff645b404007d4561b14",
+        "asset": "87ee9fc53b9fef0752e578c6a2a0476f3411c27863bac5fa46d6108a6d453016",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -55,
+        "y": 7,
+        "originalWidth": 84,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "0503be74592a83fb9fcac3bd827afdcb",
+        "asset": "15649c0ba1e680f4015246a3fe92bb6dcfc61236deaa77df54ee89dc9ba99a27",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 55,
+        "y": -3,
+        "originalWidth": 89,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "6119f5fd373f1a93ff2b2c470959db5a",
+        "asset": "f4166192b3d74bf0f9070b4bdc8935fc71807e6fefcfba5be33d0466991fe202",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -5,
+        "y": -10,
+        "originalWidth": 115,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "ff20a5bdeec7ecbe78a35f3064e4bb7d",
+        "asset": "d8c47a0d2ed7b87d3c7fc6530f4a6d43f4c2fa77457f4c2278439a0d577fa7de",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 13,
+        "y": 15,
+        "originalWidth": 96,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 8,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 5,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "2eca5b5177ebc48d5a9af5031a58c87a5e9b312d6c1a657f4e7ef751f9962a07": "materials/grain-in-ear/窗框.png",
+    "87ee9fc53b9fef0752e578c6a2a0476f3411c27863bac5fa46d6108a6d453016": "materials/grain-in-ear/日出田畴.png",
+    "15649c0ba1e680f4015246a3fe92bb6dcfc61236deaa77df54ee89dc9ba99a27": "materials/grain-in-ear/金麦.png",
+    "f4166192b3d74bf0f9070b4bdc8935fc71807e6fefcfba5be33d0466991fe202": "materials/grain-in-ear/风吹麦粒.png",
+    "d8c47a0d2ed7b87d3c7fc6530f4a6d43f4c2fa77457f4c2278439a0d577fa7de": "materials/grain-in-ear/横穗.png"
+  }
+}

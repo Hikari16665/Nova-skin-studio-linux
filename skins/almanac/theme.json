@@ -1,0 +1,209 @@
+{
+  "title": "岁时集",
+  "author": "Violet",
+  "version": "1.0.0",
+  "description": "五个节日与两个节气。灯火、花信与田间物候各留一笔。",
+  "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+  "license": "CC BY-NC-SA 4.0",
+  "allowRemix": true,
+  "id": "almanac",
+  "examples": {
+    "examples/christmas/design.json": "studio-33294bdd2149fe5903ac8d129b978f9f-static",
+    "examples/grain-in-ear/design.json": "studio-5c559cc0a95af70fb21d074596477c29-static",
+    "examples/grain-rain/design.json": "studio-352d1c61b63ff2ce3833658be6f19d38-static",
+    "examples/halloween/design.json": "studio-ece1804312cd43f49f0a969292774764-static",
+    "examples/new-years-eve/design.json": "studio-a304fc62851bdf7f34b472ede40b5ad0-static",
+    "examples/spring-festival/design.json": "studio-e36e545fdb00fe5b9150bbd1bf018fcc-static",
+    "examples/valentine/design.json": "studio-e54e65c9430eafb76b91b69287b6ad84-static"
+  },
+  "files": [
+    {
+      "path": "examples/christmas/design.json",
+      "sha256": "608ff66d5218652b2bff0f32bdb6f253f278a737c40375ad3a59a2d8b635e057"
+    },
+    {
+      "path": "examples/christmas/preview.png",
+      "sha256": "7bfce7c0aad07a92d136b7de59e60e76185e2a39edda8e43fe754940567127e8"
+    },
+    {
+      "path": "examples/grain-in-ear/design.json",
+      "sha256": "a3b6ac7e1f1e06d7a88c33a867be301c3241b069490638eacee66558f2f66932"
+    },
+    {
+      "path": "examples/grain-in-ear/preview.png",
+      "sha256": "cb6af53953132d2e5edb4c30c62dd56f99612dfb1cfbebe2d519ce50f5b89cab"
+    },
+    {
+      "path": "examples/grain-rain/design.json",
+      "sha256": "e02777df87fbea553271768e185b4d4ad6d8cfb0e02a4678ffd0b9cad75520dd"
+    },
+    {
+      "path": "examples/grain-rain/preview.png",
+      "sha256": "2146a335ca9f4849f5b67f0c2254ee75ce5ea61a6df9d2a13816aaa6e393b7e9"
+    },
+    {
+      "path": "examples/halloween/design.json",
+      "sha256": "30c2d27dc40001f6e8da8b3bc950ed9dc38f3651315f8ba311b6db000a7be28b"
+    },
+    {
+      "path": "examples/halloween/preview.png",
+      "sha256": "85a9dc59928cff39848fc5028e711da4b0e6cf29dce606d98f8e0ceeee8e1c4b"
+    },
+    {
+      "path": "examples/new-years-eve/design.json",
+      "sha256": "57c7d213153ef8bf84a92f709b83268886b6c6860fccf691ba90ee62404c8ec1"
+    },
+    {
+      "path": "examples/new-years-eve/preview.png",
+      "sha256": "81513941879851694165cb2454fae207a1337c9703ae2226eff196e99daf0e5f"
+    },
+    {
+      "path": "examples/spring-festival/design.json",
+      "sha256": "e3fe9619db9a73b737ff9387dac53154da04539491ace39fff69b6c31368509c"
+    },
+    {
+      "path": "examples/spring-festival/preview.png",
+      "sha256": "02f62b1f30089454fceaee84c8a347ab8f548ccfecfd34f0eee253d119468340"
+    },
+    {
+      "path": "examples/valentine/design.json",
+      "sha256": "cc426414e185e96868ed7fdf2620647ec7e3e0df38b6fe5edc26c165a39e4712"
+    },
+    {
+      "path": "examples/valentine/preview.png",
+      "sha256": "9d4a7f53ec69794a7392c40a6e0b47685d6a1cd6e3818fb166d6fd01f58f19b9"
+    },
+    {
+      "path": "materials/christmas/松塔冬青.png",
+      "sha256": "60b1bbbef42a198780da9a5673acaa7e1a3f88038a57034f7d814f08a4b0c541"
+    },
+    {
+      "path": "materials/christmas/窗框.png",
+      "sha256": "9bb97370b3bf2e28153901b62aa780a623555176231eeb269ab48411e00e1fbf"
+    },
+    {
+      "path": "materials/christmas/缎带金铃.png",
+      "sha256": "7d0b38803eb55d3c9c377ae451ebf90ab764e3779f2fe08b64f07b4b2b630095"
+    },
+    {
+      "path": "materials/christmas/雪晶彩灯.png",
+      "sha256": "3eb0f8090d8aba4c65806b1cd87e40fa4ca92fbb0d80fb2bf79bb99d88df4aca"
+    },
+    {
+      "path": "materials/grain-in-ear/日出田畴.png",
+      "sha256": "87ee9fc53b9fef0752e578c6a2a0476f3411c27863bac5fa46d6108a6d453016"
+    },
+    {
+      "path": "materials/grain-in-ear/横穗.png",
+      "sha256": "d8c47a0d2ed7b87d3c7fc6530f4a6d43f4c2fa77457f4c2278439a0d577fa7de"
+    },
+    {
+      "path": "materials/grain-in-ear/窗框.png",
+      "sha256": "2eca5b5177ebc48d5a9af5031a58c87a5e9b312d6c1a657f4e7ef751f9962a07"
+    },
+    {
+      "path": "materials/grain-in-ear/金麦.png",
+      "sha256": "15649c0ba1e680f4015246a3fe92bb6dcfc61236deaa77df54ee89dc9ba99a27"
+    },
+    {
+      "path": "materials/grain-in-ear/风吹麦粒.png",
+      "sha256": "f4166192b3d74bf0f9070b4bdc8935fc71807e6fefcfba5be33d0466991fe202"
+    },
+    {
+      "path": "materials/grain-rain/新芽疏雨.png",
+      "sha256": "7a1ca69ca62e158c13069c7b55e31eeb7ebde722ef22abfb29909c828d5b9e5c"
+    },
+    {
+      "path": "materials/grain-rain/点水涟漪.png",
+      "sha256": "97d376a79441227743aef72056552a4b03f07be4d87a5edda7e744822ba18763"
+    },
+    {
+      "path": "materials/grain-rain/窗框.png",
+      "sha256": "99ad31d996a8b4473277ff5dab6893d05705d310ab3d7353dbc8da0ed9a533d8"
+    },
+    {
+      "path": "materials/grain-rain/雨中茶枝.png",
+      "sha256": "29ae977968508a7f9ef89c68ea356c5c1bf959b5b7ac01c923b00fc1ccd76d59"
+    },
+    {
+      "path": "materials/grain-rain/青瓷茶盏.png",
+      "sha256": "10c639de7fe27f984dc999d6f64377699b55bb84973f582ba6a81805e3c47574"
+    },
+    {
+      "path": "materials/halloween/南瓜灯.png",
+      "sha256": "031f1048a833d00698c753dfe17130d798faa562e7e8f7998f54f5b511f5c6ea"
+    },
+    {
+      "path": "materials/halloween/歪塔与满月.png",
+      "sha256": "20741f19ba27aa87edb19fd73f9912959db97de865c7cf0da8502d160bb23945"
+    },
+    {
+      "path": "materials/halloween/窗框.png",
+      "sha256": "011c12db9988b48457a856d3dca528a555c0edcaa4ee8b11a15f2c6760ff67dd"
+    },
+    {
+      "path": "materials/halloween/蝠群.png",
+      "sha256": "e3c25babfcfa3fe2fa5414d4081eb8bcea814965c169ba00091f10217575920c"
+    },
+    {
+      "path": "materials/new-years-eve/城上焰火.png",
+      "sha256": "76763c1a0df60d936045ed45ac851d3e0100c15df56b2fa03bd4028a2807fd74"
+    },
+    {
+      "path": "materials/new-years-eve/星冠.png",
+      "sha256": "6ea367bbd6fc488419879be505000c45931ae8f0af94a47b59c1894826b53f10"
+    },
+    {
+      "path": "materials/new-years-eve/窗框.png",
+      "sha256": "9956ccfbc0a13304beb504b8ebc82515c621c2bbc6ced47afcebc0b84f1fb32a"
+    },
+    {
+      "path": "materials/new-years-eve/鎏金怀表.png",
+      "sha256": "a5c599de3f89109bd82c42e5f8d06ca6f2dd982c4c3f76c6b57c1378369a545c"
+    },
+    {
+      "path": "materials/spring-festival/报春梅.png",
+      "sha256": "1cd4b06e2ea0a40996e5d5248013d84a2dc0807976ebc7446d142045202fc406"
+    },
+    {
+      "path": "materials/spring-festival/流金如意云.png",
+      "sha256": "b79c9e926dcb84cb3bbd75c0675b9d43a1c5a41720ed9d31f7d29296f0aebcbc"
+    },
+    {
+      "path": "materials/spring-festival/窗框.png",
+      "sha256": "62743aaf56c49ad3bfd3f6fb992b8f4a181ce3d6f9b23f581591ef216ae15f5f"
+    },
+    {
+      "path": "materials/spring-festival/金穗宫灯.png",
+      "sha256": "ad02ac7eedd0225a7a2b9c2763c35d20bd447ab0c6c5097f26211a972094030a"
+    },
+    {
+      "path": "materials/valentine/心形封蜡信.png",
+      "sha256": "3c6247289ae595fe78981040d46a7a8f632ad5b831f29a7eabc219973d752335"
+    },
+    {
+      "path": "materials/valentine/心结飘带.png",
+      "sha256": "8d59215b8e958bad2c34363c200f99462406dfb27f7467ae8119731663e4d11f"
+    },
+    {
+      "path": "materials/valentine/玫瑰花束.png",
+      "sha256": "e01b0d236ce1be30bd1f398b1bef76d4ebc7ac4fc5f8cb8350fec919fe1d85a3"
+    },
+    {
+      "path": "materials/valentine/窗框.png",
+      "sha256": "a4809c8818d7ba7fa9981d7805eb00689146206ed801692cf3957d2109637c82"
+    },
+    {
+      "path": "materials/valentine/飞心.png",
+      "sha256": "875f27b66a1467ba1acd22a231e6340cc040dc8d1d09b37af0918b25ba304bec"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9dcf50a6d982694f69ac3ea135b7202563bd46010c1e8c560893f679bf3f9638"
+    },
+    {
+      "path": "references/README.md",
+      "sha256": "0fb839b48843359ff017ede40a009a0811a3d0511cf6b3355cf56a339712aa86"
+    }
+  ]
+}

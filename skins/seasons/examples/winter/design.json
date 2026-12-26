@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-2d25bc5ffbb79f721a4b6050d5f73f06-static",
+    "revision": 1,
+    "title": "冬 · 霁雪",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#1E3C59",
+        "alt_hover": "#294C68",
+        "blue": "#345672",
+        "branch": "#6FB4C9",
+        "card": "#132B49",
+        "chip_text": "#E4F6FE",
+        "connector": "#75ABC3",
+        "dim": "#BDC9D4",
+        "divider": "#475C75",
+        "focus": "#A1E4FA",
+        "focus_text": "#0D2D4E",
+        "green": "#1A4C5A",
+        "orange": "#464143",
+        "preedit": "#AAE6FB",
+        "purple": "#363E6B",
+        "share": "#C0EBF7",
+        "text": "#ECF8FF"
+      },
+      "edge": 8,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "6209884267e118564dcf0960ebd84ffc9906d7799d2c8a78eabf4b686fb11387",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        31,
+        11,
+        32,
+        12
+      ],
+      "minWidth": 176,
+      "height": 84,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "d485f186a88c964fab1723c28b736565",
+        "asset": "416042300d0603dd1270f24d26e912bdf8db77d0082cd18e0067c19ddf7dbf84",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -55,
+        "y": -3,
+        "originalWidth": 84,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "7176132de38c7a14dfa4e7ac19b625af",
+        "asset": "99e6653bffcc8f64dc359b00ec9b0da8c2cc3f78fcb2ff6d8cc9753daa765fcd",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "start",
+        "spacing": 64,
+        "count": 3,
+        "x": 52,
+        "y": -11,
+        "originalWidth": 82,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "869932988b18501a4bb6e476889e0bcc",
+        "asset": "21be56b2826a48887f02677dc3567f9e9fe44f0023bee7bc967f339bc224e9e8",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": -4,
+        "y": 11,
+        "originalWidth": 138,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "36b8e29238fb6f4148f1af86b20388ca",
+        "asset": "0110197335dc39db268022a9aad6a68dfacba4c893bfdaec5068f31397e8e6b6",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -6,
+        "y": -9,
+        "originalWidth": 116,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 11,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 6,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "6209884267e118564dcf0960ebd84ffc9906d7799d2c8a78eabf4b686fb11387": "materials/winter/窗框.png",
+    "416042300d0603dd1270f24d26e912bdf8db77d0082cd18e0067c19ddf7dbf84": "materials/winter/月下松雪.png",
+    "99e6653bffcc8f64dc359b00ec9b0da8c2cc3f78fcb2ff6d8cc9753daa765fcd": "materials/winter/冰晶.png",
+    "21be56b2826a48887f02677dc3567f9e9fe44f0023bee7bc967f339bc224e9e8": "materials/winter/积雪.png",
+    "0110197335dc39db268022a9aad6a68dfacba4c893bfdaec5068f31397e8e6b6": "materials/winter/流星.png"
+  }
+}

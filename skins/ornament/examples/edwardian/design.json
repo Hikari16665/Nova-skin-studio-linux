@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-4c3d803731153f1104ea26ece2b627e0-static",
+    "revision": 1,
+    "title": "爱德华时代 · 珠露",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "light",
+      "colors": {
+        "alt_fill": "#E2EEF4",
+        "alt_hover": "#D3E4EC",
+        "blue": "#D6E1EB",
+        "branch": "#77A6BB",
+        "card": "#F1F8FC",
+        "chip_text": "#283C5B",
+        "connector": "#718AAB",
+        "dim": "#566274",
+        "divider": "#C0CAD4",
+        "focus": "#385887",
+        "focus_text": "#F9FCFF",
+        "green": "#D5EFEC",
+        "orange": "#F1E8DE",
+        "preedit": "#365481",
+        "purple": "#E7E6F7",
+        "share": "#3A5F7B",
+        "text": "#263956"
+      },
+      "edge": 8,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "c89e6cd74993d6147c650d0f90f5f64f5e2c9158cdc0c6e628a00afbab1bf2fd",
+      "corner": [
+        0,
+        0,
+        65,
+        65
+      ],
+      "slice": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "padding": [
+        23,
+        14,
+        13,
+        10
+      ],
+      "minWidth": 156,
+      "height": 81,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "ca8d03ba60f910edb589c8b015357fd1",
+        "asset": "2d7c5cc4373d0bdcaf34b7bbf40413076a022bf0c87ed276403f88ce28e10c86",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -49,
+        "y": 0,
+        "originalWidth": 72,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "9eaab34143e8aa541aabd1b191af1957",
+        "asset": "d0dded2d2a31bb99f1a09c36a86c3bab61114d4a84ff0bc880995a0e2c8c17f0",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 19,
+        "y": 0,
+        "originalWidth": 32,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "d32b1a13fcf3795458fef0b6849f5c3c",
+        "asset": "28dc50695e8148e7f215e046a1f500fc56a038a9506161e5c16e72a6359c79ef",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 6,
+        "y": -14,
+        "originalWidth": 124,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "091d68eb888d79980c49a1dd293bd5af",
+        "asset": "418cf058e8d91a6950a38effacce54badecf041524769677a31c96214b24a99a",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 4,
+        "y": 18,
+        "originalWidth": 104,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 13,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 9,
+  "mirrors": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "c89e6cd74993d6147c650d0f90f5f64f5e2c9158cdc0c6e628a00afbab1bf2fd": "materials/edwardian/窗框.png",
+    "2d7c5cc4373d0bdcaf34b7bbf40413076a022bf0c87ed276403f88ce28e10c86": "materials/edwardian/冰蓝绸结.png",
+    "d0dded2d2a31bb99f1a09c36a86c3bab61114d4a84ff0bc880995a0e2c8c17f0": "materials/edwardian/铂金花环.png",
+    "28dc50695e8148e7f215e046a1f500fc56a038a9506161e5c16e72a6359c79ef": "materials/edwardian/珍珠帷幔.png",
+    "418cf058e8d91a6950a38effacce54badecf041524769677a31c96214b24a99a": "materials/edwardian/水滴吊坠.png"
+  }
+}

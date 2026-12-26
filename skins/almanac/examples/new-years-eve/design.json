@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-a304fc62851bdf7f34b472ede40b5ad0-static",
+    "revision": 1,
+    "title": "跨年夜 · 零时",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 15,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#1C2B51",
+        "alt_hover": "#293B63",
+        "blue": "#444348",
+        "branch": "#759BD5",
+        "card": "#101C3F",
+        "chip_text": "#F3F0F0",
+        "connector": "#AD905B",
+        "dim": "#ACB1C3",
+        "divider": "#46506D",
+        "focus": "#F3C468",
+        "focus_text": "#172443",
+        "green": "#184052",
+        "orange": "#44353C",
+        "preedit": "#F3CA7A",
+        "purple": "#343363",
+        "share": "#C8DDFF",
+        "text": "#F3F5FF"
+      },
+      "edge": 9,
+      "chipPadding": 8
+    },
+    "frame": {
+      "asset": "9956ccfbc0a13304beb504b8ebc82515c621c2bbc6ced47afcebc0b84f1fb32a",
+      "corner": [
+        0,
+        0,
+        77,
+        77
+      ],
+      "slice": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "padding": [
+        39,
+        15,
+        39,
+        12
+      ],
+      "minWidth": 156,
+      "height": 86,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "4a909942d0cfd0a0861824f1874ffc78",
+        "asset": "a5c599de3f89109bd82c42e5f8d06ca6f2dd982c4c3f76c6b57c1378369a545c",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -54,
+        "y": -3,
+        "originalWidth": 90,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "d0910f06bd20dd81a445d34871b3456d",
+        "asset": "76763c1a0df60d936045ed45ac851d3e0100c15df56b2fa03bd4028a2807fd74",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "end",
+        "spacing": 64,
+        "count": 3,
+        "x": 55,
+        "y": 7,
+        "originalWidth": 91,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "305ee695652982dce0efa09f0a499b75",
+        "asset": "6ea367bbd6fc488419879be505000c45931ae8f0af94a47b59c1894826b53f10",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "top",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 0,
+        "y": -25,
+        "originalWidth": 104,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 7,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 4,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "9956ccfbc0a13304beb504b8ebc82515c621c2bbc6ced47afcebc0b84f1fb32a": "materials/new-years-eve/窗框.png",
+    "a5c599de3f89109bd82c42e5f8d06ca6f2dd982c4c3f76c6b57c1378369a545c": "materials/new-years-eve/鎏金怀表.png",
+    "76763c1a0df60d936045ed45ac851d3e0100c15df56b2fa03bd4028a2807fd74": "materials/new-years-eve/城上焰火.png",
+    "6ea367bbd6fc488419879be505000c45931ae8f0af94a47b59c1894826b53f10": "materials/new-years-eve/星冠.png"
+  }
+}

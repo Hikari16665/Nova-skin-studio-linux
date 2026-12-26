@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-db7d20ac75b767df1696a6eb745bff50-static",
+    "revision": 1,
+    "title": "哥特 · 玫瑰窗",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 16,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#2A2640",
+        "alt_hover": "#40344E",
+        "blue": "#354560",
+        "branch": "#C589A7",
+        "card": "#151832",
+        "chip_text": "#ECEDFF",
+        "connector": "#74A0BD",
+        "dim": "#B2B1C2",
+        "divider": "#4B4C63",
+        "focus": "#9FDDFB",
+        "focus_text": "#151841",
+        "green": "#1C3D48",
+        "orange": "#483232",
+        "preedit": "#A9DFFB",
+        "purple": "#382F59",
+        "share": "#F5D0E7",
+        "text": "#F4EFFF"
+      },
+      "edge": 8,
+      "chipPadding": 7
+    },
+    "frame": {
+      "asset": "4254297cf0842249d0b38e0c41a98f61983efbc87055b625123abd21cb0254a7",
+      "corner": [
+        0,
+        0,
+        73,
+        73
+      ],
+      "slice": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "padding": [
+        18,
+        11,
+        44,
+        14
+      ],
+      "minWidth": 182,
+      "height": 86,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "9e9b2f4a52704b30f7204f07795b54f4",
+        "asset": "84b2dc395a4ab80429e0eb08d3a43ae6125cf57aa2b27aa1d3fa4fbaf583bc85",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 50,
+        "y": -4,
+        "originalWidth": 92,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "6eb606c75d633b4705cd300e7e9b8200",
+        "asset": "b9d21474b60a2a60c1e6aa4b30b90a8cebb4ebd0a8a42bfb058400ead9c86976",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -10,
+        "y": 0,
+        "originalWidth": 26,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "7e59407ec86e07c6910ab8b385655a6d",
+        "asset": "991ee839de1faefc1234dd383101acc77cd81fde47e40c96785fe1e3218972eb",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -10,
+        "y": 15,
+        "originalWidth": 112,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "bar",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 7,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 5,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "4254297cf0842249d0b38e0c41a98f61983efbc87055b625123abd21cb0254a7": "materials/gothic/窗框.png",
+    "84b2dc395a4ab80429e0eb08d3a43ae6125cf57aa2b27aa1d3fa4fbaf583bc85": "materials/gothic/尖拱玫瑰窗.png",
+    "b9d21474b60a2a60c1e6aa4b30b90a8cebb4ebd0a8a42bfb058400ead9c86976": "materials/gothic/彩窗吊灯.png",
+    "991ee839de1faefc1234dd383101acc77cd81fde47e40c96785fe1e3218972eb": "materials/gothic/宝石垂链.png"
+  }
+}

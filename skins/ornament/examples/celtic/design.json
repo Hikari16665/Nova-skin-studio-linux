@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "doc": {
+    "schemaVersion": 1,
+    "id": "studio-d84712958efd68853a7ca185746d21fb-static",
+    "revision": 1,
+    "title": "凯尔特 · 翠结",
+    "author": "Violet",
+    "source": "由 GPT-6.3 Astra 制作，框体、插画和纹饰均由原创矢量路径生成，未使用第三方图像。",
+    "license": "CC BY-NC-SA 4.0",
+    "style": {
+      "font": {
+        "face": "Microsoft YaHei UI",
+        "mono": "Consolas",
+        "size": 16,
+        "latin": "Segoe UI"
+      },
+      "appearance": "dark",
+      "colors": {
+        "alt_fill": "#19463F",
+        "alt_hover": "#25564C",
+        "blue": "#405542",
+        "branch": "#71BE9E",
+        "card": "#0D3532",
+        "chip_text": "#F9EDC5",
+        "connector": "#A59463",
+        "dim": "#BFC5B1",
+        "divider": "#466257",
+        "focus": "#E9BE79",
+        "focus_text": "#143429",
+        "green": "#165448",
+        "orange": "#424932",
+        "preedit": "#EBC483",
+        "purple": "#314659",
+        "share": "#CBECC6",
+        "text": "#FBF2CD"
+      },
+      "edge": 8,
+      "chipPadding": 7
+    },
+    "frame": {
+      "asset": "3f276fe04340282d3c2bc832b30401dcea873ca19c32bea02b7aa8dd3f6350ad",
+      "corner": [
+        0,
+        0,
+        73,
+        73
+      ],
+      "slice": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "padding": [
+        40,
+        12,
+        18,
+        14
+      ],
+      "minWidth": 136,
+      "height": 82,
+      "layout": "classic"
+    },
+    "layers": [
+      {
+        "id": "de9f3f9cf29217a8e41c3fc1c17adda8",
+        "asset": "2286b3fc77fdad919deb9320a2cbc02d9d9eee1efb316dc01099670911eb567f",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "left",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": -48,
+        "y": 0,
+        "originalWidth": 86,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "14e9e9f22dcb7bd13b4c6138e3d559a3",
+        "asset": "42f887d09a84c78f0aeeedf5fd4bdf823b4179c8ffd7032fa665dc1859a79596",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "bottom",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 10,
+        "y": 10,
+        "originalWidth": 92,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      },
+      {
+        "id": "9eeb180e3fc385d285ab425be18ca418",
+        "asset": "df24e95d99c94cc460c2d1a8f7c4940735645249d39ecce3974434fce5baf31d",
+        "avoid": "none",
+        "plane": "foreground",
+        "side": "right",
+        "align": "center",
+        "spacing": 64,
+        "count": 3,
+        "x": 6,
+        "y": 0,
+        "originalWidth": 20,
+        "angle": 0,
+        "scale": 0.3333333333333333,
+        "opacity": 1
+      }
+    ]
+  },
+  "rows": {
+    "size": 14,
+    "gap": 5,
+    "fixed": false
+  },
+  "elements": {
+    "backdrop": "auto",
+    "connector": "dot",
+    "branch": "rounded",
+    "divider": "line",
+    "separator": "space",
+    "selectedChar": "invert",
+    "previewAlt": "dashed"
+  },
+  "columnGap": 10,
+  "cardRadius": 11,
+  "rowHeight": 1.48,
+  "chipHeight": 1.5,
+  "chipRadius": 7,
+  "mirrors": [
+    false,
+    false,
+    false
+  ],
+  "images": {
+    "3f276fe04340282d3c2bc832b30401dcea873ca19c32bea02b7aa8dd3f6350ad": "materials/celtic/窗框.png",
+    "2286b3fc77fdad919deb9320a2cbc02d9d9eee1efb316dc01099670911eb567f": "materials/celtic/翠结胸针.png",
+    "42f887d09a84c78f0aeeedf5fd4bdf823b4179c8ffd7032fa665dc1859a79596": "materials/celtic/双绳锁扣.png",
+    "df24e95d99c94cc460c2d1a8f7c4940735645249d39ecce3974434fce5baf31d": "materials/celtic/绞丝侧扣.png"
+  }
+}
