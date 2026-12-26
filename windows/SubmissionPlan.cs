@@ -34,13 +34,6 @@ internal sealed record SubmissionBundle(string Archive, string Sha256, IReadOnly
         plugins = Official.Select(j => new { j.Id, j.Version, sha256 = j.Hash, j.Readme, j.Minimum })
     }, PublicDesign.Metadata);
 }
-internal interface ISubmissionService
-{
-    // Transfer only the editable archive and private receipt. Never upload plugin binaries.
-    string Destination { get; }
-    Task<string> SubmitAsync(SubmissionBundle? bundle, string ticket, CancellationToken cancellation);
-}
-
 internal sealed record PublicFile(string Name, string Path, long Length, string Hash)
 {
     internal static string Digest(string path)
@@ -63,6 +56,9 @@ internal sealed record PublicFile(string Name, string Path, long Length, string 
 internal sealed class SubmissionPlan
 {
     internal string Title { get; private init; } = "";
+    private string? project;
+    internal string ThemeId => "studio-" + Native.Digest(Encoding.UTF8.GetBytes(project ??
+        (ids.Count == 0 ? Title : string.Join("/", ids.Values.Order(StringComparer.Ordinal)))))[..32];
     internal ThemeCredits? Credits { get; private init; }
     internal readonly List<PublicFile> Files = [];
     internal readonly List<PublicFile> Plugins = [];
@@ -199,6 +195,15 @@ internal sealed class SubmissionPlan
         var materials = Path.Combine(path, "materials");
         var references = Path.Combine(path, "references");
         if (Directory.Exists(Path.Combine(path, ".nova"))) CheckLink(Path.Combine(path, ".nova"));
+        var marker = Path.Combine(path, ".nova", "project.json");
+        if (File.Exists(marker))
+        {
+            CheckLink(marker);
+            if (new FileInfo(marker).Length > 16384) throw new InvalidDataException("工程标识文件过大。");
+            using var metadata = JsonDocument.Parse(File.ReadAllBytes(marker));
+            if (metadata.RootElement.TryGetProperty("id", out var id) && Guid.TryParse(id.GetString(), out var guid))
+                plan.project = guid.ToString("N");
+        }
         foreach (string file in ThemeProject.Drafts(examples))
             if (!File.Exists(file)) throw new InvalidDataException("请先完成草稿。" + Path.GetFileName(file));
         foreach (var file in Walk(materials))

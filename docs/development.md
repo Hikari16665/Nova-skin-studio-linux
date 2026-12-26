@@ -44,9 +44,9 @@ pwsh -NoProfile -File windows/update-local.ps1
 
 索引版本 2 以 `examples/<案例>/design.json` 和 `preview.png` 配对。图像引用限定在本主题的 `materials/` 或本案例的 `assets/<sha256>.png`。检查 Git 对象与磁盘文件字节一致后再生成索引。迁移旧目录可用 `dotnet run --project tests/windows -c Release -- --convert-gallery <旧 skins> <新空目录>`，输出独立 ZIP 和解压的案例，原件保留。迁移时单独核对署名、说明、旧文件摘要和 PR 编号。
 
-### 集中收件与统一代投
+### GitHub 社区投稿与统一代投
 
-[试用与维护](relay.md) 介绍投稿码、社区审核、工程复建、冲突检查和统一 Fork 送审。收件服务没有 GitHub 授权。默认验证在本地完成。
+[配置与维护](relay.md) 介绍 GitHub 设备授权、社区 PR 审核、工程复建、冲突检查和统一 Fork 送审。默认验证在本地完成。
 
 ### 离线准备官方 PR
 

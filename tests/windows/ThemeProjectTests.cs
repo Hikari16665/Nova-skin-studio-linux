@@ -72,6 +72,30 @@ internal static partial class Program
         dialog.Official.IsChecked = true;
         Check(dialog.Community.IsChecked == true && !dialog.Community.IsEnabled && !dialog.Submit.IsEnabled, "official requires community, offline");
         dialog.Official.IsChecked = false;
+        Check(dialog.Submit.IsEnabled == false && (string)dialog.Submit.Content == "GitHub 未配置", "offline dialog without GitHub");
+        string? originalClient = Environment.GetEnvironmentVariable("STUDIO_GITHUB_CLIENT_ID");
+        try
+        {
+            Environment.SetEnvironmentVariable("STUDIO_GITHUB_CLIENT_ID", "offline-test-client");
+            Check(SubmissionService.Configured() != null, "runtime client ID configuration");
+        }
+        finally { Environment.SetEnvironmentVariable("STUDIO_GITHUB_CLIENT_ID", originalClient); }
+        using var client = new System.Net.Http.HttpClient(new GitHubStub());
+        var login = new GitHubAuth("test-client-id", client, dir);
+        var online = new SubmissionDialog(plan, edited, new SubmissionService(login));
+        Check(!online.Submit.IsEnabled && (string)online.Submit.Content == "授权并投稿", "first time GitHub prompt");
+        online.authorized.IsChecked = true;
+        Check(online.Submit.IsEnabled, "online without invitation");
+        online.Official.IsChecked = true;
+        Check(!online.Submit.IsEnabled && !online.Community.IsEnabled, "scope change resets consent");
+        var prompt = new GitHubLoginDialog(login);
+        var content = (System.Windows.FrameworkElement)prompt.Content;
+        content.Measure(new System.Windows.Size(prompt.Width, double.PositiveInfinity));
+        int height = (int)Math.Ceiling(content.DesiredSize.Height);
+        Check(height > 120 && height < 600, "GitHub dialog fits desktop");
+        Render(content, (int)prompt.Width, height, Environment.GetEnvironmentVariable("STUDIO_TEST_AUTH_PREVIEW"));
+        prompt.Close();
+        online.Close();
         Check(dialog.Community.IsChecked == true && dialog.Community.IsEnabled, "community remains checked");
         dialog.Close();
         var info = new SubmissionInfo("花朵", "作者", "测试简介", "2.0.0", "原创", "CC0-1.0", true, true, true);
@@ -107,9 +131,7 @@ internal static partial class Program
         var extracted = Path.Combine(dir, "download");
         ZipFile.ExtractToDirectory(archive, extracted);
         var example = Path.Combine(extracted, "examples", "花朵", "design.json");
-        Check(SubmissionService.From("http://example.org/v1/submissions") == null &&
-            SubmissionService.From("https://author@example.org/v1/submissions") == null &&
-            SubmissionService.From("https://example.org/v1/submissions") != null, "submission endpoint policy");
+        TestGitHub(pack, community, dir);
         Check(!System.Text.Encoding.UTF8.GetString(pack.Receipt()).Contains(".novaplugin") &&
             !System.Text.Encoding.UTF8.GetString(pack.Receipt()).Contains(dir), "private receipt excludes local paths");
         foreach (var job in pack.Official)
@@ -261,7 +283,7 @@ internal static partial class Program
                 library.Selected.Commit(library.Selected.Current with { Title = "改编版" });
                 library.Save();
                 var copy = ThemeProject.Open(library.Selected.FileName!);
-                Check(copy.Origin != null && copy.Origin.Id != doc.Id && copy.Source.Contains(doc.Id)
+                Check(copy.Origin != null && copy.Origin.Id != doc.Id && copy.Source.Contains(doc.Id) && copy.Parent == new DesignParent(doc.Id, design.Hash)
                     && PublicFile.Digest(design.Path) == design.Hash, "re-edit " + design.Name);
             }
             if (plan.Plugins.Count == 0 && plan.Designs.Count == 0)

@@ -1,86 +1,70 @@
-# 邀请制投稿与统一代投
+# GitHub 授权与社区投稿
 
 > 在工坊创造，在社区分享，在星语相遇。
 
-这是 Beta 开发版的本地试用流程。公开部署、实际 Fork 权限和官方 CI 仍待验证。创作者无需 GitHub 账号。维护者负责作者身份、作品归属、授权与发布审核。
+Beta 用 GitHub 账号提交公开的社区 PR。工坊不要求注册独立账号，不需要自建收件服务器、投稿码或数据库。离线保存和导出随时可用。当前以模拟 GitHub 接口验证，实际账号授权和远端投稿仍待联调。
 
-| 位置 | 内容 |
-| --- | --- |
-| 作者电脑 | 可编辑工程、离线 ZIP 和可选的本地候选插件 |
-| 私有收件服务 | 社区 ZIP、范围、摘要、官方 README 和回执，投稿码只保存摘要 |
-| 工坊 Gallery | 公开工程、素材、署名与索引。不得提交候选目录、私有回执或插件 |
-| 维护端临时目录 | 从审核快照复建的候选插件和官方仓库工作副本，任务结束后清理 |
-| 统一 Fork | 每个案例一条公开送审分支。审核期间文件可见，工坊不提供其安装入口 |
-| 星语官方市场 | 官方审核和分发。工坊依据官方索引显示市场入口 |
+## 配置一次，创作者无需自行注册应用
 
-## 在本机试用
+维护者在 [GitHub 开发者设置](https://github.com/settings/developers) 创建工坊专用 OAuth App，启用 **Device Flow**。工坊使用[设备授权](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow)，只需要公开的 **Client ID**。不要在程序、工程、脚本或环境变量里配置 Client Secret、个人令牌或开发者 Git 凭证。
 
-用 Python 3.10+，从 beta 工作树运行。将数据库放在仅维护者可读写的私有目录，避开仓库和云同步目录。试用服务为单机串行收件进程，只监听回环地址。使用专用低权限账户，不向它配置任何 GitHub 凭证。
+在 PowerShell 的当前窗口试用未内置 ID 的程序。关掉此窗口不会影响其他进程。
 
 ```powershell
-$db = Join-Path $env:LOCALAPPDATA 'NovaStudio-relay.sqlite'
-python -B tools/intake.py $db serve
-```
-
-在另一窗口设置同一个 `$db`。核对作者身份和所申请的主题 ID 后，以维护者身份签发该主题专用的投稿码。首次使用限 24 小时，成功后只能重试同一份请求和查询该回执。请私下交给作者，避免记录到日志。
-
-```powershell
-$db = Join-Path $env:LOCALAPPDATA 'NovaStudio-relay.sqlite'
-python -B tools/intake.py $db invite sample
-$env:STUDIO_SUBMISSION_URL = 'http://127.0.0.1:8765/v1/submissions'
+$env:STUDIO_GITHUB_CLIENT_ID = '替换为工坊专用公开ClientID'
 .\NovaSkinStudio-beta.exe
 ```
 
-在「快速投稿」确认收件地址、公开文件和授权范围。填写投稿码提交。查询进度时使用原码，无需重复勾选授权。仅社区投稿不会建立官方任务。材料包只可投稿社区。勾选官方时包含全部案例及插件 README，插件本身不会上传。更改范围或内容后重新领码。关闭环境变量后重启工坊即恢复离线模式。
+正式构建时可以在开发者终端设置 MSBuild 属性。沿用[构建流程](development.md)，程序集中的配置优先于运行时环境变量。
 
-HTTP 仅限本机试用。对外提供服务前需部署受控 HTTPS 入口，限制请求频率、大小、超时和存储配额，关闭授权头日志。制定收件数据留存与删除周期，备份数据库并限制访问权限。试用服务不包含账号注册、申诉系统或公开托管部署。
+```powershell
+$env:StudioGitHubClientId = '替换为工坊专用公开ClientID'
+pwsh -NoProfile -File windows/update-local.ps1
+```
+
+未配置时显示「GitHub 未配置」。授权范围为 [public_repo](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)，可读写该账号有权限操作的公开仓库，范围超出单个工坊仓库。客户端限定写入目标为工坊社区投稿分支和社区 PR。创作者端不会向官方市场仓库推送。
+
+## 创作者操作
+
+1. 打开「快速投稿」，确认公开文件、署名、许可和投稿范围。社区默认选中，官方代投需主动申请。只有素材的主题可以参加社区投稿。
+2. 点击「授权并投稿」。首次授权时点击「使用 GitHub 授权」，仅在 GitHub 官方设备授权页输入工坊本次显示的设备码。设备码只用于 GitHub 登录。拒绝、取消或超时后可重新发起。
+3. 登录成功后确认 GitHub 账号、公开范围和投稿去向。至此还未创建仓库或上传作品。点击确认后，工坊会创建或复用该账号下的公开工坊 Fork，提交新的独立分支，向工坊的 `gallery` 分支发起 PR。仓库所有者直接在工坊仓库创建投稿分支。
+4. 使用「查看 PR」或「我的投稿」在浏览器核对审核进度。浏览器需登录对应 GitHub 账号。相同内容重试会查询原 PR。关闭的 PR 请按审核意见修订后重新提交。
+
+**确认公开前请仔细检查。** 工程在审核前即可从公开 Fork 或分支获取。仅上传社区工程、公开素材和投稿声明。申请官方代投时还会公开各案例的插件 ID、版本、复建摘要、最低版本及自定义 README。插件文件、参考原图、编辑草稿和凭据不进入 Gallery。删除分支无法撤回已经公开的内容。
+
+授权保存在当前 Windows 用户的本地应用数据目录，使用 Windows DPAPI 加密。点击「清除此电脑的授权」清除本机缓存。要彻底撤销，请在 [GitHub 应用授权设置](https://github.com/settings/applications) 中撤销授权。授权失效后工坊会重新发起登录。
 
 ## 维护者审核
 
-```powershell
-python -B tools/relay.py $db list
-$receipt = '替换为回执编号'
-$review = Join-Path $env:TEMP $receipt
-python -B tools/relay.py $db stage $receipt $review
-```
+- 仅合并目标为 `gallery`、差异限定在一个 `skins/<主题 ID>/` 的社区 PR。核对 GitHub 实际 PR 发起人数字 ID 与 `theme.json` 中的 `submission.githubUserId`，更新时再和原主题比对。前端检查可被绕过，禁止根据署名或提交者自填字段自动批准。
+- 核对素材、来源、作者及授权。二创的 `doc.parent` 记录直接父本 ID 和原始设计的 SHA-256。确认父本许可允许改编。父本不授予覆盖权限。历史未绑定主题由维护者单独复核。保留原工程及其本地标识可延续主题 ID。
+- 在线上传限 500 个公开文件、128 MiB 压缩包、256 MiB 解压内容及 512 KiB 投稿清单。GitHub 请求限额或同名仓库冲突可能导致中断。修复后可重试，工坊不会强制覆盖分支。
+- 合并后等待 [图库维护流程](development.md#维护社区目录) 完成，再同步本地 Gallery。审核结论、修改意见和排队状态使用 GitHub PR 记录。不要运行投稿分支提供的程序或脚本。
 
-1. 在新目录复核公开文件，另行检查命令输出中的官方 README 和代投范围。私有记录不要粘贴到 Gallery。核对原作者、授权、图片、署名和既有 ID 的更新权。发现问题可运行 `reject <回执>` 退回待审投稿。退回会清除该社区压缩包，保留回执状态。
-2. 只把审核通过的主题目录放入独立 Gallery 的 `skins/`。更新已有主题时逐项核对差异，避免混入旧文件。按[社区维护流程](development.md#维护社区目录)校验并提交，核对索引。演练用临时的本地 gallery 分支，避免修改真实图库。
-3. 确认社区收录后运行下列命令。系统逐文件比对该分支提交与收件工程的规范化内容，记录完整提交号。内容不一致时需重新投稿。相同插件 ID 的活动任务不会被覆盖。
+## 官方市场统一代投
+
+一个维护者串行处理。使用受信任的 beta 工具、Windows 工坊构建和官方仓库克隆。默认命令只进行本地校验，在临时目录复建并核对完整插件摘要，运行官方收录脚本和索引检查，完成后清理。没有明确代投授权或内容发生变化时停止。
 
 ```powershell
 $gallery = (Resolve-Path ../Nova-skin-studio-gallery).Path
-python -B tools/relay.py $db accept $receipt $gallery
-python -B tools/relay.py $db list
-```
-
-## 复建与送审
-
-维护端使用作者预检时相同版本的 Windows 工坊，以及可信的官方 nova-ime/nova-plugins 本地克隆。按任务选择一个插件 ID。以下命令默认只在本地检查，不推送、不创建 PR。
-
-```powershell
 $upstream = (Resolve-Path out/official-pr-base).Path
 $builder = (Resolve-Path ./NovaSkinStudio-beta.exe).Path
-$pidToSend = '替换为插件 ID'
-python -B tools/relay.py $db build $receipt $pidToSend $gallery $upstream $builder
+python -B tools/relay.py $gallery <主题ID> <插件ID> $upstream $builder
 ```
 
-- 工坊在临时目录从设计复建插件。版本、署名、许可、插件 ID 和完整文件 SHA-256 须与投稿记录一致。构建器或依赖版本差异导致摘要不符时停止。不要手改凭据或摘要。
-- 官方工具目录固定到经过复核的 Git 树。只更新上游内容时可随新主线重建索引。脚本变动须先复核并更新 `tools/prepare_official.py` 中的 `SCRIPTS` 和离线基线 `BASE`。
-- 已有插件默认阻止覆盖。核实原作者授权并检查市场记录后，可用 `--update-from <当前官方包的 SHA-256>` 指定更新对象。版本仍须通过官方脚本。未发送的任务可用 `cancel <回执> <插件 ID>` 取消。
-- **公开操作**　仅在代投身份已获授权、统一 Fork 已存在、官方主线及社区已同步时，才为上述 build 命令追加 `--publish`。维护端通过 Git 和 GitHub CLI 使用已配置的维护者凭证。它会向 `Violet-Ever86/nova-plugins` 推送独立分支，向 `nova-ime/nova-plugins` 发起真实 PR。不会自动合并。
-- **同步**　用 `sync <回执> <插件 ID> <官方本地克隆>` 查询 PR。中途失败时先同步，分支已推送但 PR 缺失时需核查分支并手动补开。合并后拉取最新官方主线，再同步以核对市场索引与包摘要。审核中仅允许一条在途 PR。若其他投稿已改变索引，先关闭旧 PR，更新基线后重新送审。
-- **清理**　已关闭或合并的 PR 可运行 `cleanup <回执> <插件 ID>` 删除对应远端分支。分支头改变时拒绝删除。清理分支无法撤回已经公开的内容。
+上游脚本树变更须复核后更新 `tools/prepare_official.py` 的 `SCRIPTS` 和离线基线 `BASE`。已有官方 ID 默认拒绝覆盖。维护者确认作者更新权后可追加 `--update-from <现有官方插件SHA256>`。
 
-## 验证
+**公开操作**　仅在维护者身份取得授权、统一 Fork 已建立并且已确认真实发布时，才追加 `--publish <已合并的社区PR编号>`。工具用维护者的 Git 和 GitHub CLI 核对社区 PR 发起人、分支、文件、索引及官方最新基线，检查统一 Fork 的上游和在审 PR，然后推送至 `Violet-Ever86/nova-plugins` 并向 `nova-ime/nova-plugins` 发起独立 PR。上游审核期间在 GitHub 查看进度。若推送后中断，请先检查分支与 PR，避免重复送审。合并或关闭后由维护者清理相应分支。只在官方市场索引确认版本后提供市场入口。
+
+## 无需 GitHub 账号的本地验证
+
+在已归集原生库的 Windows 工作树运行以下命令。准备本地测试主题和固定官方仓库克隆。测试使用独立临时目录与模拟 HTTP 响应，不会发起真实登录、推送或 PR。
 
 ```powershell
-python -B tests/test_relay.py
 dotnet build tests/windows -c Release
-$env:STUDIO_TEST_THEME = '本地测试工程中已保存的插件绝对路径'
+$env:STUDIO_TEST_THEME = '本地测试工程已保存的插件绝对路径'
 $env:STUDIO_TEST_BUILDER = (Resolve-Path ./NovaSkinStudio-beta.exe).Path
 $env:STUDIO_NOVAPLUGIN = (Resolve-Path out/official-pr-base/scripts/novaplugin.py).Path
 python -B -X utf8 -m unittest discover -s tests -p 'test_*.py'
 ```
-
-集成测试仅连接临时本机端口，使用独立数据库和临时 Git 仓库。它会执行真实编辑器预检、重复上传、回执查询、工程复建和官方脚本校验。远端推送、PR 与上架状态使用模拟响应。

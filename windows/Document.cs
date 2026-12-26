@@ -3,6 +3,8 @@ using System.Text.Json.Serialization;
 namespace NovaStudio;
 
 // Undo history shares immutable originals. Replace collections when editing a snapshot.
+internal sealed record DesignParent(string Id, string Revision);
+
 internal sealed record Document
 {
     public int SchemaVersion { get; init; } = 1;
@@ -11,6 +13,8 @@ internal sealed record Document
     public string Title { get; init; } = "未命名皮肤";
     public string Author { get; init; } = "";
     public string Source { get; init; } = "";
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DesignParent? Parent { get; init; }
     public string License { get; init; } = "";
     public StyleData Style { get; init; } = new();
     public FrameData? Frame { get; init; }

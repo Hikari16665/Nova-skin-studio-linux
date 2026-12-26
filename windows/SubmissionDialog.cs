@@ -24,7 +24,7 @@ public partial class Editor
                 root, StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidDataException("该主题中还有未保存的修改，请先保存其他案例。");
             var plan = SubmissionPlan.Scan(root ?? Work.FileName!);
-            new SubmissionDialog(plan, Doc, SubmissionService.From(Environment.GetEnvironmentVariable("STUDIO_SUBMISSION_URL"))) { Owner = this }.ShowDialog();
+            new SubmissionDialog(plan, Doc, SubmissionService.Configured()) { Owner = this }.ShowDialog();
         });
     }
 }
@@ -34,10 +34,10 @@ internal sealed class SubmissionDialog : PackageDialog
     internal readonly CheckBox Community = new() { Content = "投稿至社区", IsChecked = true };
     internal readonly CheckBox Official = new() { Content = "投稿至官方插件市场" };
     internal readonly Button Submit = ActionButton("确认投稿", true);
-    private readonly CheckBox authorized = new() { Content = "确认有权公开案例和素材，并同意所选投稿范围" };
+    internal readonly CheckBox authorized = new() { Content = "确认有权公开案例和素材，并同意所选投稿范围" };
     private readonly CheckBox remix = new() { Content = "许可允许他人在保留署名的前提下改编" };
 
-    internal SubmissionDialog(SubmissionPlan plan, Document doc, ISubmissionService? service = null) : base("快速投稿")
+    internal SubmissionDialog(SubmissionPlan plan, Document doc, SubmissionService? service = null) : base("快速投稿")
     {
         Width = Math.Min(618, SystemParameters.WorkArea.Width);
         Note($"{plan.Title}　·　{plan.Plugins.Count} 个案例　{plan.Materials} 件素材", true);
@@ -114,18 +114,35 @@ internal sealed class SubmissionDialog : PackageDialog
                 TextWrapping = TextWrapping.Wrap, MaxWidth = 475 };
         }
         Body.Children.Add(authorized);
-        var ticket = new PasswordBox { MaxLength = 64, Padding = new Thickness(5) };
-        var query = ActionButton("查询进度");
-        if (service != null)
-        {
-            Note($"投稿服务　{service.Destination}　·　请输入投稿码，保留此码可查询进度。");
-            System.Windows.Automation.AutomationProperties.SetName(ticket, "投稿码");
-            Body.Children.Add(ticket);
-            Actions.Children.Add(query);
-        }
-        var status = Note(service == null ? "未配置投稿服务，可离线预检和保存投稿包。" : "在线只发送社区工程和投稿记录。");
+        var account = new StackPanel { Orientation = Orientation.Horizontal };
+        var mine = ActionButton("我的投稿 ↗");
+        var forget = ActionButton("清除此电脑的授权");
+        account.Children.Add(mine);
+        account.Children.Add(forget);
+        Body.Children.Add(account);
+        var status = Note(service == null ? "当前为离线模式。尚未配置工坊的 GitHub 授权应用，可先保存投稿包。" :
+            "首次在线投稿需在浏览器授权 GitHub。社区工程、账号与送审信息在提交时即公开。");
         var save = ActionButton("保存投稿包", service == null);
-        if (service == null) Submit.Visibility = Visibility.Collapsed;
+        if (service == null) Submit.Content = "GitHub 未配置";
+        else Submit.Content = service.Auth.Saved ? "确认投稿" : "授权并投稿";
+        void Visit(string path)
+        {
+            try { GitHubLoginDialog.Browse($"https://github.com/{SubmissionService.Studio}/{path}"); }
+            catch (Exception) { status.Text = "请在浏览器打开工坊仓库的 Pull requests。"; }
+        }
+        int resultNumber = 0;
+        mine.Click += (_, _) => Visit(resultNumber > 0 ? $"pull/{resultNumber}" : "pulls?q=is%3Apr+base%3Agallery+author%3A%40me");
+        forget.Click += (_, _) =>
+        {
+            try
+            {
+                service?.Auth.Forget();
+                forget.Visibility = Visibility.Collapsed;
+                Submit.Content = "授权并投稿";
+                status.Text = "已清除本机授权。彻底撤销请前往 GitHub 设置中的 Applications。";
+            }
+            catch (Exception ex) { status.Text = ex.Message; }
+        };
         var close = ActionButton("关闭");
         close.IsCancel = true;
         Actions.Children.Add(close);
@@ -139,11 +156,10 @@ internal sealed class SubmissionDialog : PackageDialog
             if (direct) Community.IsChecked = true;
             destinations.Text = direct ? $"授权工坊代投 {plan.Plugins.Count} 个案例。审核后从工程复建，插件及 README 将在官方仓库的公开 Fork 中送审。保存投稿包会另存本地 .official 目录。"
                 : Official.IsEnabled ? "社区收录整套主题。勾选官方投稿将同时选择社区。" : "当前主题仅有素材，可单独投稿至社区。";
-            query.IsEnabled = ticket.Password.Length == 64;
-            Submit.IsEnabled = service != null && query.IsEnabled && Community.IsChecked == true && authorized.IsChecked == true;
+            forget.Visibility = service?.Auth.Saved == true ? Visibility.Visible : Visibility.Collapsed;
+            Submit.IsEnabled = service != null && Community.IsChecked == true && authorized.IsChecked == true;
             save.IsEnabled = Community.IsChecked == true;
         }
-        ticket.PasswordChanged += (_, _) => Update();
         Official.Checked += (_, _) => authorized.IsChecked = false;
         Official.Unchecked += (_, _) => authorized.IsChecked = false;
         foreach (var box in new[] { Official, Community, authorized })
@@ -166,7 +182,7 @@ internal sealed class SubmissionDialog : PackageDialog
                 var choose = new SaveFileDialog { Filter = "主题投稿包 (*.zip)|*.zip", FileName = Path.GetFileName(ThemeProject.Unique(ThemeProject.Local, info.Title, ".zip")) };
                 if (choose.ShowDialog(this) != true) return;
                 if (File.Exists(choose.FileName)) throw new InvalidDataException("请选用新文件名，已有投稿包将保留。");
-                query.IsEnabled = save.IsEnabled = Submit.IsEnabled = Body.IsEnabled = false;
+                save.IsEnabled = Submit.IsEnabled = Body.IsEnabled = false;
                 var note = "";
                 if (info.Official)
                 {
@@ -193,43 +209,44 @@ internal sealed class SubmissionDialog : PackageDialog
             finally { Body.IsEnabled = true; Update(); }
         };
         if (service == null) return;
-        async Task Send(bool check)
+        Submit.Click += async (_, _) =>
         {
-            Submit.IsEnabled = query.IsEnabled = Body.IsEnabled = save.IsEnabled = false;
-            status.Text = check ? "正在查询…" : "正在预检并提交社区工程…";
+            Submit.IsEnabled = Body.IsEnabled = save.IsEnabled = false;
             DirectoryInfo? temp = null;
             try
             {
-                SubmissionBundle? bundle = null;
-                if (!check)
-                {
-                    var info = Info();
-                    info.Validate();
-                    temp = Directory.CreateTempSubdirectory("nova-submit-");
-                    bundle = plan.Build(Path.Combine(temp.FullName, "theme.zip"), info);
-                }
-                status.Text = await service.SubmitAsync(bundle, ticket.Password, lifetime.Token);
-                if (!check) authorized.IsChecked = false;
+                var info = Info();
+                info.Validate();
+                temp = Directory.CreateTempSubdirectory("nova-submit-");
+                var bundle = plan.Build(Path.Combine(temp.FullName, "theme.zip"), info);
+                var login = new GitHubLoginDialog(service.Auth) { Owner = this };
+                if (login.ShowDialog() != true || login.Account is not { } user) return;
+                string scope = info.Official
+                    ? "同时公开代投授权、插件 README 和复建摘要。社区审核通过后由工坊代投官方市场。"
+                    : "仅投稿社区，不申请官方代投。";
+                string target = SubmissionService.Studio.StartsWith(user.Login + "/", StringComparison.OrdinalIgnoreCase)
+                    ? "工坊仓库的新分支" : "你账号下的公开工坊 Fork（缺少时自动创建）";
+                if (MessageBox.Show(this, $"以 @{user.Login} 提交《{info.Title}》？\n\n" +
+                    $"可编辑工程将上传至{target}，并向社区发起 PR。审核前即公开，不上传插件文件。\n\n{scope}",
+                    "确认公开投稿", MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel)
+                    != MessageBoxResult.OK) return;
+                int number = await service.SubmitAsync(user, plan.ThemeId, bundle, message => status.Text = message, lifetime.Token);
+                authorized.IsChecked = false;
+                status.Text = $"社区投稿 PR #{number}　请查看 GitHub 审核状态。";
+                mine.Content = $"查看 PR #{number} ↗";
+                resultNumber = number;
             }
-            catch (Exception ex) { status.Text = ex.Message + "　可用原投稿码查询进度。"; }
+            catch (OperationCanceledException) { status.Text = "请求中断，可在「我的投稿」核对状态。"; }
+            catch (Exception ex) { status.Text = ex.Message; }
             finally
             {
                 Body.IsEnabled = true;
+                Submit.Content = service.Auth.Saved ? "确认投稿" : "授权并投稿";
                 Update();
                 try { temp?.Delete(true); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                { status.Text += "　临时文件清理失败，请检查系统临时目录。"; }
+                { status.Text += "　请检查系统临时目录。"; }
             }
-        }
-        Submit.Click += async (_, _) =>
-        {
-            string scope = Official.IsChecked == true
-                ? "公开社区工程，并授权工坊复建所有案例，连同插件 README 通过公开 Fork 送交官方审核。"
-                : "仅公开社区工程，不申请官方代投。";
-            if (MessageBox.Show(this, $"向 {service.Destination} 提交《{title.Text.Trim()}》？\n{scope}",
-                "确认投稿范围", MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel)
-                == MessageBoxResult.OK) await Send(false);
         };
-        query.Click += async (_, _) => await Send(true);
     }
 }

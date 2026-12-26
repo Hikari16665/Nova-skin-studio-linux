@@ -54,6 +54,8 @@ internal sealed record PublicDesign(int Schema, string Version, Document Doc, In
             design.Images is not { Count: <= 128 } || d.Layers.Any(l => l == null || l.Opacity <= 0) ||
             !d.References().SetEquals(design.Images.Keys))
             throw new InvalidDataException("案例格式无效。");
+        if (d.Parent is { } parent && (!Gallery.Id(parent.Id) || !Gallery.Hash(parent.Revision) || parent.Id == d.Id))
+            throw new InvalidDataException("案例父本标识无效。");
         PluginVersion.Revision(design.Version);
         foreach (var (hash, path) in design.Images)
             if (!new GalleryFile(path, hash).Valid() || !path.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
@@ -83,7 +85,9 @@ internal sealed record PublicDesign(int Schema, string Version, Document Doc, In
             stream.ReadExactly(bytes);
             return bytes;
         }
-        return Parse(Read(name, 4 << 20), name).Restore(Read, forReview);
+        var bytes = Read(name, 4 << 20);
+        var doc = Parse(bytes, name).Restore(Read, forReview);
+        return forReview ? doc : doc with { Parent = new(doc.Id, Native.Digest(bytes)) };
     }
 
     internal Document Restore(Func<string, int, byte[]> read, bool forReview)

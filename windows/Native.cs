@@ -102,7 +102,7 @@ internal static unsafe partial class Native
         if (doc.Assets.Count > 128) throw new InvalidDataException("皮肤最多可包含 128 份原图。");
         if (!doc.References().SetEquals(doc.Assets.Keys))
             throw new InvalidDataException("皮肤中有缺失或未使用的原图。");
-        byte[] json = JsonSerializer.SerializeToUtf8Bytes(doc, Json);
+        byte[] json = JsonSerializer.SerializeToUtf8Bytes(doc.Parent == null ? doc : doc with { Parent = null }, Json);
         var pins = new GCHandle[doc.Assets.Count];
         var inputs = new Bytes[pins.Length];
         try
