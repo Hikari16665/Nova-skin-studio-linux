@@ -2,7 +2,10 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <ApplicationIcon>icons\studio.ico</ApplicationIcon>
-    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../NOVA_VERSION').Trim())</Version>
+    <NovaTarget>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../NOVA_VERSION').Trim())</NovaTarget>
+    <Version>$(NovaTarget)</Version>
+    <!-- Studio-only fixes keep the Nova compatibility target unchanged. -->
+    <Version Condition="'$(NovaTarget)' == '1.0.6.3-beta.14'">$(NovaTarget).1</Version>
     <FileVersion>$(Version.Split('-')[0])</FileVersion>
     <InformationalVersion>$(Version)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -44,7 +47,7 @@
              Link="share\licenses\Microsoft.WindowsDesktop.App\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="CheckNative" BeforeTargets="PrepareForBuild">
-    <Error Condition="!Exists('$(StudioStage)/bin/nova_studio.dll') or '$(StudioTarget)' != '$(Version)'"
-           Text="请重新构建并归集当前分支的核心库。工坊目标 $(Version)，当前归集目录 $(StudioStage) 的目标为 $(StudioTarget)。" />
+    <Error Condition="!Exists('$(StudioStage)/bin/nova_studio.dll') or '$(StudioTarget)' != '$(NovaTarget)'"
+           Text="请重新构建并归集当前分支的核心库。工坊目标 $(NovaTarget)，当前归集目录 $(StudioStage) 的目标为 $(StudioTarget)。" />
   </Target>
 </Project>

@@ -35,7 +35,8 @@ try {
     $work = Join-Path $PSScriptRoot 'obj/local'
     & "$PSScriptRoot/publish.ps1" -SingleFile -OutputRoot $work
     $file = Get-Item -LiteralPath (Join-Path $work 'SingleFile/NovaSkinStudio.exe')
-    if ($file.VersionInfo.ProductVersion -ne $version) { throw 'Wrong editor version.' }
+    $version = dotnet msbuild "$PSScriptRoot/NovaSkinStudio.csproj" -getProperty:Version -nologo
+    if ($LASTEXITCODE -or $file.VersionInfo.ProductVersion -ne $version) { throw 'Wrong editor version.' }
     [IO.File]::Move($file.FullName, $dest, $true)
     Write-Host "$branch  $version  $dest"
 } finally {
