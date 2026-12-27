@@ -5,7 +5,7 @@
 | 工坊 | 对应 Nova | 功能 |
 | --- | --- | --- |
 | [正式版 EXE](https://github.com/Violet-Ever86/Nova-skin-studio/releases/download/v1.0.6.2/NovaSkinStudio-1.0.6.2.exe) | 1.0.6.2 | 基础配色、字体和排版 |
-| [实验版 EXE](https://github.com/Violet-Ever86/Nova-skin-studio/releases/download/v1.0.6.3-beta.14/NovaSkinStudio-1.0.6.3-beta.14.exe) | 1.0.6.3-beta.14 | 静态图片、屏幕取色、社区作品库 |
+| [实验版 EXE · Beta.14.1](https://github.com/Violet-Ever86/Nova-skin-studio/releases/download/v1.0.6.3-beta.14.1/NovaSkinStudio-1.0.6.3-beta.14.1.exe) | 1.0.6.3-beta.14 | 静态图片、屏幕取色、GitHub 社区投稿 |
 
 [![社区作品统计](https://raw.githubusercontent.com/Violet-Ever86/Nova-skin-studio/gallery/summary.svg)](https://github.com/Violet-Ever86/Nova-skin-studio/tree/gallery)
 
@@ -24,8 +24,8 @@
 
 > 在工坊创造，在社区分享，在星语相遇。
 
-当前开发版在「作品库 → 社区作品」获取创作素材，已上架的案例可前往 [Nova 官方插件市场](https://github.com/nova-ime/nova-plugins)。解压后打开 `theme.json` 或单个案例的 `design.json`，修改后保存会生成独立副本并保留来源。使用素材前请核对署名和许可。
+在「作品库 → 社区作品」获取创作素材，已上架的案例可前往 [Nova 官方插件市场](https://github.com/nova-ime/nova-plugins)。解压后打开 `theme.json` 或单个案例的 `design.json`，修改后保存会生成独立副本并保留来源。使用素材前请核对署名和许可。
 
-「快速投稿」可生成社区 ZIP 和独立的官方候选插件。在线投稿尚未开放。
+[实验版 Beta.14.1](https://github.com/Violet-Ever86/Nova-skin-studio/releases/tag/v1.0.6.3-beta.14.1) 新增 GitHub 社区投稿。在线提交的工程在审核前就会公开。也可以离线保存投稿包。详见[投稿说明](https://github.com/Violet-Ever86/Nova-skin-studio/blob/v1.0.6.3-beta.14.1/docs/relay.md)。
 
 [创作与投稿规范](docs/creation.md) · [开发指南](docs/development.md) · [插件格式](docs/project.md)
