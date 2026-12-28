@@ -47,6 +47,8 @@ Beta 用 GitHub 账号提交公开的社区 PR。工坊不要求注册独立账�
 
 **运行环境**　[复建与交付工作流](https://github.com/Violet-Ever86/Nova-skin-studio/blob/main/.github/workflows/relay.yml) 使用固定提交的工具和校验过摘要的 Windows 构建。Windows 只复建授权包。Linux 在 `studio-delivery` 环境重新校验后交付。将该环境限制为受信的 `main`，只允许维护者管理放行清单和跨仓库授权。交付账号需能写入工坊 Fork、更新社区 PR 标签并向官方公开仓库发起 PR。客户端与投稿预检任务不得使用交付凭据。
 
+**续期**　维护者通过工坊 OAuth 应用单独授权 `public_repo`，将设备流程返回的刷新令牌保存为上述环境的机密 `STUDIO_RELAY_REFRESH`。每次交付先轮换并写回刷新令牌，再核对账号和权限。空闲时由 [Renew Studio delivery access](https://github.com/Violet-Ever86/Nova-skin-studio/actions/workflows/renew.yml) 在单数月首日轮换，也可以手动运行验证。交付与续期串行执行。若授权被撤销、刷新过期或轮换后写回失败，请在环境内更换为新的设备授权，再运行续期验证。不要把令牌放进工单、代码、运行参数或日志。
+
 ### 本地复核
 
 在 `beta` 工作树使用受信的 Windows 工坊构建、已同步的 Gallery 和与官方 `main` 一致的克隆。以下命令以「哥特 · 玫瑰窗」为例，只做本地复建、收录和索引校验，完成后清理临时目录。
