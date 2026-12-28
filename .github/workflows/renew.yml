@@ -1,0 +1,26 @@
+name: Renew Studio delivery access
+on:
+  workflow_dispatch:
+  schedule:
+    # Rotate even if the queue has been idle for months.
+    - cron: '11 4 1 1,3,5,7,9,11 *'
+permissions:
+  contents: read
+jobs:
+  renew:
+    if: github.repository == 'Violet-Ever86/Nova-skin-studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: studio-delivery
+    concurrency:
+      group: studio-fork-writer
+      queue: max
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Rotate the device grant and verify account and public-only access
+        env:
+          MODE: renew
+          STUDIO_RELAY_REFRESH: ${{ secrets.STUDIO_RELAY_REFRESH }}
+        run: python3 -IB .github/relay/authorize.py

@@ -84,16 +84,16 @@ jobs:
         env:
           WORK_ITEMS: ${{ inputs.items }}
           MODE: ${{ inputs.mode }}
-          GH_TOKEN: ${{ inputs.mode == 'check' && github.token || secrets.STUDIO_RELAY_TOKEN }}
+          GH_TOKEN: ${{ inputs.mode == 'check' && github.token || '' }}
+          STUDIO_RELAY_REFRESH: ${{ inputs.mode != 'check' && secrets.STUDIO_RELAY_REFRESH || '' }}
           GIT_AUTHOR_NAME: Violet-Ever86
           GIT_AUTHOR_EMAIL: 183932389+Violet-Ever86@users.noreply.github.com
           GIT_COMMITTER_NAME: Violet-Ever86
           GIT_COMMITTER_EMAIL: 183932389+Violet-Ever86@users.noreply.github.com
         run: |
           set -euo pipefail
-          test -n "$GH_TOKEN" || { echo 'Missing studio-delivery credential'; exit 1; }
-          if [[ "$MODE" != check ]]; then
-            test "$(gh api user --jq .id)" = 183932389
-            gh auth setup-git --hostname github.com
+          if [[ "$MODE" == check ]]; then
+            python -B .github/relay/dispatch.py deliver --mode check
+          else
+            python -IB .github/relay/authorize.py
           fi
-          python -B .github/relay/dispatch.py deliver --mode "$MODE"
