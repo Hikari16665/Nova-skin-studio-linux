@@ -9,7 +9,7 @@ permissions:
 
 concurrency:
   group: gallery-index
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   update:
