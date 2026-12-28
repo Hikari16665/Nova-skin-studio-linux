@@ -1,13 +1,14 @@
 """Rebuild a reviewed design locally, stage it on the shared fork, or submit a verified staged change."""
 import argparse
 import base64
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import tempfile
+from urllib.parse import quote
 
 import gallery
 from gallery import check, encode
@@ -16,6 +17,7 @@ from prepare_official import git, run, prepare, digest, read_json
 UPSTREAM = "nova-ime/nova-plugins"
 FORK = "Violet-Ever86/nova-plugins"
 STUDIO = "Violet-Ever86/Nova-skin-studio"
+BEIJING = timezone(timedelta(hours=8))
 
 
 def api(root, path, *args):
@@ -112,6 +114,19 @@ def verify_live(repo, revision, folder, metadata, number):
     index = json.loads(git(repo, "show", revision + ":catalog.json"))
     check(index["schema"] == 2 and any(t["id"] == folder.name and t["manifestSha256"] == digest(folder / "theme.json")
           for t in index["themes"]), "Wait for the Gallery index")
+    return head
+
+
+def verify_approval(path, number, theme, job, pr_head, revision, fork_head):
+    """The maintainer's release list is separate from the creator's consent to stage."""
+    check(path is not None, "A maintainer approval file is required")
+    data = read_json(path)
+    check(type(data.get("schema")) is int and data["schema"] == 1 and isinstance(data.get("approved"), list),
+          "Invalid approval list")
+    matches = [a for a in data["approved"] if a["pr"] == number and a["id"] == job["id"]]
+    check(len(matches) == 1 and type(matches[0]["pr"]) is int and matches[0] == dict(
+        pr=number, theme=theme, id=job["id"], version=job["version"], sha256=job["sha256"], prHead=pr_head,
+        upstream=revision, forkHead=fork_head), "Missing, ambiguous or stale maintainer approval")
 
 
 def verify_fork(repo):
@@ -119,12 +134,49 @@ def verify_fork(repo):
     check(fork["fork"] and fork["parent"]["full_name"] == UPSTREAM, "Unexpected fork parent")
 
 
-def ensure_idle(repo):
-    # Several designs can wait on the fork. Only one can be under upstream review.
+def marker(job):
+    return f"<!-- nova-studio:{job['id']}@{job['version']} -->"
+
+
+def duplicate_submission(repo, pull, job):
+    pid, version = job["id"], job["version"]
+    if marker(job) in (pull.get("body") or "") or pull["title"] == f"投稿主题 {pid} {version}":
+        return True
+    # PR titles and bodies are editable. Resolve an older queue entry for this ID by its
+    # original commit even if the branch was removed or its release marker was edited.
+    head = pull["head"]
+    if not re.fullmatch(rf"studio/[0-9]+/{re.escape(pid)}(?:/[0-9a-f]+)?", head["ref"]):
+        return False
+    sha = head["sha"]
+    check(re.fullmatch("[a-f0-9]{40}", sha), "Invalid prior submission commit")
+    record = api(repo, f"repos/{UPSTREAM}/contents/registry.json?ref={sha}")
+    check(record["encoding"] == "base64", "Cannot verify prior submission")
+    plugins = json.loads(base64.b64decode(record["content"]))["plugins"]
+    previous = [p for p in plugins if p["id"] == pid]
+    check(len(previous) == 1, "Cannot identify prior submission")
+    return previous[0]["version"] == version
+
+
+def ensure_idle(repo, job=None):
+    # Use all states: a closed review must not silently reappear when the upstream base changes.
     verify_fork(repo)
+    today = datetime.now(BEIJING).date()
     for page in range(1, 101):
-        pulls = api(repo, f"repos/{UPSTREAM}/pulls?state=open&base=main&per_page=100&page={page}")
-        check(not any((p["head"]["repo"] or {}).get("full_name") == FORK for p in pulls), "Another PR is pending")
+        pulls = api(repo, f"repos/{UPSTREAM}/pulls?state=all&base=main&per_page=100&page={page}")
+        for pull in pulls:
+            head = pull["head"]
+            if (head["repo"] or {}).get("full_name", "").casefold() != FORK.casefold():
+                continue
+            check(pull["state"] != "open", "Another PR is pending")
+            body = pull.get("body") or ""
+            studio = head["ref"].startswith("studio/") or "<!-- nova-studio:" in body
+            if not studio:
+                continue
+            if job:
+                check(not duplicate_submission(repo, pull, job),
+                      "Already submitted, check the existing official PR")
+            created = datetime.strptime(pull["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            check(created.astimezone(BEIJING).date() != today, "Daily studio submission limit reached")
         if len(pulls) < 100:
             return
     raise ValueError("Could not confirm the queue is idle")
@@ -148,21 +200,49 @@ def verify_staged(tree, revision, head):
           "Fork branch differs from reviewed build")
 
 
-def deliver(tree, revision, job, number, *, publish):
+def submission_text(tree, metadata, job, number, pr_head):
+    """Build public text from verified, one-line fields. Never paste raw Markdown from a plugin."""
+    def plain(value):
+        return " ".join(value.split()).translate(str.maketrans("@#`<>", "＠＃｀＜＞"))
+
+    pid = job["id"]
+    entry = next(p for p in read_json(tree / "registry.json")["plugins"] if p["id"] == pid)
+    check(entry["author"] == metadata["author"] and entry["license"] == metadata["license"]
+          and entry["version"] == job["version"], "Registry and reviewed credits differ")
+    name, version = plain(entry["name"]), plain(job["version"])
+    title = f"投稿主题「{name}」{version}"
+    case = next(k for k, v in metadata["examples"].items() if v == pid)
+    folder = f"{STUDIO}/{pr_head}/skins/{metadata['id']}/{quote(case.rsplit('/', 1)[0])}"
+    artwork = f"https://github.com/{STUDIO}/tree/{pr_head}/skins/{metadata['id']}"
+    preview = f"https://raw.githubusercontent.com/{folder}/preview.png"
+    lines = [
+        f"星语皮肤工坊受作者委托，提交「{gallery.label(name)}」{version}。", "",
+        f"- 作者　{gallery.label(plain(metadata['author']))}（GitHub 用户 ID `{metadata['submission']['githubUserId']}`）",
+        f"- 许可　{gallery.label(plain(metadata['license']))}",
+        f"- 插件 ID　`{pid}`",
+        f"- [社区作品与素材来源]({artwork}) · [代投授权与社区审核](https://github.com/{STUDIO}/pull/{number})",
+        "", f"![候选窗预览]({preview})", "", marker(job),
+    ]
+    return title, "\n".join(lines)
+
+
+def deliver(tree, revision, job, number, *, publish, check_only=False, approval=None, metadata=None, pr_head=None):
     pid = job["id"]
     # A changed registry needs a fresh review. Never overwrite an older queue entry.
     branch = f"studio/{number}/{pid}/{revision[:12]}"
     url = f"https://github.com/{FORK}.git"
-    if publish:
-        ensure_idle(tree)
-    else:
+    check(not check_only or publish, "A publication check cannot stage a new branch")
+    if not publish:
         verify_fork(tree)
     head = remote(tree, FORK, branch)
+    if publish:
+        check(head, "Stage and review this build on the fork first")
+        verify_approval(approval, number, metadata["id"], job, pr_head, revision, head)
+        ensure_idle(tree, job)
     if head:
         git(tree, "fetch", "-q", "--no-tags", url, "refs/heads/" + branch)
         verify_staged(tree, revision, head)
     else:
-        check(not publish, "Stage and review this build on the fork first")
         git(tree, "commit", "-q", "-m", f"Submit theme {pid} {job['version']}")
         head = git(tree, "rev-parse", "HEAD")
         check(remote(tree, UPSTREAM, "main") == revision, "Upstream moved, refresh and rebuild")
@@ -174,17 +254,24 @@ def deliver(tree, revision, job, number, *, publish):
     source = FORK.split("/")[0] + ":" + branch
     check(not api(tree, f"repos/{UPSTREAM}/pulls?state=all&base=main&head={source}"),
           "Already submitted, check the existing official PR")
+    title, body = submission_text(tree, metadata, job, number, pr_head)
     check(remote(tree, UPSTREAM, "main") == revision, "Upstream moved, refresh and rebuild")
+    if check_only:
+        print(f"Ready for review: {source}\n{title}\n\n{body}")
+        return
     result = api(tree, "repos/" + UPSTREAM + "/pulls", "-X", "POST",
                  "-f", "head=" + source, "-f", "base=main",
-                 "-f", f"title=投稿主题 {pid} {job['version']}",
-                 "-f", f"body=由星语皮肤工坊经作者授权代投。社区审核 https://github.com/{STUDIO}/pull/{number}")
+                 "-f", "title=" + title, "-f", "body=" + body)
     print(result["html_url"])
 
 
-def build(repo, theme, pid, upstream, builder, update_from=None, publish=None, *, stage=None):
-    check(stage is None or publish is None, "Choose either fork staging or official submission")
-    number = stage if stage is not None else publish
+def build(repo, theme, pid, upstream, builder, update_from=None, publish=None, *, stage=None,
+          check_publish=None, approval=None):
+    actions = [n for n in (stage, publish, check_publish) if n is not None]
+    check(len(actions) <= 1, "Choose only one relay action")
+    number = actions[0] if actions else None
+    releasing = publish is not None or check_publish is not None
+    check(not releasing or approval is not None, "Pass --approval with the maintainer release list")
     repo = repo.resolve()
     revision = git(upstream, "rev-parse", "HEAD")
     with tempfile.TemporaryDirectory() as tmp:
@@ -196,7 +283,7 @@ def build(repo, theme, pid, upstream, builder, update_from=None, publish=None, *
         job = next((j for j in receipt["plugins"] if j["id"] == pid), None)
         check(job and re.fullmatch(r"[a-z0-9_-]{1,64}", pid), "No consent for this plugin")
         if number is not None:
-            verify_live(repo, accepted, folder, metadata, number)
+            pr_head = verify_live(repo, accepted, folder, metadata, number)
             check(remote(upstream, UPSTREAM, "main") == revision, "Refresh the official clone first")
         design = next(k for k, v in metadata["examples"].items() if v == pid)
         request = root / "recipe.json"
@@ -215,7 +302,8 @@ def build(repo, theme, pid, upstream, builder, update_from=None, publish=None, *
         print(git(tree, "diff", "--cached", "--stat"))
         if number is not None:
             check(remote(repo, STUDIO, "gallery") == accepted, "Gallery moved during build, review again")
-            deliver(tree, revision, job, number, publish=publish is not None)
+            deliver(tree, revision, job, number, publish=releasing, check_only=check_publish is not None,
+                    approval=approval, metadata=metadata, pr_head=pr_head)
 
 
 def main():
@@ -226,11 +314,14 @@ def main():
     parser.add_argument("upstream", type=Path)
     parser.add_argument("builder", type=Path)
     parser.add_argument("--update-from", help="Current official package SHA-256 after verifying ownership")
+    parser.add_argument("--approval", type=Path, help="Trusted approval list maintained separately from the gallery")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--stage", type=int, metavar="COMMUNITY_PR", help="Queue on the shared fork only")
+    action.add_argument("--check-publish", type=int, metavar="COMMUNITY_PR", help="Run release checks without posting")
     action.add_argument("--publish", type=int, metavar="COMMUNITY_PR", help="Verify a queued build and open an upstream PR")
     args = parser.parse_args()
-    build(args.gallery, args.theme, args.pid, args.upstream, args.builder, args.update_from, args.publish, stage=args.stage)
+    build(args.gallery, args.theme, args.pid, args.upstream, args.builder, args.update_from, args.publish, stage=args.stage,
+          check_publish=args.check_publish, approval=args.approval)
 
 
 if __name__ == "__main__":
