@@ -82,6 +82,9 @@ jobs:
       github.event_name == 'pull_request_target' &&
       (needs.review.outputs.verdict == 'success' || needs.review.outputs.verdict == 'failure')
     needs: review
+    concurrency:
+      group: gallery-index
+      queue: max
     permissions:
       contents: write
       pull-requests: write
@@ -95,6 +98,7 @@ jobs:
           EXPECTED_HEAD: ${{ needs.review.outputs.head }}
           EXPECTED_BASE: ${{ needs.review.outputs.base }}
           ELIGIBLE: ${{ needs.review.outputs.eligible }}
+          EVENT_SENDER: ${{ github.event.sender.id }}
           CHECK_PASSED: ${{ needs.review.result == 'success' && needs.review.outputs.verdict == 'success' }}
           TRUSTED_IDS: ${{ vars.STUDIO_TRUSTED_IDS }}
         shell: bash
@@ -102,6 +106,15 @@ jobs:
           set -euo pipefail
           [[ "$PR" =~ ^[1-9][0-9]*$ ]]
           info=$(gh api "repos/$GH_REPO/pulls/$PR")
+          # Retry the dispatch after an interrupted merge without merging or relabelling again.
+          if [[ "$GITHUB_RUN_ATTEMPT" -gt 1 ]] && jq -e --arg repo "$GH_REPO" --arg head "$EXPECTED_HEAD" '
+            .merged == true and .merged_by.login == "github-actions[bot]" and
+            .base.repo.full_name == $repo and .base.ref == "gallery" and .head.sha == $head and
+            all(.labels[]; (.name | test("^studio:(staged|review|listed|returned)$") | not))
+          ' <<<"$info" >/dev/null; then
+            gh workflow run stage.yml --ref main -f "pr=$PR"
+            exit 0
+          fi
           if ! jq -e --arg repo "$GH_REPO" --arg head "$EXPECTED_HEAD" '
             .state == "open" and .base.repo.full_name == $repo and .base.ref == "gallery" and .head.sha == $head
           ' <<<"$info" >/dev/null; then
@@ -114,8 +127,8 @@ jobs:
             echo "Gallery changed since preflight. Review the new base before merging."
           elif [[ "$CHECK_PASSED" != true ]]; then
             status=studio:changes
-          elif [[ "$ELIGIBLE" == true && "$author" =~ ^[1-9][0-9]*$ && "$TRUSTED_IDS" =~ (^|[[:space:],])$author([[:space:],]|$) ]] && \
-            jq -e '.draft == false and .mergeable == true and .mergeable_state == "clean"' <<<"$info" >/dev/null; then
+          elif [[ "$ELIGIBLE" == true && "$EVENT_SENDER" == "$author" && "$author" =~ ^[1-9][0-9]*$ && "$TRUSTED_IDS" =~ (^|[[:space:],])$author([[:space:],]|$) ]] && \
+            jq -e '.head.repo.owner.id == .user.id and .draft == false and .mergeable == true and .mergeable_state == "clean"' <<<"$info" >/dev/null; then
             gh api --method PUT "repos/$GH_REPO/pulls/$PR/merge" -f "sha=$EXPECTED_HEAD" -f merge_method=merge \
               | jq -e '.merged == true' >/dev/null
             # GITHUB_TOKEN merges do not trigger ordinary push workflows.

@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 15
     concurrency:
       group: gallery-index
-      cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
       pull-requests: write

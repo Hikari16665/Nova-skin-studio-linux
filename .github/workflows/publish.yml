@@ -18,7 +18,7 @@ permissions:
   pull-requests: read
 concurrency:
   group: studio-publication
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   plan:
