@@ -33,6 +33,7 @@ internal sealed class SubmissionDialog : PackageDialog
 {
     internal readonly CheckBox Community = new() { Content = "投稿至社区", IsChecked = true };
     internal readonly CheckBox Official = new() { Content = "投稿至官方插件市场" };
+    internal readonly Dictionary<string, (CheckBox Include, TextBox Version)> OfficialCases = [];
     internal readonly Button Submit = ActionButton("确认投稿", true);
     internal readonly CheckBox authorized = new() { Content = "确认有权公开案例和素材，并同意所选投稿范围" };
     private readonly CheckBox remix = new() { Content = "许可允许他人在保留署名的前提下改编" };
@@ -75,7 +76,11 @@ internal sealed class SubmissionDialog : PackageDialog
             edit.Click += (_, _) =>
             {
                 var dialog = new ReadmeDialog(doc with { Title = title.Text, Source = source.Text, Readme = readme }) { Owner = this };
-                if (dialog.ShowDialog() == true) readme = dialog.Result;
+                if (dialog.ShowDialog() == true)
+                {
+                    readme = dialog.Result;
+                    authorized.IsChecked = false;
+                }
             };
             Body.Children.Add(edit);
         }
@@ -86,9 +91,11 @@ internal sealed class SubmissionDialog : PackageDialog
         row.Children.Add(Community);
         row.Children.Add(Official);
         Body.Children.Add(row);
-        var versions = new Dictionary<string, TextBox>();
         var versionsPanel = new StackPanel();
-        var versionGroup = new Expander { Header = "各案例的官方发布版本", Content = versionsPanel };
+        var selectAll = ActionButton("清空选择");
+        selectAll.HorizontalAlignment = HorizontalAlignment.Right;
+        versionsPanel.Children.Add(selectAll);
+        var versionGroup = new Expander { Header = "选择官方代投案例及版本", Content = versionsPanel, IsExpanded = true };
         Body.Children.Add(versionGroup);
         if (plan.Plugins.Count > 1)
             foreach (var item in plan.Versions)
@@ -97,11 +104,19 @@ internal sealed class SubmissionDialog : PackageDialog
                 var field = Input(item.Version);
                 field.Width = 115;
                 DockPanel.SetDock(field, Dock.Right);
-                versions[item.Id] = field;
+                System.Windows.Automation.AutomationProperties.SetName(field, item.Title + " 发布版本");
+                var include = new CheckBox { Content = item.Title, ToolTip = item.Id, IsChecked = true,
+                    VerticalAlignment = VerticalAlignment.Center };
+                OfficialCases.Add(item.Id, (include, field));
                 line.Children.Add(field);
-                line.Children.Add(new TextBlock { Text = item.Title, ToolTip = item.Id, VerticalAlignment = VerticalAlignment.Center });
+                line.Children.Add(include);
                 versionsPanel.Children.Add(line);
             }
+        selectAll.Click += (_, _) =>
+        {
+            bool select = OfficialCases.Values.Any(item => item.Include.IsChecked != true);
+            foreach (var item in OfficialCases.Values) item.Include.IsChecked = select;
+        };
         var destinations = Note("");
         remix.Margin = new Thickness(0, 0, 0, 6);
         Body.Children.Add(remix);
@@ -151,26 +166,48 @@ internal sealed class SubmissionDialog : PackageDialog
         void Update()
         {
             bool direct = Official.IsChecked == true;
-            versionGroup.Visibility = direct && versions.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            int selected = OfficialCases.Count == 0 ? plan.Plugins.Count :
+                OfficialCases.Values.Count(item => item.Include.IsChecked == true);
+            versionGroup.Visibility = direct && OfficialCases.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            selectAll.Content = selected == OfficialCases.Count ? "清空选择" : "全部选择";
             Community.IsEnabled = !direct;
             if (direct) Community.IsChecked = true;
-            destinations.Text = direct ? $"授权工坊代投 {plan.Plugins.Count} 个案例。审核后从工程复建，插件及 README 将在官方仓库的公开 Fork 中送审。保存投稿包会另存本地 .official 目录。"
+            destinations.Text = direct ? selected == 0 ? "请选择至少一个代投案例，或取消官方投稿。"
+                : $"社区收录整套主题（{plan.Plugins.Count} 个案例），官方仅代投选中的 {selected} 个案例。审核后从工程复建，插件及 README 将在官方仓库的公开 Fork 中送审。保存投稿包会另存本地 .official 目录。"
                 : Official.IsEnabled ? "社区收录整套主题。勾选官方投稿将同时选择社区。" : "当前主题仅有素材，可单独投稿至社区。";
             forget.Visibility = service?.Auth.Saved == true ? Visibility.Visible : Visibility.Collapsed;
-            Submit.IsEnabled = service != null && Community.IsChecked == true && authorized.IsChecked == true;
-            save.IsEnabled = Community.IsChecked == true;
+            bool valid = Community.IsChecked == true && (!direct || selected > 0);
+            authorized.IsEnabled = save.IsEnabled = valid;
+            Submit.IsEnabled = service != null && valid && authorized.IsChecked == true;
         }
-        Official.Checked += (_, _) => authorized.IsChecked = false;
-        Official.Unchecked += (_, _) => authorized.IsChecked = false;
-        foreach (var box in new[] { Official, Community, authorized })
+        void ScopeChanged(object sender, RoutedEventArgs e)
         {
-            box.Checked += (_, _) => Update();
-            box.Unchecked += (_, _) => Update();
+            authorized.IsChecked = false;
+            Update();
         }
+        foreach (var box in new[] { Official, Community, remix }.Concat(OfficialCases.Values.Select(item => item.Include)))
+        {
+            box.Checked += ScopeChanged;
+            box.Unchecked += ScopeChanged;
+        }
+        foreach (var item in OfficialCases.Values)
+        {
+            item.Include.Checked += (_, _) => item.Version.IsEnabled = true;
+            item.Include.Unchecked += (_, _) => item.Version.IsEnabled = false;
+        }
+        foreach (var field in new[] { title, author, description, version, source, license }.Concat(OfficialCases.Values.Select(item => item.Version)))
+            field.TextChanged += (_, _) => authorized.IsChecked = false;
+        authorized.Checked += (_, _) => Update();
+        authorized.Unchecked += (_, _) => Update();
         Update();
-        SubmissionInfo Info() => new(title.Text.Trim(), author.Text.Trim(), description.Text.Trim(), version.Text.Trim(),
-            source.Text.Trim(), license.Text.Trim(), authorized.IsChecked == true, Official.IsChecked == true, remix.IsChecked == true, readme,
-            Official.IsChecked == true ? versions.ToDictionary(p => p.Key, p => p.Value.Text.Trim()) : null);
+        SubmissionInfo Info()
+        {
+            var selected = Official.IsChecked == true && OfficialCases.Count > 0 ?
+                OfficialCases.Where(p => p.Value.Include.IsChecked == true).ToDictionary(p => p.Key, p => p.Value.Version.Text.Trim()) : null;
+            return new(title.Text.Trim(), author.Text.Trim(), description.Text.Trim(), version.Text.Trim(),
+                source.Text.Trim(), license.Text.Trim(), authorized.IsChecked == true, Official.IsChecked == true,
+                remix.IsChecked == true, readme, selected, selected?.Keys.ToArray());
+        }
         var lifetime = new CancellationTokenSource();
         Closed += (_, _) => lifetime.Cancel();
         save.Click += async (_, _) =>
@@ -222,7 +259,9 @@ internal sealed class SubmissionDialog : PackageDialog
                 var login = new GitHubLoginDialog(service.Auth) { Owner = this };
                 if (login.ShowDialog() != true || login.Account is not { } user) return;
                 string scope = info.Official
-                    ? "同时公开代投授权、插件 README 和复建摘要。社区审核通过后由工坊代投官方市场。"
+                    ? $"社区收录全部 {plan.Plugins.Count} 个案例，另授权代投以下 {bundle.Official.Count} 个案例，公开插件 README 和复建摘要。\n" +
+                        string.Join("、", bundle.Official.Select(job =>
+                            $"《{(plan.Plugins.Count == 1 ? info.Title : plan.Versions.Single(v => v.Id == job.Id).Title)}》{job.Version}"))
                     : "仅投稿社区，不申请官方代投。";
                 string target = SubmissionService.Studio.StartsWith(user.Login + "/", StringComparison.OrdinalIgnoreCase)
                     ? "工坊仓库的新分支" : "你账号下的公开工坊 Fork（缺少时自动创建）";

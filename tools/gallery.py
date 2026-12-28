@@ -90,9 +90,14 @@ def check_submission(data, entries):
     check(type(jobs) is list and receipt["official"] is bool(jobs), "Invalid official consent")
     if jobs:
         versions = {e["id"]: e["version"] for e in entries}
-        check(len(jobs) == len(entries) and {j["id"] for j in jobs} == versions.keys(), "Incomplete scope")
+        check(all(isinstance(j, dict) and isinstance(j.get("id"), str) for j in jobs), "Invalid recipe")
+        selected = {j["id"] for j in jobs}
+        check(len(selected) == len(jobs) and selected <= versions.keys(), "Duplicate or unknown plugin")
         for job in jobs:
-            check(set(job) == {"id", "version", "sha256", "minimum", "readme"} and
+            check(set(job) - {"description", "preserveResolution"} == {"id", "version", "sha256", "minimum", "readme"} and
+                  type(job.get("preserveResolution", False)) is bool and
+                  ("description" not in job or isinstance(job["description"], str) and job["description"].strip()
+                   and len(job["description"].splitlines()) == 1 and not any(ord(c) < 32 for c in job["description"])) and
                   job["version"] == versions[job["id"]] and re.fullmatch("[0-9a-f]{64}", job["sha256"]) and
                   (job["minimum"] is None or re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,3}", job["minimum"])) and
                   (job["readme"] is None or len(job["readme"].encode()) <= 256 * 1024), "Invalid recipe")

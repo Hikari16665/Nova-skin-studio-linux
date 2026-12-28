@@ -7,15 +7,18 @@ namespace NovaStudio;
 // Opening the same document in the editor still goes through the usual remix workflow.
 internal static class ReviewBuild
 {
-    internal sealed record Recipe(string Id, string Version, string Sha256, string? Readme, string? Minimum);
+    internal sealed record Recipe(string Id, string Version, string Sha256, string? Readme, string? Minimum,
+        string? Description = null, bool PreserveResolution = false);
 
-    internal static string Export(Document doc, string version, string description, string? readme, string? minimum, string output)
+    internal static string Export(Document doc, string version, string description, string? readme, string? minimum,
+        string output, bool preserveResolution = false)
     {
         if (minimum != null && (!Version.TryParse(minimum, out var v) || v.ToString() != minimum))
             throw new InvalidDataException("原插件最低版本无效。");
         var origin = new PluginOrigin(doc.Id, "", version, minimum == null ? [] : [$"min_nova: \"{minimum}\""]);
         var candidate = doc with { Origin = origin, Readme = readme };
-        Native.Export(candidate, output, doc.Frame != null, true, true, new(version, description));
+        // The normal export resamples decorations. A reviewed original may use the full-resolution save path.
+        ThemePackage.Write(candidate, output, doc.Frame != null, true, preserveResolution, new(version, description));
         var check = ThemePackage.Open(output, true);
         if (check.Origin?.Id != doc.Id || check.Author != doc.Author || check.License != doc.License)
             throw new InvalidDataException("成品标识、作者或许可与案例不一致。");
@@ -37,7 +40,8 @@ internal static class ReviewBuild
         string temporary = output + "." + Guid.NewGuid().ToString("N") + ".novaplugin";
         try
         {
-            if (Export(doc, job.Version, credits.Description, job.Readme, job.Minimum, temporary) != job.Sha256)
+            if (Export(doc, job.Version, job.Description ?? credits.Description, job.Readme, job.Minimum, temporary,
+                job.PreserveResolution) != job.Sha256)
                 throw new InvalidDataException("复建内容与授权摘要不一致，请重新预检。");
             File.Move(temporary, output);
         }

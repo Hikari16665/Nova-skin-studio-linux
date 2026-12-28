@@ -12,7 +12,8 @@ internal sealed record ThemeCredits(string Title, string Author, string Version,
     string License, bool AllowRemix);
 
 internal sealed record SubmissionInfo(string Title, string Author, string Description, string Version, string Source,
-    string License, bool Authorized, bool Official, bool AllowRemix, string? Readme = null, IReadOnlyDictionary<string, string>? Versions = null)
+    string License, bool Authorized, bool Official, bool AllowRemix, string? Readme = null,
+    IReadOnlyDictionary<string, string>? Versions = null, IReadOnlyList<string>? OfficialIds = null)
 {
     internal void Validate()
     {
@@ -263,10 +264,29 @@ internal sealed class SubmissionPlan
         info?.Versions?.GetValueOrDefault(design.Doc.Id) ??
         (info != null && Plugins.Count == 1 ? info.Version : design.Version);
 
+    private HashSet<string> OfficialScope(SubmissionInfo? info)
+    {
+        if (info?.Official != true)
+        {
+            if (info?.OfficialIds != null) throw new InvalidDataException("未申请官方代投，不能指定代投案例。");
+            return [];
+        }
+        if (Plugins.Count == 0) throw new InvalidDataException("纯素材主题只能投稿至社区。");
+        // Older callers and single-case projects request all cases. An explicit empty list never does.
+        var requested = info.OfficialIds ?? ids.Values.ToArray();
+        var selected = requested.ToHashSet(StringComparer.Ordinal);
+        if (selected.Count == 0 || selected.Count != requested.Count || !selected.IsSubsetOf(ids.Values) ||
+            info.Versions?.Keys.Any(id => !selected.Contains(id)) == true)
+            throw new InvalidDataException("请核对代投案例和版本，至少选择一个本主题的案例，且不能重复。");
+        return selected;
+    }
+
     internal void CheckVersions(SubmissionInfo info, string registry)
     {
+        var selected = OfficialScope(info);
         foreach (var design in designs.Values)
         {
+            if (!selected.Contains(design.Doc.Id)) continue;
             string version = VersionFor(info, design);
             PluginVersion.Revision(version);
             var current = MarketSubmission.Published(registry, design.Doc.Id);
@@ -281,7 +301,7 @@ internal sealed class SubmissionPlan
         foreach (var (path, expected) in drafts)
             if ((File.Exists(path) ? PublicFile.Digest(path) : null) != expected)
                 throw new InvalidDataException("编辑记录已变化，请重新预检。");
-        if (info?.Official == true && Plugins.Count == 0) throw new InvalidDataException("纯素材主题只能投稿至社区。");
+        var selected = OfficialScope(info);
         string temp = output + "." + Guid.NewGuid().ToString("N") + ".tmp";
         var jobs = new List<OfficialPlugin>();
         var recipes = new List<(string Name, string? Readme, string? Minimum)>();
@@ -330,7 +350,7 @@ internal sealed class SubmissionPlan
                     }
                     Write(name, JsonSerializer.SerializeToUtf8Bytes(design with { Doc = doc, Version = version }, PublicDesign.Json));
                     var data = plugin.Bytes();
-                    if (info?.Official != true) continue;
+                    if (info?.Official != true || !selected.Contains(doc.Id)) continue;
                     var original = Path.Combine(stage, Guid.NewGuid().ToString("N") + ".novaplugin");
                     File.WriteAllBytes(original, data);
                     var compiled = Native.Open(original);

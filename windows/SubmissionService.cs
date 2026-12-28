@@ -92,9 +92,22 @@ internal sealed class SubmissionService(GitHubAuth auth)
             files.Any(e => e.Length > 64 << 20 || !new GalleryFile(e.FullName, bundle.Sha256).Valid()))
             throw new InvalidDataException("请检查公开文件名、数量和体积。");
         var manifest = JsonNode.Parse(Read(files.Single(e => e.FullName == "theme.json")))!.AsObject();
-        var examples = manifest["examples"]!.AsObject().Select(pair => pair.Value!.GetValue<string>()).ToHashSet();
-        if (!examples.All(Gallery.Id) || (bundle.Official.Count > 0 && !examples.SetEquals(bundle.Official.Select(x => x.Id))))
+        var manifestEntries = manifest["examples"]!.AsObject();
+        var examples = manifestEntries.Select(pair => pair.Value!.GetValue<string>()).ToHashSet();
+        var selected = bundle.Official.Select(job => job.Id).ToHashSet();
+        if (examples.Count != manifestEntries.Count || !examples.All(Gallery.Id) ||
+            selected.Count != bundle.Official.Count || !selected.IsSubsetOf(examples))
             throw new InvalidDataException("投稿案例与授权范围不一致。");
+        foreach (var job in bundle.Official)
+        {
+            var name = manifestEntries.Single(pair => pair.Value!.GetValue<string>() == job.Id).Key;
+            if (!name.EndsWith("/design.json", StringComparison.Ordinal) ||
+                zip.GetEntry(name) is not { Length: <= 4 << 20 } entry || !Gallery.Hash(job.Hash))
+                throw new InvalidDataException("缺少代投案例或复建摘要无效。");
+            var design = PublicDesign.Parse(Read(entry), name);
+            if (design.Doc.Id != job.Id || design.Version != job.Version)
+                throw new InvalidDataException("代投案例或版本与公开工程不一致。");
+        }
         var receipt = JsonNode.Parse(bundle.Receipt())!;
         receipt["githubUserId"] = user.Id;
         manifest["submission"] = receipt;

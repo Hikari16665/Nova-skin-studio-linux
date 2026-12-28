@@ -88,6 +88,21 @@ internal static partial class Program
         Check(online.Submit.IsEnabled, "online without invitation");
         online.Official.IsChecked = true;
         Check(!online.Submit.IsEnabled && !online.Community.IsEnabled, "scope change resets consent");
+        var cases = online.OfficialCases.Values.ToArray();
+        Check(cases.Length == 2 && cases.All(c => c.Include.IsChecked == true), "all cases available for relay");
+        online.authorized.IsChecked = true;
+        cases[0].Include.IsChecked = false;
+        Check(!online.Submit.IsEnabled && online.authorized.IsChecked == false && !cases[0].Version.IsEnabled,
+            "case removal invalidates consent and disables its version");
+        online.authorized.IsChecked = true;
+        Check(online.Submit.IsEnabled && online.Community.IsChecked == true, "selected case plus whole theme");
+        cases[1].Version.Text = "3.0.0";
+        Check(online.authorized.IsChecked == false, "version changes invalidate consent");
+        cases[1].Include.IsChecked = false;
+        Check(!online.authorized.IsEnabled && !online.Submit.IsEnabled, "empty official selection blocked");
+        cases[0].Include.IsChecked = true;
+        Check(online.authorized.IsEnabled && cases[0].Version.IsEnabled && !online.Submit.IsEnabled,
+            "new scope needs fresh consent");
         var prompt = new GitHubLoginDialog(login);
         var content = (System.Windows.FrameworkElement)prompt.Content;
         content.Measure(new System.Windows.Size(prompt.Width, double.PositiveInfinity));
@@ -103,9 +118,23 @@ internal static partial class Program
         Reject(() => plan.Build(archive, info with { Author = "" }));
         Reject(() => plan.Build(archive, info with { Authorized = false }));
         var first = plan.Versions.First();
+        var last = plan.Versions.Last();
         var registry = System.Text.Json.JsonSerializer.Serialize(new { plugins = new[] { new { id = first.Id, version = first.Version } } });
         Reject(() => plan.CheckVersions(info, registry));
+        Reject(() => plan.Build(archive, info with { OfficialIds = [] }));
+        Reject(() => plan.Build(archive, info with { OfficialIds = [first.Id, first.Id] }));
+        Reject(() => plan.Build(archive, info with { OfficialIds = ["not-in-this-theme"] }));
+        Reject(() => plan.Build(archive, info with { Official = false, OfficialIds = [first.Id] }));
+        var partialInfo = info with { OfficialIds = [last.Id] };
+        plan.CheckVersions(partialInfo, registry);
+        var limited = plan.Build(Path.Combine(dir, "partial.zip"), partialInfo);
+        Check(limited.Official.Single().Id == last.Id &&
+            Directory.GetFiles(Path.ChangeExtension(limited.Archive, ".official"), "*.novaplugin").Length == 1,
+            "only selected case is staged");
+        using (var zip = ZipFile.OpenRead(limited.Archive))
+            Check(zip.Entries.Count(e => e.Name == "design.json") == 2, "partial relay retains all community designs");
         info = info with { Versions = new Dictionary<string, string> { [first.Id] = PluginVersion.Next(first.Version) } };
+        Reject(() => plan.Build(archive, info with { OfficialIds = [last.Id] }));
         plan.CheckVersions(info, registry);
         var pack = plan.Build(archive, info);
         Check(pack.Official.First().Version == info.Versions[first.Id] && pack.Official.Last().Version == plan.Versions.Last().Version,
@@ -132,6 +161,7 @@ internal static partial class Program
         ZipFile.ExtractToDirectory(archive, extracted);
         var example = Path.Combine(extracted, "examples", "花朵", "design.json");
         TestGitHub(pack, community, dir);
+        TestGitHub(limited, community, dir);
         Check(!System.Text.Encoding.UTF8.GetString(pack.Receipt()).Contains(".novaplugin") &&
             !System.Text.Encoding.UTF8.GetString(pack.Receipt()).Contains(dir), "private receipt excludes local paths");
         foreach (var job in pack.Official)
@@ -150,6 +180,14 @@ internal static partial class Program
             Write(build);
             ReviewBuild.Run(file, recipe, product);
             Check(PublicFile.Digest(product) == job.Hash, "reproducible reviewed build " + name);
+            var fullPackage = Path.Combine(dir, job.Id + "-full.novaplugin");
+            var restoredPackage = Path.Combine(dir, job.Id + "-restored.novaplugin");
+            var originalHash = ReviewBuild.Export(PublicDesign.Open(file, true), job.Version, name, job.Readme,
+                job.Minimum, fullPackage, preserveResolution: true);
+            Write(build with { Description = name, PreserveResolution = true, Sha256 = originalHash });
+            ReviewBuild.Run(file, recipe, restoredPackage);
+            Check(PublicFile.Digest(restoredPackage) == originalHash && ThemePackage.Open(restoredPackage).Origin!.Description == name,
+                "review with original resolution and case description " + name);
         }
         var publicDoc = PublicDesign.Open(example);
         Check(publicDoc.Layers.Length == 1 && publicDoc.Style.Rows == edited.Style.Rows &&

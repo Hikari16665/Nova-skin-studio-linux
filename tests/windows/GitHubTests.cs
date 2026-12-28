@@ -141,6 +141,11 @@ internal static partial class Program
             Check(fake.Poll == 4, "expired grant reauthorized");
             var service = new SubmissionService(auth);
             Task<int> Send(SubmissionBundle item) => service.SubmitAsync(user, "test-theme", item, _ => { }, default);
+            var job = pack.Official.First();
+            Reject(() => Send(pack with { Official = [job, job] }).GetAwaiter().GetResult());
+            Reject(() => Send(pack with { Official = [job with { Id = "unknown" }] }).GetAwaiter().GetResult());
+            Reject(() => Send(pack with { Official = [job with { Version = "wrong" }] }).GetAwaiter().GetResult());
+            Check(!fake.Fork && fake.Uploads == 0, "reject invalid official scope before creating a fork");
             fake.WrongOwner = true;
             Reject(() => Send(pack).GetAwaiter().GetResult());
             Check(fake.Uploads == 0, "no upload to untrusted fork");
@@ -151,6 +156,10 @@ internal static partial class Program
             var consent = meta.RootElement.GetProperty("submission");
             Check(consent.GetProperty("githubUserId").GetInt64() == user.Id && consent.GetProperty("official").GetBoolean(),
                 "official authorization and account");
+            Check(consent.GetProperty("plugins").EnumerateArray().Select(p => p.GetProperty("id").GetString())
+                .SequenceEqual(pack.Official.Select(p => p.Id)) &&
+                meta.RootElement.GetProperty("examples").EnumerateObject().Count() ==
+                fake.Files.Keys.Count(name => name.EndsWith("/design.json")), "exact relay scope in community manifest");
             if (export != null)
                 foreach (var (name, contents) in fake.Files)
                 {
