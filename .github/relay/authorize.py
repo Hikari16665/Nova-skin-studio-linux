@@ -44,7 +44,7 @@ def run():
         raise ValueError("Invalid context")
     refresh = os.environ.pop("STUDIO_RELAY_REFRESH", "")
     if not refresh:
-        raise ValueError("Missing grant")
+        sys.exit("Missing STUDIO_RELAY_REFRESH in the protected delivery job.")
     token = credentials(refresh)
     with urlopen(Request("https://api.github.com/user", headers={"Authorization": "Bearer " + token}),
                  timeout=30) as response:

@@ -53,4 +53,37 @@ jobs:
     uses: ./.github/workflows/relay.yml
     with:
       items: ${{ needs.plan.outputs.items }}
-      mode: ${{ needs.plan.outputs.mode }}
+
+  deliver:
+    needs: [plan, submit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: studio-delivery
+    concurrency:
+      group: studio-fork-writer
+      queue: max
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/relay/prepare
+      - name: Check the release without delivery credentials
+        if: needs.plan.outputs.mode == 'check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORK_ITEMS: ${{ needs.plan.outputs.items }}
+        run: python -B .github/relay/dispatch.py deliver --mode check
+      - name: Reverify the author, package, approval, fork and upstream
+        if: needs.plan.outputs.mode == 'publish'
+        env:
+          WORK_ITEMS: ${{ needs.plan.outputs.items }}
+          MODE: publish
+          STUDIO_RELAY_REFRESH: ${{ secrets.STUDIO_RELAY_REFRESH }}
+          GIT_AUTHOR_NAME: Violet-Ever86
+          GIT_AUTHOR_EMAIL: 183932389+Violet-Ever86@users.noreply.github.com
+          GIT_COMMITTER_NAME: Violet-Ever86
+          GIT_COMMITTER_EMAIL: 183932389+Violet-Ever86@users.noreply.github.com
+        run: python -IB .github/relay/authorize.py
