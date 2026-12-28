@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "revision": "decc7d1aa1277e8e89a4d7ef3463ee032225133c",
+  "revision": "2078545de3fea0c029819b462d7c3723c560022a",
   "themes": [
     {
       "id": "almanac",
@@ -350,7 +350,7 @@
         "path": "examples/baroque/preview.png",
         "sha256": "77781e3f919126206d24584cf9c6231065fbeff45f7fe98715ce24c86fd9b699"
       },
-      "manifestSha256": "a09de2436aa0e88e333df62d04262a36375c55b0756b439eeccb221e49f6c6f3"
+      "manifestSha256": "0922cb542c8088822cacad537605fea1fbeedb13fee22198e5eb358483b329af"
     },
     {
       "id": "seasons",
