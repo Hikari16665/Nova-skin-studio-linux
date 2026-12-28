@@ -114,6 +114,13 @@ class RelayTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "approval"):
                 relay.build(self.root, "sample", "demo", self.root, self.root, **{mode: 10})
 
+    def test_submission_links_the_workflow_release_record(self):
+        for sha in ("e" * 40, "", "broken](https://example.org)"):
+            with patch.dict(relay.os.environ, {"GITHUB_SHA": sha}):
+                _, body = relay.submission_text(self.root, self.public, self.job, 10, "d" * 40)
+                self.assertEqual("approved.json" in body, len(sha) == 40)
+                self.assertNotIn("example.org", body)
+
     def test_closed_pr_on_previous_base_blocks_replay(self):
         fork = dict(fork=True, parent=dict(full_name=relay.UPSTREAM))
         prior = dict(state="closed", created_at="2020-01-01T00:00:00Z",

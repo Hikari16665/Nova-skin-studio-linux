@@ -25,29 +25,51 @@ Beta 用 GitHub 账号提交公开的社区 PR。工坊不要求注册独立账�
 
 ## 维护者审核
 
+在 [Actions](https://github.com/Violet-Ever86/Nova-skin-studio/actions) 中查看流程和日志。手动运行时选 `main` 分支。社区 PR 的 `studio:*` 标签显示当前处理结果。
+
+1. [Review Gallery submission](https://github.com/Violet-Ever86/Nova-skin-studio/actions/workflows/review.yml) 检查目标为 `gallery` 的投稿。只读任务核对账号、变更范围、版本、素材、图像和引用，不执行投稿中的代码。手动输入 PR 编号只能复查，不会合并或改标签。
+2. 预检失败标记 `studio:changes`，在日志中查看原因。待人工复核标记 `studio:manual`。仓库变量 `STUDIO_TRUSTED_IDS` 接受逗号或空格分隔的 GitHub 数字用户 ID，留空时关闭自动合并。仅当作者可信、PR 不是草稿、预检通过且无人工复核项、提交未变且 GitHub 确认可合并时，工作流才会自动合并。
+3. 未列入可信名单的作者、历史未绑定主题、二创和来源或许可变更需要人工核对。合并前逐项检查以下内容。
+
 - 仅合并目标为 `gallery`、差异限定在一个 `skins/<主题 ID>/` 的社区 PR。核对 GitHub 实际 PR 发起人数字 ID 与 `theme.json` 中的 `submission.githubUserId`，更新时再和原主题比对。前端检查可被绕过，禁止根据署名或提交者自填字段自动批准。
-- 核对素材、来源、作者及授权。二创的 `doc.parent` 记录直接父本 ID 和原始设计的 SHA-256。确认父本许可允许改编。父本不授予覆盖权限。历史未绑定主题由维护者单独复核。保留原工程及其本地标识可延续主题 ID。
+- 核对素材、来源、作者及授权。二创的 `doc.parent` 记录直接父本 ID 和原始设计的 SHA-256。确认父本许可允许改编。父本不授予覆盖权限。
 - 在线上传限 500 个公开文件、128 MiB 压缩包、256 MiB 解压内容及 512 KiB 投稿清单。GitHub 请求限额或同名仓库冲突可能导致中断。修复后可重试，工坊不会强制覆盖分支。
-- 合并后等待 [图库维护流程](development.md#维护社区目录) 完成，再同步本地 Gallery。审核结论、修改意见和排队状态使用 GitHub PR 记录。不要运行投稿分支提供的程序或脚本。
 
 ## 官方市场统一代投
 
-一个维护者串行处理。使用受信任的 beta 工具、Windows 工坊构建和官方仓库克隆。默认命令只进行本地校验，在临时目录复建并核对完整插件摘要，运行官方收录脚本和索引检查，完成后清理。没有明确代投授权或内容发生变化时停止。
+**入队**　自动合并后直接启动 [Stage reviewed Gallery cases](https://github.com/Violet-Ever86/Nova-skin-studio/actions/workflows/stage.yml)。手工合并后由 [图库索引更新](development.md#维护社区目录) 成功触发。可输入已合并的社区 PR 编号重试。仅投稿社区的作品标记 `studio:accepted`。申请代投的案例逐款复建，核对作者、授权、原始文件和包摘要，运行官方收录及索引检查后写入 [工坊 Fork](https://github.com/Violet-Ever86/nova-plugins/branches)，标记 `studio:staged`。直接推送图库不会创建代投申请。
+
+**逐款放行**　查看入队运行摘要，核对 Fork 分支差异。仅将获准正式送审的案例记录按顺序加入 `main` 的 [approved.json](https://github.com/Violet-Ever86/Nova-skin-studio/blob/main/.github/relay/approved.json) 中的 `approved` 数组。保留 `schema: 1`。每条记录绑定社区 PR 编号、主题、插件 ID、版本、复建包 SHA-256、原投稿提交 `prHead`、官方基线 `upstream` 和待审提交 `forkHead`。同一 ID 和版本只登记一次。仅作入队验证的案例不要加入。暂停待发案例时，从列表撤下对应记录。
+
+**送审**　[Submit approved themes](https://github.com/Violet-Ever86/Nova-skin-studio/actions/workflows/publish.yml) 每天北京时间 20:17 按放行顺序选取一款。手动运行默认 `check`，只复核可送审的下一款并预览 PR。选择 `publish` 会正式向 `nova-ime/nova-plugins` 开 PR。两种送审入口共用北京时间每天一款的限额，Fork 有在审 PR 时等待。同 ID 同版本即使更换分支或原 PR 已关闭，也不会自动重投。官方基线变化后先重新入队、复核，再替换旧放行记录。
+
+**跟踪**　正式运行时同步状态。社区 PR 的 `studio:review` 表示官方审核中，`studio:returned` 表示官方 PR 已关闭但未查到对应上架版本，`studio:listed` 表示官方索引已收录该版本。多款共用一个社区 PR 时，在送审运行摘要逐款查看官方 PR 链接。
+
+**运行环境**　[复建与交付工作流](https://github.com/Violet-Ever86/Nova-skin-studio/blob/main/.github/workflows/relay.yml) 使用固定提交的工具和校验过摘要的 Windows 构建。Windows 只复建授权包。Linux 在 `studio-delivery` 环境重新校验后交付。将该环境限制为受信的 `main`，只允许维护者管理放行清单和跨仓库授权。交付账号需能写入工坊 Fork、更新社区 PR 标签并向官方公开仓库发起 PR。客户端与投稿预检任务不得使用交付凭据。
+
+### 本地复核
+
+在 `beta` 工作树使用受信的 Windows 工坊构建、已同步的 Gallery 和与官方 `main` 一致的克隆。以下命令以「哥特 · 玫瑰窗」为例，只做本地复建、收录和索引校验，完成后清理临时目录。
 
 ```powershell
 $gallery = (Resolve-Path ../Nova-skin-studio-gallery).Path
 $upstream = (Resolve-Path out/official-pr-base).Path
-$builder = (Resolve-Path ./NovaSkinStudio-beta.exe).Path
-python -B tools/relay.py $gallery <主题ID> <插件ID> $upstream $builder
+$builder = (Resolve-Path windows/bin/Release/net10.0-windows/win-x64/NovaSkinStudio.exe).Path
+$plugin = 'studio-db7d20ac75b767df1696a6eb745bff50-static'
+python -B tools/relay.py $gallery ornament $plugin $upstream $builder
 ```
 
 上游脚本树变更须复核后更新 `tools/prepare_official.py` 的 `SCRIPTS` 和离线基线 `BASE`。已有官方 ID 默认拒绝覆盖。维护者确认作者更新权后可追加 `--update-from <现有官方插件SHA256>`。
 
 **维护已收录的主题**　需要补充授权时，原作者可用单独的社区 PR 更新该主题的 `submission`，保留已校验的文件清单。只列出明确授权的案例。核对投稿前的公开工程 ZIP 摘要、原作者账号、原作与复建包内容。已发表的单款可在配方中提供独立的 `description` 和 `preserveResolution: true`，用保存模式保留原始图层分辨率。旧配方继续使用主题简介和普通导出模式。必须用支持对应配方的工坊构建复验摘要。
 
-**入队**　维护者核对授权并合并社区 PR，等索引更新后同步本地 Gallery 和受信的官方仓库。在上述命令后追加 `--stage <社区PR编号>`。工具核对 PR 发起人、范围、原始文件、索引、官方基线和 Fork 归属，只推送到 [工坊 Fork](https://github.com/Violet-Ever86/nova-plugins/branches) 的 `studio/<社区PR编号>/<插件ID>/<官方基线前12位>` 分支。相同命令重复执行会比对远端提交的父提交和完整 Git 树，保留已入队的分支。入队后尚未向官方提交。
+需要联机核对时，使用维护者的 Git 与 GitHub CLI，在上述命令后追加以下一组选项。送审前同步 `main` 的放行清单，避免与工作流同时写入。
 
-**送审**　目前由维护者按排期逐项办理，没有自动定时任务。确认应当送审后，将 `--stage` 改为 `--publish`，沿用同一社区 PR 编号。工具再次复建，确认待审分支与当前结果一致、统一 Fork 没有其他在审官方 PR 且本分支未曾送审，才会向 `nova-ime/nova-plugins` 开 PR。若上游基线变化，先按新基线重新入队并复核差异。合并或关闭后由维护者清理相关分支。仅在官方市场索引确认版本后提供市场入口。
+| 选项 | 操作 |
+| --- | --- |
+| `--stage <社区PR编号>` | 仅推送至 Fork 的 `studio/<社区PR编号>/<插件ID>/<官方基线前12位>`。重复执行会核对原分支内容。 |
+| `--check-publish <社区PR编号> --approval <approved.json路径>` | 复验已放行的单款并预览官方 PR，无远端写入。 |
+| `--publish <社区PR编号> --approval <approved.json路径>` | 完成同样的复核后公开提交官方 PR。 |
 
 ## 无需 GitHub 账号的本地验证
 
@@ -56,7 +78,7 @@ python -B tools/relay.py $gallery <主题ID> <插件ID> $upstream $builder
 ```powershell
 dotnet build tests/windows -c Release
 $env:STUDIO_TEST_THEME = '本地测试工程已保存的插件绝对路径'
-$env:STUDIO_TEST_BUILDER = (Resolve-Path ./NovaSkinStudio-beta.exe).Path
+$env:STUDIO_TEST_BUILDER = (Resolve-Path windows/bin/Release/net10.0-windows/win-x64/NovaSkinStudio.exe).Path
 $env:STUDIO_NOVAPLUGIN = (Resolve-Path out/official-pr-base/scripts/novaplugin.py).Path
 python -B -X utf8 -m unittest discover -s tests -p 'test_*.py'
 ```

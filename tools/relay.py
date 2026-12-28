@@ -215,12 +215,15 @@ def submission_text(tree, metadata, job, number, pr_head):
     folder = f"{STUDIO}/{pr_head}/skins/{metadata['id']}/{quote(case.rsplit('/', 1)[0])}"
     artwork = f"https://github.com/{STUDIO}/tree/{pr_head}/skins/{metadata['id']}"
     preview = f"https://raw.githubusercontent.com/{folder}/preview.png"
+    approval_ref = os.environ.get("GITHUB_SHA", "")
+    approval_link = (f" · [工坊送审确认](https://github.com/{STUDIO}/blob/{approval_ref}/.github/relay/approved.json)"
+                     if re.fullmatch(r"[0-9a-f]{40}", approval_ref) else "")
     lines = [
         f"星语皮肤工坊受作者委托，提交「{gallery.label(name)}」{version}。", "",
         f"- 作者　{gallery.label(plain(metadata['author']))}（GitHub 用户 ID `{metadata['submission']['githubUserId']}`）",
         f"- 许可　{gallery.label(plain(metadata['license']))}",
         f"- 插件 ID　`{pid}`",
-        f"- [社区作品与素材来源]({artwork}) · [代投授权与社区审核](https://github.com/{STUDIO}/pull/{number})",
+        f"- [社区作品与素材来源]({artwork}) · [代投授权与社区审核](https://github.com/{STUDIO}/pull/{number}){approval_link}",
         "", f"![候选窗预览]({preview})", "", marker(job),
     ]
     return title, "\n".join(lines)
