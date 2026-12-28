@@ -1,6 +1,7 @@
 """Rebuild a reviewed design locally, stage it on the shared fork, or submit a verified staged change."""
 import argparse
 import base64
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -129,6 +130,24 @@ def ensure_idle(repo):
     raise ValueError("Could not confirm the queue is idle")
 
 
+def verify_staged(tree, revision, head):
+    check(git(tree, "show", "-s", "--format=%H %P", "FETCH_HEAD") == f"{head} {revision}",
+          "Fork branch has a different parent or head")
+    # build_registry.py stamps the wall clock. Replay just that timestamp in the local
+    # scratch index, then compare the entire tree, including the exact registry bytes.
+    stamp = json.loads(git(tree, "show", "FETCH_HEAD:registry.json"))["updated_at"]
+    check(isinstance(stamp, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", stamp),
+          "Invalid registry timestamp")
+    datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+    registry = tree / "registry.json"
+    data = read_json(registry)
+    data["updated_at"] = stamp
+    registry.write_bytes(encode(data))
+    git(tree, "add", "--", "registry.json")
+    check(git(tree, "rev-parse", "FETCH_HEAD^{tree}") == git(tree, "write-tree"),
+          "Fork branch differs from reviewed build")
+
+
 def deliver(tree, revision, job, number, *, publish):
     pid = job["id"]
     # A changed registry needs a fresh review. Never overwrite an older queue entry.
@@ -141,8 +160,7 @@ def deliver(tree, revision, job, number, *, publish):
     head = remote(tree, FORK, branch)
     if head:
         git(tree, "fetch", "-q", "--no-tags", url, "refs/heads/" + branch)
-        check(git(tree, "show", "-s", "--format=%H %P %T", "FETCH_HEAD") ==
-              f"{head} {revision} {git(tree, 'write-tree')}", "Fork branch differs from reviewed build")
+        verify_staged(tree, revision, head)
     else:
         check(not publish, "Stage and review this build on the fork first")
         git(tree, "commit", "-q", "-m", f"Submit theme {pid} {job['version']}")

@@ -102,16 +102,38 @@ class RelayTests(unittest.TestCase):
 
     def test_only_publish_verified_fork(self):
         fork = dict(fork=True, parent=dict(full_name=relay.UPSTREAM))
-        rev, head, tree = "a"*40, "b"*40, "c"*40
-        for remote, staged, error in [(None, "", "Stage and review"), (head, "changed", "differs")]:
+        rev, head = "a"*40, "b"*40
+        for remote, staged, error in [(None, "", "Stage and review"), (head, "changed", "different parent")]:
             with patch.object(relay, "api", side_effect=[fork, []]), patch.object(relay, "remote", return_value=remote), \
                  patch.object(relay, "git", return_value=staged), self.assertRaisesRegex(ValueError, error):
                 relay.deliver(self.root, rev, self.job, 10, publish=True)
         with patch.object(relay, "api", side_effect=[fork, [], [], dict(html_url="mock")]) as api, \
              patch.object(relay, "remote", side_effect=[head, head, rev]), \
-             patch.object(relay, "git", side_effect=["", f"{head} {rev} {tree}", tree]):
+             patch.object(relay, "git"), patch.object(relay, "verify_staged") as verify:
             relay.deliver(self.root, rev, self.job, 10, publish=True)
+            verify.assert_called_once_with(self.root, rev, head)
             self.assertIn("head=Violet-Ever86:studio/10/demo/aaaaaaaaaaaa", api.call_args.args)
+
+    def test_restaging_only_tolerates_registry_clock(self):
+        git(self.root, "init", "-b", "main")
+        def commit():
+            git(self.root, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                "commit", "-qm", "Local", "--allow-empty")
+            return git(self.root, "rev-parse", "HEAD")
+        base = commit()
+        registry = self.root / "registry.json"
+        data = dict(updated_at="2026-12-28T01:00:00Z", plugins=[self.job])
+        registry.write_bytes(gallery.encode(data))
+        git(self.root, "add", "registry.json")
+        head = commit()
+        git(self.root, "fetch", "-q", ".", "main")
+        registry.write_bytes(gallery.encode(dict(data, updated_at="2026-12-28T02:00:00Z")))
+        git(self.root, "add", "registry.json")
+        relay.verify_staged(self.root, base, head)
+        registry.write_bytes(gallery.encode(dict(data, plugins=[])))
+        git(self.root, "add", "registry.json")
+        with self.assertRaisesRegex(ValueError, "differs"):
+            relay.verify_staged(self.root, base, head)
 
 
 if __name__ == "__main__":
