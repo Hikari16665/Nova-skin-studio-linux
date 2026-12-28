@@ -1,0 +1,131 @@
+name: Review Gallery submission
+
+on:
+  pull_request_target:
+    branches: [gallery]
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Community PR number (read-only replay)
+        required: true
+        type: number
+
+permissions: {}
+concurrency:
+  group: studio-review-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+
+env:
+  GH_REPO: Violet-Ever86/Nova-skin-studio
+  PR: ${{ github.event.pull_request.number || inputs.pr }}
+
+jobs:
+  review:
+    if: github.repository == 'Violet-Ever86/Nova-skin-studio' && (github.event_name == 'pull_request_target' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      head: ${{ steps.refs.outputs.head }}
+      base: ${{ steps.refs.outputs.base }}
+      eligible: ${{ steps.check.outputs.eligible }}
+      verdict: ${{ steps.check.outcome }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: ./.github/relay
+      - run: 'python -m pip install --only-binary=:all: Pillow==12.1.1'
+      - name: Pin live PR commits without checking out any submitted code
+        id: refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
+          info=$(gh api "repos/$GH_REPO/pulls/$PR")
+          jq -e --arg repo "$GH_REPO" '.base.repo.full_name == $repo and .base.ref == "gallery"' <<<"$info" >/dev/null
+          head=$(jq -r .head.sha <<<"$info")
+          base=$(jq -r .base.sha <<<"$info")
+          [[ "$head" =~ ^[0-9a-f]{40}$ && "$base" =~ ^[0-9a-f]{40}$ ]]
+          [[ -z "$EVENT_HEAD" || "$EVENT_HEAD" == "$head" ]]
+          store="$RUNNER_TEMP/gallery.git"
+          git init -q --bare "$store"
+          git -C "$store" fetch -q --no-tags --no-recurse-submodules "https://github.com/$GH_REPO.git" \
+            "refs/heads/gallery:refs/heads/gallery" "refs/pull/$PR/head:refs/review/head"
+          [[ "$(git -C "$store" rev-parse refs/review/head)" == "$head" ]]
+          git -C "$store" merge-base --is-ancestor "$base" refs/heads/gallery
+          printf 'head=%s\nbase=%s\n' "$head" "$base" >> "$GITHUB_OUTPUT"
+      - name: Verify author, scope, versions, designs and image data
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.refs.outputs.head }}
+          BASE_SHA: ${{ steps.refs.outputs.base }}
+          TRUSTED_IDS: ${{ vars.STUDIO_TRUSTED_IDS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B engine/tools/review_gallery.py "$RUNNER_TEMP/gallery.git" --pr "$PR" \
+            --head "$HEAD_SHA" --base "$BASE_SHA" --trusted-ids "$TRUSTED_IDS"
+
+  decide:
+    # A replay cannot label, merge or dispatch. Do not download artifacts or check out any repository in this job.
+    if: >-
+      always() && !cancelled() && github.repository == 'Violet-Ever86/Nova-skin-studio' &&
+      github.event_name == 'pull_request_target' &&
+      (needs.review.outputs.verdict == 'success' || needs.review.outputs.verdict == 'failure')
+    needs: review
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recheck the exact revision before merging and starting indexing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ needs.review.outputs.head }}
+          EXPECTED_BASE: ${{ needs.review.outputs.base }}
+          ELIGIBLE: ${{ needs.review.outputs.eligible }}
+          CHECK_PASSED: ${{ needs.review.result == 'success' && needs.review.outputs.verdict == 'success' }}
+          TRUSTED_IDS: ${{ vars.STUDIO_TRUSTED_IDS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
+          info=$(gh api "repos/$GH_REPO/pulls/$PR")
+          if ! jq -e --arg repo "$GH_REPO" --arg head "$EXPECTED_HEAD" '
+            .state == "open" and .base.repo.full_name == $repo and .base.ref == "gallery" and .head.sha == $head
+          ' <<<"$info" >/dev/null; then
+            echo "PR closed, retargeted or superseded. No changes."
+            exit 0
+          fi
+          status=studio:manual
+          author=$(jq -r .user.id <<<"$info")
+          if [[ "$(jq -r .base.sha <<<"$info")" != "$EXPECTED_BASE" ]]; then
+            echo "Gallery changed since preflight. Review the new base before merging."
+          elif [[ "$CHECK_PASSED" != true ]]; then
+            status=studio:changes
+          elif [[ "$ELIGIBLE" == true && "$author" =~ ^[1-9][0-9]*$ && "$TRUSTED_IDS" =~ (^|[[:space:],])$author([[:space:],]|$) ]] && \
+            jq -e '.draft == false and .mergeable == true and .mergeable_state == "clean"' <<<"$info" >/dev/null; then
+            gh api --method PUT "repos/$GH_REPO/pulls/$PR/merge" -f "sha=$EXPECTED_HEAD" -f merge_method=merge \
+              | jq -e '.merged == true' >/dev/null
+            # GITHUB_TOKEN merges do not trigger ordinary push workflows.
+            gh workflow run stage.yml --ref main -f "pr=$PR"
+            status=studio:accepted
+          fi
+          gh api --method POST "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$status" --silent
+          for label in studio:manual studio:changes studio:accepted; do
+            if [[ "$status" != "$label" ]] && jq -e --arg target "$label" 'any(.labels[]; .name == $target)' <<<"$info" >/dev/null; then
+              gh api --method DELETE "repos/$GH_REPO/issues/$PR/labels/$label" --silent
+            fi
+          done
+          echo "Community PR #$PR — $status" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,70 @@
+name: Stage reviewed Gallery cases
+on:
+  workflow_run:
+    workflows: ["Update gallery"]
+    types: [completed]
+    branches: [gallery]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Merged Gallery PR number
+        required: true
+        type: number
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  plan:
+    if: >-
+      github.repository == 'Violet-Ever86/Nova-skin-studio' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: gallery-index
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      items: ${{ steps.plan.outputs.items }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/relay
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: gallery
+          fetch-depth: 0
+          path: gallery
+      - name: Ensure auto-merges are indexed before staging
+        working-directory: gallery
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python -I ../engine/tools/gallery.py prepare .
+          git add -u -- skins
+          git diff --cached --quiet || git commit -m '更新主题文件清单'
+          python -I ../engine/tools/gallery.py index .
+          python -I ../engine/tools/gallery.py check .
+          git add README.md summary.svg catalog.json
+          git diff --cached --quiet || git commit -m '更新社区作品索引和首页统计'
+          git push origin HEAD:gallery
+      - id: plan
+        env:
+          PR: ${{ inputs.pr }}
+          MERGED_SHA: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -B .github/relay/dispatch.py plan --mode stage
+  stage:
+    needs: plan
+    if: needs.plan.outputs.items != '[]' && needs.plan.outputs.items != ''
+    uses: ./.github/workflows/relay.yml
+    with:
+      items: ${{ needs.plan.outputs.items }}
+      mode: stage

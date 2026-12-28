@@ -1,0 +1,56 @@
+name: Submit approved themes
+on:
+  schedule:
+    # 20:17 Asia/Shanghai
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Check only or submit the next approved release
+        required: true
+        default: check
+        options:
+          - check
+          - publish
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: studio-publication
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'Violet-Ever86/Nova-skin-studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      items: ${{ steps.plan.outputs.items }}
+      mode: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/relay
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: nova-ime/nova-plugins
+          ref: main
+          path: official
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+        run: python -B .github/relay/dispatch.py plan --mode "$MODE"
+  submit:
+    needs: plan
+    if: needs.plan.outputs.items != '[]' && needs.plan.outputs.items != ''
+    uses: ./.github/workflows/relay.yml
+    with:
+      items: ${{ needs.plan.outputs.items }}
+      mode: ${{ needs.plan.outputs.mode }}
