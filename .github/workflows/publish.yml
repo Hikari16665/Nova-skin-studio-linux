@@ -1,0 +1,89 @@
+name: Submit approved themes
+on:
+  schedule:
+    # 20:17 Asia/Shanghai
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Check only or submit the next approved release
+        required: true
+        default: check
+        options:
+          - check
+          - publish
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: studio-publication
+  queue: max
+
+jobs:
+  plan:
+    if: github.repository == 'Violet-Ever86/Nova-skin-studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      items: ${{ steps.plan.outputs.items }}
+      mode: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/relay
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: nova-ime/nova-plugins
+          ref: main
+          path: official
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
+        run: python -B .github/relay/dispatch.py plan --mode "$MODE"
+  submit:
+    needs: plan
+    if: needs.plan.outputs.items != '[]' && needs.plan.outputs.items != ''
+    uses: ./.github/workflows/relay.yml
+    with:
+      items: ${{ needs.plan.outputs.items }}
+
+  deliver:
+    needs: [plan, submit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: studio-delivery
+    concurrency:
+      group: studio-fork-writer
+      queue: max
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/relay/prepare
+      - name: Check the release without delivery credentials
+        if: needs.plan.outputs.mode == 'check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORK_ITEMS: ${{ needs.plan.outputs.items }}
+        run: python -B .github/relay/dispatch.py deliver --mode check
+      - name: Reverify the author, package, approval, fork and upstream
+        if: needs.plan.outputs.mode == 'publish'
+        env:
+          WORK_ITEMS: ${{ needs.plan.outputs.items }}
+          MODE: publish
+          STUDIO_RELAY_REFRESH: ${{ secrets.STUDIO_RELAY_REFRESH }}
+          GIT_AUTHOR_NAME: Violet-Ever86
+          GIT_AUTHOR_EMAIL: 183932389+Violet-Ever86@users.noreply.github.com
+          GIT_COMMITTER_NAME: Violet-Ever86
+          GIT_COMMITTER_EMAIL: 183932389+Violet-Ever86@users.noreply.github.com
+        run: python -IB .github/relay/authorize.py

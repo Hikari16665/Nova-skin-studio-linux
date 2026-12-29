@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "approved": [
+    {
+      "pr": 2,
+      "theme": "ornament",
+      "id": "studio-db7d20ac75b767df1696a6eb745bff50-static",
+      "version": "1.0.0",
+      "sha256": "f1d1f9bf0e0276e55387cd8f21660b0dcd2519a6f65f4576eb237a7d27be3a42",
+      "prHead": "2078545de3fea0c029819b462d7c3723c560022a",
+      "upstream": "aaa4071bdeb30901f54abfc9b37357dbd89f1abc",
+      "forkHead": "80e21cc8775df83629c5a25b604e5a02575a7308"
+    }
+  ]
+}

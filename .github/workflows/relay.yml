@@ -1,0 +1,47 @@
+name: Rebuild a Gallery selection
+on:
+  workflow_call:
+    inputs:
+      items:
+        type: string
+        required: true
+
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    if: github.repository == 'Violet-Ever86/Nova-skin-studio' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/relay
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: gallery
+          path: gallery
+          persist-credentials: false
+      - name: Verify builder and reconstruct only the selected packages
+        env:
+          WORK_ITEMS: ${{ inputs.items }}
+        shell: pwsh
+        run: |
+          $zip = '.github/relay/nova-review-win-x64.zip'
+          if ((Get-FileHash -LiteralPath $zip).Hash -ne 'e9282c2d028610c61e06e580e866913cd00b1541e3779452b0b860758abad8ae') { throw 'Unexpected builder' }
+          if (!(dotnet --list-runtimes | Select-String '^Microsoft.WindowsDesktop.App 10\.0\.')) { throw 'Missing .NET 10 Desktop' }
+          Expand-Archive -LiteralPath $zip -DestinationPath builder
+          python -X utf8 -B .github/relay/dispatch.py build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: themes-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidates/*.novaplugin
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

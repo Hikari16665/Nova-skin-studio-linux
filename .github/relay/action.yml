@@ -1,0 +1,15 @@
+name: Trusted relay tools
+description: Load the reviewed tools and a fixed Python minor version
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: Violet-Ever86/Nova-skin-studio
+        ref: 5b6784df7445bc68ee1d95528b12e0650c80c81a
+        persist-credentials: false
+        sparse-checkout: tools
+        path: engine

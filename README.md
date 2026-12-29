@@ -34,7 +34,22 @@ cd Nova-skin-studio-linux
 | [beta](https://github.com/Hikari16665/Nova-skin-studio-linux/tree/beta) | 创建 Fork 时的上游实验分支，Linux 移植的基础 |
 | [gallery](https://github.com/Hikari16665/Nova-skin-studio-linux/tree/gallery) | 上游社区作品，使用前请核对每个作品的署名、许可与改编条件 |
 
-保留上游的 src/ 核心、windows/ 前端和 tests/ 测试目录。Linux 版使用 Qt 6 和 C++ 原生核心，读取上游社区案例时生成独立副本。在线投稿请参考[上游说明](https://github.com/Violet-Ever86/Nova-skin-studio/blob/beta/docs/relay.md)。
+上游核心位于 `src/`，Windows 前端位于 `windows/`，测试位于 `tests/`。
+
+## 社区作品与投稿
+
+可从[上游社区作品库](https://github.com/Violet-Ever86/Nova-skin-studio/tree/gallery)获取案例，也可在 [Nova 官方插件市场](https://github.com/nova-ime/nova-plugins)查找已上架的插件。使用素材前请核对署名与许可。
+
+Linux 版支持离线编辑。解压社区作品后，用「本地作品库」打开 `theme.json` 浏览案例，或直接打开单个案例的 `design.json`。保存改编作品时会生成独立副本并保留来源。
+
+上游 Windows 实验版 Beta.14.1 支持通过 GitHub 投稿，也可离线保存投稿包。**在线提交的工程在审核前就会公开。** 详见[上游投稿说明](https://github.com/Violet-Ever86/Nova-skin-studio/blob/v1.0.6.3-beta.14.1/docs/relay.md)。
+
+### 上游 Windows 版本
+
+| 工坊 | 对应 Nova | 功能 |
+| --- | --- | --- |
+| [正式版 EXE](https://github.com/Violet-Ever86/Nova-skin-studio/releases/download/v1.0.6.2/NovaSkinStudio-1.0.6.2.exe) | 1.0.6.2 | 基础配色、字体和排版 |
+| [实验版 EXE · Beta.14.1](https://github.com/Violet-Ever86/Nova-skin-studio/releases/download/v1.0.6.3-beta.14.1/NovaSkinStudio-1.0.6.3-beta.14.1.exe) | 1.0.6.3-beta.14 | 静态图片、屏幕取色、GitHub 社区投稿 |
 
 ## 许可
 
