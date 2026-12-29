@@ -4,6 +4,8 @@
 
 这是 [Violet-Ever86/Nova-skin-studio](https://github.com/Violet-Ever86/Nova-skin-studio) 的 Linux 移植分支。工坊对应 1.0.6.3-beta.14.1，目标客户端为 Nova 1.0.6.3-beta.14。
 
+> [GPL-3.0-only](LICENSE) 仅适用于本 Fork 新增的 Linux 移植部分。上游代码及素材的授权范围见 [NOTICE](NOTICE)。
+
 ## 构建与运行
 
 需要 Python 3.10+、PySide6、CMake 3.25+、Make、C++17 编译器以及 libzip、libpng、zlib 的开发包。首次构建会下载并校验固定版本的依赖。
