@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Fetch the small, pinned subset of Nova and the two header-only dependencies."""
 import hashlib
 import sys

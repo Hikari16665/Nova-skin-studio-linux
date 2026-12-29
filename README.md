@@ -1,33 +1,39 @@
-# 星语皮肤工坊
+# 星语皮肤工坊 · Linux x86_64
 
-[Linux x86_64 本地版使用与构建指南](README-Linux.md)
+在 Linux 上制作和编辑 Nova 输入法的主题与图片皮肤。支持 PNG 取样建框、九宫格切片、装饰图层、主题配色、字体排版、九种候选场景和 .novaplugin 导入导出。编辑器离线运行，无需启动输入法。
 
-为 [Nova 输入法](https://github.com/nova-ime/nova-windows)制作配色主题和图片皮肤。Windows x64，下载独立版即可运行。
+这是 [Violet-Ever86/Nova-skin-studio](https://github.com/Violet-Ever86/Nova-skin-studio) 的 Linux 移植分支。工坊对应 1.0.6.3-beta.14.1，目标客户端为 Nova 1.0.6.3-beta.14。
 
-| 工坊 | 对应 Nova | 功能 |
-| --- | --- | --- |
-| [正式版 EXE](https://github.com/Violet-Ever86/Nova-skin-studio/releases/download/v1.0.6.2/NovaSkinStudio-1.0.6.2.exe) | 1.0.6.2 | 基础配色、字体和排版 |
-| [实验版 EXE · Beta.14.1](https://github.com/Violet-Ever86/Nova-skin-studio/releases/download/v1.0.6.3-beta.14.1/NovaSkinStudio-1.0.6.3-beta.14.1.exe) | 1.0.6.3-beta.14 | 静态图片、屏幕取色、GitHub 社区投稿 |
+## 构建与运行
 
-[![社区作品统计](https://raw.githubusercontent.com/Violet-Ever86/Nova-skin-studio/gallery/summary.svg)](https://github.com/Violet-Ever86/Nova-skin-studio/tree/gallery)
+需要 Python 3.10+、PySide6、CMake 3.25+、Make、C++17 编译器以及 libzip、libpng、zlib 的开发包。首次构建会下载并校验固定版本的依赖。
 
-[浏览社区作品](https://github.com/Violet-Ever86/Nova-skin-studio/tree/gallery) · [轻量版与便携版](https://github.com/Violet-Ever86/Nova-skin-studio/releases) · [更新说明](https://github.com/Violet-Ever86/Nova-skin-studio/blob/beta/docs/release-notes.md)
+~~~bash
+git clone --branch linux https://github.com/Hikari16665/Nova-skin-studio-linux.git
+cd Nova-skin-studio-linux
+./build-linux.sh
+./nova-skin-studio
+~~~
 
-## 制作图片皮肤
+可用以下命令直接打开已有作品。
 
-1. 在实验版点「新建主题」，选好位置，点击左侧作品名调整配色。
-2. 用「取样建框」选取 PNG 的角或边，再「添加装饰」。上沿手柄可镜像，右上旋转，右下缩放。
-3. 按 `Ctrl+S` 保存。工坊按内容自动生成基础主题或静态皮肤。只有装饰时先存草稿，建框后再保存。
-4. 双击 `examples` 里的 `.novaplugin`，按提示补装静态皮肤组件，在 Nova「设置 → 外观」应用。
+~~~bash
+./nova-skin-studio "/path/我的主题.novaplugin"
+~~~
 
-`Ctrl+Shift+S` 可另存。迁移工程时请带上 `.nova`，以便还原原始编辑参数。
+[使用与安装指南](README-Linux.md) · [Linux 验证记录](docs/linux-validation.md) · [上游插件格式](docs/project.md)
 
-## 社区作品
+## 分支与目录
 
-> 在工坊创造，在社区分享，在星语相遇。
+| 分支 | 内容 |
+| --- | --- |
+| [linux](https://github.com/Hikari16665/Nova-skin-studio-linux/tree/linux) | 默认分支。Linux Qt 界面和原生接口位于 linux/，图形与安装测试位于 tests/linux/ |
+| [main](https://github.com/Hikari16665/Nova-skin-studio-linux/tree/main) | 创建 Fork 时的上游主分支 |
+| [beta](https://github.com/Hikari16665/Nova-skin-studio-linux/tree/beta) | 创建 Fork 时的上游实验分支，Linux 移植的基础 |
+| [gallery](https://github.com/Hikari16665/Nova-skin-studio-linux/tree/gallery) | 上游社区作品，使用前请核对每个作品的署名、许可与改编条件 |
 
-在「作品库 → 社区作品」获取创作素材，已上架的案例可前往 [Nova 官方插件市场](https://github.com/nova-ime/nova-plugins)。解压后打开 `theme.json` 或单个案例的 `design.json`，修改后保存会生成独立副本并保留来源。使用素材前请核对署名和许可。
+保留上游的 src/ 核心、windows/ 前端和 tests/ 测试目录。Linux 版使用 Qt 6 和 C++ 原生核心，读取上游社区案例时生成独立副本。在线投稿请参考[上游说明](https://github.com/Violet-Ever86/Nova-skin-studio/blob/beta/docs/relay.md)。
 
-「快速投稿」可离线保存工程包。实验版已内置 GitHub 授权入口，可在工坊内发起社区 PR。工程在审核前就会公开。首次使用时在浏览器确认授权，公开前核对账号、工程和投稿范围。社区只接收可编辑工程与素材。勾选官方代投后由维护者复建插件，经统一 Fork 送审。详见[授权配置与本地验证](docs/relay.md)。
+## 许可
 
-[创作与投稿规范](docs/creation.md) · [开发指南](docs/development.md) · [插件格式](docs/project.md)
+本 Fork 新增的 Linux 移植代码采用 [GNU GPL 第 3 版](LICENSE)（GPL-3.0-only）。[许可范围](NOTICE)列明了适用文件。上游工坊未声明仓库级许可，原有代码、图标和社区素材保留各自权利。分发包含这些内容的构建产物前，请另行核实授权。

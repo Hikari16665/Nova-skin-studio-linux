@@ -22,4 +22,4 @@
 - [使用及复现步骤](../README-Linux.md)
 - 最终安装验证运行 tests/linux/isolated.sh tests/linux/install-smoke.sh，参数与 exercise.py 相同。脚本先校验压缩包，再从临时安装目录加载界面、库和命令。
 - 这台机器上的日志保存在 build/verification，界面截图保存在 build/screenshots。构建目录与 dist 产物均不进入 Git。
-- 本次成品 nova-skin-studio-linux-x86_64.tar.gz 的 SHA-256 为 94897d28b50b3a9febf956c320c84086ca4b5cdef97bb1a48070d2278443fc7d。重新打包时以 dist 下同期生成的 .sha256 为准。
+- 本地构建包的校验值随压缩包生成。进入 dist 目录运行 `sha256sum -c nova-skin-studio-linux-x86_64.tar.gz.sha256` 可验证文件完整性。

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 from PySide6.QtCore import Qt, Signal, QRectF, QPointF, QTimer
 from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (

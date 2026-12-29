@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Local library and the upstream public design.json interchange format."""
 import json
 from pathlib import Path

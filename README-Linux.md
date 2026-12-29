@@ -1,6 +1,6 @@
 # 星语皮肤工坊 · Linux x86_64
 
-本地版基于 [Nova-skin-studio](https://github.com/Violet-Ever86/Nova-skin-studio/tree/eef88ca69ce99d106dba4948558dffc807ad1eb0) 的 beta 分支，工坊版本 1.0.6.3-beta.14.1。Qt 6 界面使用原有 C++ 核心和 [Nova 1.0.6.3-beta.14 排版与皮肤引擎](https://github.com/nova-ime/nova-macos/tree/d808dbcbd71684c85a46ab9ffbe53f52abd691b1/nova-ui)。运行时离线工作，不切换输入法，不安装插件，不登录或向 GitHub 投稿。
+Linux 版基于 [Nova-skin-studio](https://github.com/Violet-Ever86/Nova-skin-studio/tree/eef88ca69ce99d106dba4948558dffc807ad1eb0) 的 beta 分支，工坊版本 1.0.6.3-beta.14.1。Qt 6 界面使用原有 C++ 核心和 [Nova 1.0.6.3-beta.14 排版与皮肤引擎](https://github.com/nova-ime/nova-macos/tree/d808dbcbd71684c85a46ab9ffbe53f52abd691b1/nova-ui)。运行时离线工作，不切换输入法，不安装插件，不登录或向 GitHub 投稿。
 
 ## 启动
 
@@ -51,4 +51,6 @@ tests/linux/isolated.sh python3 tests/linux/exercise.py \
 
 ## 来源与许可
 
-上游工坊的 main、beta 及 v1.0.6.3-beta.14.1 未声明仓库级许可。本移植仅供本地使用，未获得公开再分发许可。保留上游历史与图标归属。Nova UI 采用 GPL-3.0，nlohmann-json 和 PicoSHA2 采用 MIT，成品 licenses 目录包含对应文本。系统 Qt、libzip、libpng 和 zlib 使用各自许可。关于资源限制及编辑快照，见源码中的 docs/project.md。
+本 Fork 新增的 Linux 移植代码采用 GNU GPL 第 3 版（GPL-3.0-only）。适用范围见源码根目录的 NOTICE，全文见 LICENSE。构建产物的 licenses 目录包含同一份许可说明与全文。
+
+上游工坊的 main、beta 及 v1.0.6.3-beta.14.1 未声明仓库级许可。原有代码、图标、社区作品和第三方依赖保留各自权利，分发组合产物前请核实相应授权。Nova UI 采用 GPL-3.0，nlohmann-json 和 PicoSHA2 采用 MIT。系统 Qt、libzip、libpng 和 zlib 使用各自许可。关于资源限制及编辑快照，见源码中的 docs/project.md。

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 // Decode the runtime formats with the exact parsers used by Nova Beta.14.
 // This adapter owns no files. The caller has already verified the manifest.
 #include <nova_skin.h>

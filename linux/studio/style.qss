@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
 QMainWindow, QDialog, QWidget#page, QWidget#rail, QWidget#workspace, QWidget#canvasbar, QTabWidget::pane {
     background: #ffffff; color: #182638;
 }

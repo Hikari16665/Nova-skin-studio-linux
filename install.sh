@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
 # Local, opt-in per-user installation. No sudo or automatic file association.
 set -euo pipefail
 cd -- "$(dirname -- "$0")"

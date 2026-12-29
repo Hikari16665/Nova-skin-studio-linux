@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 [[ "$(uname -sm)" == "Linux x86_64" ]] || { echo "需要 Linux x86_64" >&2; exit 1; }

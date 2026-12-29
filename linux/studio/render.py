@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Render the Nova UI display list for both the canvas and the plugin thumbnail."""
 import math
 import re

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 from math import atan2, degrees, hypot
 
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal

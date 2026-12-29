@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Run inside tests/linux/isolated.sh. Uses a real xcb window, plus the CLI."""
 import argparse
 import io

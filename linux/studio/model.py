@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Editable snapshots. Original PNG bytes are shared by the undo history."""
 import copy
 import hashlib

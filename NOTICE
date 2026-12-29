@@ -1,0 +1,15 @@
+Linux port contributions — GPL-3.0-only
+
+The new Linux port contributions in this fork are licensed under version 3
+of the GNU General Public License only. The full license text is provided
+in LICENSE.
+
+This grant covers the new work in linux/, tests/linux/, build-linux.sh,
+install.sh, nova-skin-studio, README-Linux.md, docs/linux-validation.md,
+and the original Linux-specific changes to CMakeLists.txt and README.md.
+
+It does not relicense pre-existing code, artwork, examples, or other
+third-party material from Violet-Ever86/Nova-skin-studio. The upstream
+revision eef88ca69ce99d106dba4948558dffc807ad1eb0 does not declare a
+repository-wide license. Check permissions for those materials before
+redistributing a combined build. Dependencies retain their own licenses.

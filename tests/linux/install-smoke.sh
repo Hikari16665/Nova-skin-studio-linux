@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
 # Invoked by tests/linux/isolated.sh. Installs only under a newly created test prefix.
 set -euo pipefail
 root="$PWD"

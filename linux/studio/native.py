@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Typed bindings. All returned views are copied while their handles are alive."""
 import ctypes as c
 import json

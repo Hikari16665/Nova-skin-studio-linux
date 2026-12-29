@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Bounded package I/O. Never unpack a plugin into the user's filesystem."""
 import io
 import json
