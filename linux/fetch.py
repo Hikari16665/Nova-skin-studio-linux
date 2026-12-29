@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 RAW = "https://raw.githubusercontent.com/"
 NOVA = "nova-ime/nova-macos/d808dbcbd71684c85a46ab9ffbe53f52abd691b1/"
 OTHER = {"nlohmann/json.hpp": "nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp",
+         "json-MIT.txt": "nlohmann/json/v3.12.0/LICENSE.MIT",
          "picosha2.h": "okdshin/PicoSHA2/v1.0.1/picosha2.h"}
 
 

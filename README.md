@@ -1,5 +1,7 @@
 # 星语皮肤工坊
 
+[Linux x86_64 本地版使用与构建指南](README-Linux.md)
+
 为 [Nova 输入法](https://github.com/nova-ime/nova-windows)制作配色主题和图片皮肤。Windows x64，下载独立版即可运行。
 
 | 工坊 | 对应 Nova | 功能 |

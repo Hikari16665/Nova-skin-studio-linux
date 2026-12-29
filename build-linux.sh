@@ -8,3 +8,4 @@ cmake -S . -B build/linux -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
     -DSTUDIO_HEADER_DIR="$PWD/build/deps" -DNOVA_UI_DIR="$PWD/build/deps/nova-ui"
 cmake --build build/linux --parallel "${JOBS:-4}"
 ctest --test-dir build/linux --output-on-failure
+./linux/package.sh

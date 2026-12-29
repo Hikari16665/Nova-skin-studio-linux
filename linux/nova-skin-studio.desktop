@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Skin Studio
+Name[zh_CN]=星语皮肤工坊
+Comment=Edit Nova themes and static image skins
+Comment[zh_CN]=制作星语输入法主题和图片皮肤
+Exec=nova-skin-studio %f
+Icon=nova-skin-studio
+Terminal=false
+Categories=Graphics;2DGraphics;
+StartupNotify=false
