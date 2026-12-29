@@ -63,6 +63,7 @@ if(NOVA_UI_DIR)
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     # The Beta.14 skin planner uses make_unique without including <memory>.
     target_compile_options(studio_ui PRIVATE -include memory -ffp-contract=off)
+    target_sources(nova_studio PRIVATE linux/import.cpp)
   endif()
   target_sources(nova_studio PRIVATE src/preview_layout.cpp)
   target_compile_definitions(nova_studio PRIVATE STUDIO_WITH_NOVA_UI)
