@@ -16,7 +16,7 @@ export PATH="$prefix/bin:$PATH"
 nova-skin-studio --version
 desktop-file-validate "$prefix/share/applications/nova-skin-studio.desktop"
 cd "$root"
-python3 tests/linux/exercise.py --cli "$prefix/bin/nova-skin-studio" "$@"
+PYTHONPATH="$prefix/lib/nova-skin-studio" python3 tests/linux/exercise.py --cli "$prefix/bin/nova-skin-studio" "$@"
 "$tmp/$name/install.sh" --prefix "$prefix" --uninstall
 [[ ! -e "$prefix/lib/nova-skin-studio" && ! -L "$prefix/bin/nova-skin-studio" ]]
 echo "PASS staged installation, upgrade and removal"

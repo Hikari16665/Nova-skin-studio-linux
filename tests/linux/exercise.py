@@ -59,6 +59,16 @@ def direct(out):
     conflict.write_bytes(b"other")
     expect_invalid(lambda: package.save(conflict, d, fingerprint))
     assert conflict.read_bytes() == b"other"
+    # Re-saving preserves the ID, and stale local originals must never be overwritten.
+    d.plugin_id = saved.plugin_id
+    d.design["title"] = "再次保存"
+    saved, fingerprint, warning = package.save(p, d, fingerprint)
+    assert not warning and package.load(p)[0] == saved
+    backup = package.sidecar(p)
+    backup.write_bytes(b"unrelated file")
+    saved, fingerprint, warning = package.save(p, saved, fingerprint)
+    assert warning and backup.read_bytes() == b"unrelated file"
+    assert package.load(p)[0].plugin_id == saved.plugin_id
     for profile in ("base", "frame", "layered"):
         data = (ROOT / f"tests/fixtures/appearance-v1/{profile}.novaplugin").read_bytes()
         fixture = package.import_plugin(data)
@@ -217,6 +227,17 @@ def gui(out, screenshots):
     press("显示")
     assert e.doc.design["layers"][1]["opacity"] == .81
     e.set_layer("plane", "background")
+    assert not e.down.isEnabled()
+    e.duplicate()
+    e.set_layer("plane", "foreground")
+    top = e.doc.design["layers"][2]["id"]
+    assert e.neighbor(-1) == 0
+    e.move(-1)
+    assert e.doc.design["layers"][0]["id"] == top
+    assert e.doc.design["layers"][1]["plane"] == "background"
+    e.undo()
+    e.remove()
+    e.select(1)
     e.set_layer("align", "repeat")
     e.set_layer("spacing", 47)
     for scene in range(9):
@@ -244,6 +265,11 @@ def gui(out, screenshots):
     e.new()
     e.open(target)
     assert e.doc.design["layers"][0]["angle"] != 0
+    e.select(0)
+    e.set_layer("opacity", .5)
+    e.set_layer("opacity", .6)
+    e.undo()
+    assert e.doc.design["layers"][0]["opacity"] == .81
     e.select(-1)
     press("删除")
     assert not e.doc.design["frame"]

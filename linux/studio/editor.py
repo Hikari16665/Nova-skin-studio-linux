@@ -1,5 +1,6 @@
 import copy
 import re
+import time
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, QSize
@@ -34,6 +35,8 @@ class Editor(QMainWindow):
         self.path = self.fingerprint = None
         self.saved = self.doc
         self.history, self.future = [], []
+        self.last_edit = None
+        self.thumbnails = {}
         self.canvas = Canvas()
         self.canvas.selected.connect(self.select)
         self.canvas.changed.connect(self.apply)
@@ -223,6 +226,8 @@ class Editor(QMainWindow):
     def fill_layers(self):
         self.layers.blockSignals(True)
         self.layers.clear()
+        for key in self.thumbnails.keys() - self.doc.assets.keys():
+            del self.thumbnails[key]
         design = self.doc.design
         items = design["layers"]
         self.count.setText(f'{sum(bool(l["opacity"]) for l in items)} / 16 可见')
@@ -230,9 +235,12 @@ class Editor(QMainWindow):
             item = QListWidgetItem(name)
             item.setData(Qt.ItemDataRole.UserRole, index)
             if key:
-                img = self.canvas.images.get(self.doc, key)
-                item.setIcon(QIcon(QPixmap.fromImage(img.scaled(56, 56, Qt.AspectRatioMode.KeepAspectRatio,
-                                                                 Qt.TransformationMode.SmoothTransformation))))
+                if key not in self.thumbnails:
+                    img = self.canvas.images.get(self.doc, key)
+                    thumb = img.scaled(56, 56, Qt.AspectRatioMode.KeepAspectRatio,
+                                       Qt.TransformationMode.SmoothTransformation)
+                    self.thumbnails[key] = QIcon(QPixmap.fromImage(thumb))
+                item.setIcon(self.thumbnails[key])
             self.layers.addItem(item)
             if index == self.selected:
                 self.layers.setCurrentItem(item)
@@ -267,41 +275,58 @@ class Editor(QMainWindow):
         if rebuild:
             self.fill_layers()
         else:
-            QTimer.singleShot(0, self.fill_controls)
+            self.fill_controls()
         self.inspector.refresh(0 if index == THEME else 2)
+
+    def neighbor(self, delta):
+        """Only reorder within one paint plane. The plane selector crosses the frame."""
+        layers, index = self.doc.design["layers"], self.selected
+        if index < 0:
+            return None
+        while 0 <= index+delta < len(layers):
+            index += delta
+            if layers[index]["plane"] == layers[self.selected]["plane"]:
+                return index
+        return None
 
     def fill_controls(self):
         i = self.selected
         items = self.doc.design["layers"]
-        self.up.setEnabled(i >= 0 and i+1 < len(items))
-        self.down.setEnabled(i > 0)
+        self.up.setEnabled(self.neighbor(1) is not None)
+        self.down.setEnabled(self.neighbor(-1) is not None)
         self.copy_layer.setEnabled(i >= 0)
         self.delete_layer.setEnabled(i != THEME)
         self.hide_layer.setEnabled(i >= 0)
         self.hide_layer.setText("显示" if i >= 0 and not items[i]["opacity"] else "隐藏")
 
-    def apply(self, doc, index=None, panel=True, tab=None):
+    def apply(self, doc, index=None, panel=True, tab=None, edit=None):
         doc.prune()
         if doc == self.doc:
             return
         previous = self.doc, self.selected
-        self.history.append(previous)
         self.doc = doc
         if index is not None:
             self.selected = index
         try:
             self.refresh(panel, tab)
         except (ValueError, KeyError) as e:
-            self.doc, self.selected = self.history.pop()
+            self.doc, self.selected = previous
             self.refresh()
             self.error(e)
             return
+        # A held spin button or repeated key press should be a single undo step.
+        now = time.monotonic()
+        if not (edit and self.last_edit and self.last_edit[0] == edit and now-self.last_edit[1] < .45):
+            self.history.append(previous)
+            self.history = self.history[-80:]
+        self.last_edit = edit, now
         self.future.clear()
+        self.back.setEnabled(True)
         self.forward.setEnabled(False)
-        self.history = self.history[-80:]
 
     def restore(self, source, destination):
         if source:
+            self.last_edit = None
             destination.append((self.doc, self.selected))
             self.doc, self.selected = source.pop()
             self.refresh()
@@ -321,7 +346,7 @@ class Editor(QMainWindow):
             self.apply(d)
             return
         (style[group] if group else style)[key] = value
-        self.apply(d, panel=False)
+        self.apply(d, panel=False, edit=("style", group, key))
 
     def set_layer(self, key, value):
         if self.selected < 0:
@@ -333,7 +358,7 @@ class Editor(QMainWindow):
             layer["align"] = "center"
         if layer["avoid"] not in avoidance(layer):
             layer["avoid"] = "none"
-        self.apply(d, panel=key in ("side", "align"))
+        self.apply(d, panel=key in ("side", "align"), edit=("layer", layer["id"], key))
 
     def set_frame(self, key, value):
         d = self.doc.clone()
@@ -342,7 +367,7 @@ class Editor(QMainWindow):
             f["padding"][key] = value
         else:
             f[key] = value
-        self.apply(d, panel=False)
+        self.apply(d, panel=False, edit=("frame", key))
 
     def rename(self, text):
         if self.selected >= 0 and text.strip():
@@ -384,8 +409,8 @@ class Editor(QMainWindow):
     def move(self, delta):
         d = self.doc.clone()
         layers = d.design["layers"]
-        i, j = self.selected, self.selected+delta
-        if i >= 0 and 0 <= j < len(layers):
+        i, j = self.selected, self.neighbor(delta)
+        if j is not None:
             layers[i], layers[j] = layers[j], layers[i]
             self.apply(d, j)
 
@@ -471,9 +496,12 @@ class Editor(QMainWindow):
         return answer == choices.Discard or (answer == choices.Save and self.save())
 
     def reset(self, doc, path=None, fingerprint=None):
+        # Fail before discarding the current editor state if any preview input is invalid.
+        self.canvas.refresh(doc)
         self.doc = self.saved = doc
         self.path, self.fingerprint = path, fingerprint
         self.selected = THEME
+        self.last_edit = None
         self.history.clear()
         self.future.clear()
         self.refresh(tab=0)
@@ -572,6 +600,7 @@ class Editor(QMainWindow):
             for previous, _ in self.history + self.future:
                 previous.plugin_id, previous.static = saved.plugin_id, saved.static
                 previous.design.update(id=saved.design["id"], revision=saved.design["revision"])
+            self.last_edit = None
             self.doc = self.saved = saved
             self.path, self.fingerprint = target, fingerprint
             self.refresh()

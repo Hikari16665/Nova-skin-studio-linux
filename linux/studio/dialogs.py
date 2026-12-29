@@ -1,4 +1,4 @@
-from PySide6.QtCore import Qt, Signal, QRectF, QPointF
+from PySide6.QtCore import Qt, Signal, QRectF, QPointF, QTimer
 from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGraphicsScene,
@@ -114,11 +114,15 @@ class FrameDialog(QDialog):
         self.setWindowTitle("取样建框 · 九宫格")
         self.resize(880, 570)
         self.data = data
+        self.key = digest(data)
         self.img = native.image(data)
+        self.debounce = QTimer(self)
+        self.debounce.setSingleShot(True)
+        self.debounce.timeout.connect(lambda: self.update_frame(force=True))
         self.w, self.h = self.img.width(), self.img.height()
         self.view = CropView(self.img)
         self.current = current or {}
-        same = self.current.get("asset") == digest(data)
+        same = self.current.get("asset") == self.key
         sampling = self.current.get("sampling", {}) if same else {}
         layout = QVBoxLayout(self)
         layout.addWidget(label("取样建框", "title"))
@@ -196,7 +200,7 @@ class FrameDialog(QDialog):
             widget.blockSignals(False)
         self.update_frame()
 
-    def update_frame(self):
+    def update_frame(self, *args, force=False):
         side = self.mode.currentIndex()
         self.mirror.setEnabled(side < 4)
         self.radius.setEnabled(side < 4)
@@ -206,8 +210,14 @@ class FrameDialog(QDialog):
         self.view.selection = QRectF(a, b, self.w-a-c, self.h-b-d) if side == 8 else QRectF(*values)
         self.view.viewport().update()
         self.frame = None
+        self.debounce.stop()
+        if not force and self.view.start is not None and side != 8 and self.w*self.h > 1_000_000:
+            # Move guides immediately, but don't decode a large PNG for every pointer event.
+            self.buttons.button(QDialogButtonBox.StandardButton.Ok).setEnabled(False)
+            self.debounce.start(90)
+            return
         try:
-            f = dict(asset=digest(self.data), corner=values, padding=self.current.get("padding", [8]*4),
+            f = dict(asset=self.key, corner=values, padding=self.current.get("padding", [8]*4),
                      layout=self.current.get("layout", "classic"), minWidth=self.current.get("minWidth", 0),
                      height=self.current.get("height", 0))
             if side == 8:

@@ -10,7 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import native
-from .model import Document, digest, dimensions, new_layer, style_from_theme, uid
+from .model import Document, digest, dimensions, new_layer, style_from_theme
 
 MIB = 1 << 20
 MINIMUM = "1.0.6.3"
@@ -130,7 +130,7 @@ def import_plugin(data):
         used.add(frame["asset"])
         frame["asset"] = doc.add(images[frame["asset"]])
         doc.design["frame"] = frame
-        for i, raw in enumerate(parsed["skin"]["layers"], 1):
+        for raw in parsed["skin"]["layers"]:
             name = raw.pop("asset")
             used.add(name)
             w, h = sizes[name]
@@ -218,6 +218,11 @@ def open_draft(data, fingerprint=""):
         raise ValueError("工程原件摘要不匹配")
     doc = Document(assets={k[:-4]: v for k, v in files.items()}, **fields)
     doc.validate()
+    style = doc.design["style"]
+    if "options" not in style or "latin" not in style.get("font", {}):
+        raise ValueError("工程缺少排版信息")
+    if any(not {"avoid", "spacing", "count"} <= layer.keys() for layer in doc.design["layers"]):
+        raise ValueError("工程缺少图层属性")
     version_fields(doc)
     return doc
 
@@ -233,7 +238,7 @@ def load(path, restore=True):
     data = bounded(path, 12*MIB)
     doc, fingerprint = import_plugin(data), digest(data)
     cache = sidecar(path)
-    if restore and cache.is_file() and not cache.is_symlink() and not cache.parent.is_symlink():
+    if restore and not cache.parent.is_symlink() and not cache.is_symlink() and cache.is_file():
         try:
             snapshot = open_draft(bounded(cache, 68*MIB), fingerprint)
             if snapshot.plugin_id == doc.plugin_id:
@@ -277,7 +282,15 @@ def save(path, doc, expected=None, preview=None, compact=False):
             cache.parent.mkdir(mode=0o700, exist_ok=True)
             if cache.parent.is_symlink() or cache.is_symlink():
                 raise ValueError("拒绝写入链接")
-            previous = digest(bounded(cache, 68*MIB)) if cache.exists() else None
+            previous = None
+            if cache.exists():
+                old = bounded(cache, 68*MIB)
+                # Never replace an unrelated draft or file in the user's .nova folder.
+                try:
+                    open_draft(old, expected or fingerprint)
+                except Exception as exc:
+                    raise ValueError("现有备份与原文件不匹配，已保留旧备份") from exc
+                previous = digest(old)
             atomic(cache, make_draft(updated, fingerprint), previous)
         except (OSError, ValueError) as exc:
             warning = f"插件已保存，但原件备份失败。请另存工程。\n{exc}"
