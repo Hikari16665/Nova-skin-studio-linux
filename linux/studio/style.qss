@@ -1,0 +1,62 @@
+QMainWindow, QDialog, QWidget#page, QWidget#rail, QWidget#workspace, QWidget#canvasbar, QTabWidget::pane {
+    background: #ffffff; color: #182638;
+}
+QWidget { font-size: 13px; color: #223146; selection-background-color: #d5ede9; selection-color: #10584e; }
+QWidget#toolbar { background: #172438; }
+QWidget#toolbar QLabel { color: white; }
+QWidget#toolbar QPushButton {
+    color: #f5f8fb; background: transparent; border: none; border-radius: 6px;
+    padding: 7px 11px; min-height: 18px;
+}
+QWidget#toolbar QPushButton:hover, QWidget#toolbar QPushButton:checked { background: #33475e; }
+QWidget#toolbar QPushButton:disabled { color: #74839b; }
+QWidget#toolbar QPushButton#cta { color: #102f30; background: #77e3c7; font-weight: 600; padding: 7px 16px; }
+QWidget#toolbar QPushButton#cta:hover { background: #9bf5da; }
+QWidget#toolbar QLabel#spacer { color: #5d6a81; }
+QLabel#title { font-size: 17px; font-weight: 600; }
+QLabel#section { font-size: 13px; font-weight: 600; color: #15233a; margin-top: 5px; }
+QLabel#muted, QStatusBar { color: #617087; font-size: 12px; }
+QLabel#accent { color: #007463; font-size: 12px; }
+QLabel#badge { color: #075D56; font-size: 12px; font-weight: 600; background: #e0f4ee; padding: 4px 8px; border-radius: 5px; }
+QPushButton, QToolButton, QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox, QPlainTextEdit {
+    background: #fff; border: 1px solid #d7dfe8; border-radius: 5px; min-height: 20px; padding: 4px 6px;
+}
+QComboBox { padding-right: 20px; }
+QComboBox QLineEdit { border: 0; padding: 0; min-height: 18px; }
+QPushButton { padding: 4px 7px; }
+QPushButton:hover, QToolButton:hover, QComboBox:hover, QSpinBox:hover, QDoubleSpinBox:hover { background: #f2f6fa; border-color: #a8b8c9; }
+QPushButton:pressed, QPushButton:checked { background: #e2f4ef; color: #006852; border-color: #9ad6c6; }
+QPushButton:disabled { color: #96a2b5; background:#f5f7fa; }
+QPushButton#primary { background: #0a7768; color: white; border-color:#0a7768; font-weight: 600; }
+QPushButton#primary:hover { background: #086255; }
+QPushButton#danger { color: #b64040; }
+QPushButton#ghost { color: #426077; border-color: transparent; background: transparent; }
+QPushButton#ghost:hover { background: #e8f0f5; }
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus, QPlainTextEdit:focus { border-color: #279889; }
+QListWidget { border: 0; outline: 0; background: white; }
+QListWidget::item { border-radius: 6px; padding: 8px 6px; margin-bottom: 3px; }
+QListWidget::item:hover { background: #f2f6fa; }
+QListWidget::item:selected { background: #daf2ec; color: #075a4d; }
+QTabWidget::pane, QScrollArea, QStatusBar::item { border: none; }
+QTabBar::tab { padding: 12px 10px; background: white; color: #577084; border-bottom: 1px solid #e1e7ef; }
+QTabBar::tab:selected { border-bottom: 2px solid #07826b; color: #046b5a; font-weight: 600; }
+QSplitter::handle { background: #dee5ed; }
+QSplitter::handle:horizontal { width: 1px; }
+QScrollBar:vertical { width: 8px; background: transparent; }
+QScrollBar::handle:vertical { background: #bcc8d7; border-radius: 4px; min-height: 24px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QStatusBar { background:#f6f8fb; border-top:1px solid #dee5ed; padding: 1px 6px; }
+QMenu { background: white; border: 1px solid #d7dfe8; padding: 4px; }
+QMenu::item { padding: 6px 22px; }
+QMenu::item:selected { background: #e2f4ef; }
+QToolTip { background: #172438; color: white; border: none; padding: 4px; }
+QComboBox::drop-down { width: 22px; border: none; }
+QSpinBox::up-button, QDoubleSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::down-button {
+    width: 18px; background: #eff4f8; border: none; border-radius: 3px;
+}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover, QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background: #dbe8f2;
+}
+QPushButton#danger:disabled { color: #96a2b5; }
+QComboBox::down-arrow, QSpinBox::down-arrow, QDoubleSpinBox::down-arrow { image:url("STUDIO_PATH/down.svg"); width:10px; height:7px; }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow { image:url("STUDIO_PATH/up.svg"); width:10px; height:7px; }

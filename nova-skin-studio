@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+base="$(dirname "$(readlink -f "$0")")"
+if [ -f "$base/linux/main.py" ]; then
+    if [ ! -f "$base/build/linux/libnova_studio.so" ]; then
+        echo "请先运行 $base/build-linux.sh" >&2
+        exit 1
+    fi
+    base="$base/linux"
+fi
+exec python3 -B "$base/main.py" "$@"
